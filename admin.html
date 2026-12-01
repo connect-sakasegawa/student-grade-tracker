@@ -123,6 +123,16 @@
   .m-na { background: #efefef; color: #9e9e9e; }
   .m-none { background: #fff; color: #B8C0CF; }
 
+  /* 見出しの固定（見出しの写しを画面上部に重ねる・左の列は横スクロールに合わせてずらす） */
+  #floathead { position: fixed; top: 0; z-index: 50; overflow: hidden; display: none; background: #fff; box-shadow: 0 3px 6px rgba(0,0,0,.18); }
+  #floathead table { border-collapse: collapse; margin: 0; }
+  .fz { position: relative; z-index: 2; background: #fff; }
+  th.fz { background: #1F2A44; }
+  table.tr th.fz { background: #E2EBF9; }
+  tr.sum td.fz { background: #FCE8B2; }
+  tr.total td.fz { background: #F7F9FD; }
+  .scrolled .fz-last { box-shadow: 3px 0 4px -2px rgba(0,0,0,.25); }
+
   /* 面談用ボタン（生徒ごとの箱） */
   .btn-iv { float: right; margin: 6px 0 0 6px; background: #2A5FB4; color: #fff; border: 0; border-radius: 16px; padding: 6px 12px; font-size: 12px; font-weight: bold; }
   .marks-mini:after { content: ""; display: table; clear: both; }
@@ -151,6 +161,7 @@
   .iv-mode table.gt th { font-size: 12px; padding: 7px 2px 5px; }
   .iv-mode table.gt td { padding: 8px 2px; }
   .iv-mode table.gt .score { font-size: 17px; }
+  .iv-mode table.gt .subj { padding-left: 12px; }
   .iv-mode .t-head { font-size: 14.5px; padding: 11px 12px; }
   .iv-mode .t-sum { font-size: 13px; }
   .iv-mode .t-sum b { font-size: 15px; }
@@ -369,6 +380,7 @@
     if (state.tab === "cards") el.innerHTML = cardsHtml(list);
     else if (state.tab === "list") el.innerHTML = listHtml(list);
     else el.innerHTML = statusHtml(list);
+    enhanceTables();
   }
 
   // ===== 生徒ごと =====
@@ -597,6 +609,7 @@
     if (!s.tests.length) {
       html += '<p class="empty" style="font-size:15px;padding:40px 10px">成績はまだ入力されていません</p>';
       app.innerHTML = html;
+      enhanceTables();
       return;
     }
     var t1 = trendTableHtml(s, data.testNames.slice(0, 5));
@@ -612,6 +625,7 @@
       html += testBlockHtml(key, tests[j], open, true);
     }
     app.innerHTML = html;
+    enhanceTables();
   }
   function startInterview(id) {
     state.iv = id;
@@ -626,6 +640,88 @@
     ssSet(STORAGE_IV, "");
     render();
     try { var el = document.querySelector('[data-card="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView(); } catch (e) {}
+  }
+
+  // ===== 表の見出しを固定する =====
+  // 下にスクロールしても見出し行（学年・名前・テスト名、入力状況は「入力済み」の行も）が画面の上に残り、
+  // 横にスクロールしても左の列（学年・名前／科目）が残るようにする。
+  // 古いブラウザでも動くよう、position: sticky は使わず、見出しの写しを画面上部に重ねる方式にしている。
+  var floatHead = null, floatSrc = null;
+  function enhanceTables() {
+    var wraps = app.querySelectorAll(".tbl-wrap");
+    for (var i = 0; i < wraps.length; i++) {
+      var w = wraps[i], tb = w.getElementsByTagName("table")[0];
+      if (!tb) continue;
+      var nFz = tb.className.indexOf("lt") !== -1 ? 2 : 1;
+      for (var r = 0; r < tb.rows.length; r++) {
+        var row = tb.rows[r];
+        for (var c = 0; c < nFz && c < row.cells.length; c++) row.cells[c].className += " fz" + (c === nFz - 1 ? " fz-last" : "");
+        if (r === 0 || row.className.indexOf("sum") !== -1) row.setAttribute("data-hd", "1");
+      }
+      w.onscroll = onWrapScroll;
+    }
+    floatSrc = null;
+    updateFloat();
+  }
+  function onWrapScroll() { applyFreeze(this, this); updateFloat(); }
+  function applyFreeze(scope, w) {
+    var x = w.scrollLeft;
+    var cells = scope.querySelectorAll(".fz");
+    for (var i = 0; i < cells.length; i++) cells[i].style.left = x ? x + "px" : "";
+    var on = scope.className.indexOf(" scrolled") !== -1;
+    if (x && !on) scope.className += " scrolled";
+    if (!x && on) scope.className = scope.className.replace(" scrolled", "");
+  }
+  function updateFloat() {
+    if (!floatHead) {
+      floatHead = document.createElement("div");
+      floatHead.id = "floathead";
+      document.body.appendChild(floatHead);
+    }
+    var wraps = app.querySelectorAll(".tbl-wrap");
+    var active = null, tb = null;
+    for (var i = 0; i < wraps.length; i++) {
+      var t = wraps[i].getElementsByTagName("table")[0];
+      if (!t) continue;
+      var hd = t.querySelectorAll("tr[data-hd]");
+      if (!hd.length) continue;
+      var rect = t.getBoundingClientRect();
+      var hdH = hd[hd.length - 1].getBoundingClientRect().bottom - hd[0].getBoundingClientRect().top;
+      if (rect.top < 0 && rect.bottom > hdH + 30) { active = wraps[i]; tb = t; break; }
+    }
+    if (!active) { floatHead.style.display = "none"; return; }
+    if (floatSrc !== tb) buildFloat(tb);
+    var wr = active.getBoundingClientRect();
+    floatHead.style.left = (wr.left + active.clientLeft) + "px";
+    floatHead.style.width = active.clientWidth + "px";
+    floatHead.style.display = "block";
+    floatHead.firstChild.style.marginLeft = (-active.scrollLeft) + "px";
+    applyFreeze(floatHead, active);
+  }
+  function buildFloat(tb) {
+    var t = document.createElement("table");
+    t.className = tb.className + " fh";
+    t.style.width = tb.offsetWidth + "px";
+    t.style.minWidth = "0";
+    t.style.tableLayout = "fixed";
+    var body = document.createElement("tbody");
+    var hd = tb.querySelectorAll("tr[data-hd]");
+    for (var i = 0; i < hd.length; i++) {
+      var cl = hd[i].cloneNode(true);
+      for (var c = 0; c < cl.cells.length && c < hd[i].cells.length; c++) {
+        cl.cells[c].style.width = hd[i].cells[c].offsetWidth + "px";
+        cl.cells[c].style.height = hd[i].cells[c].offsetHeight + "px";
+      }
+      body.appendChild(cl);
+    }
+    t.appendChild(body);
+    floatHead.innerHTML = "";
+    floatHead.appendChild(t);
+    floatSrc = tb;
+  }
+  if (window.addEventListener) {
+    window.addEventListener("scroll", function () { updateFloat(); }, false);
+    window.addEventListener("resize", function () { floatSrc = null; updateFloat(); }, false);
   }
 
   // ---------- 操作 ----------
