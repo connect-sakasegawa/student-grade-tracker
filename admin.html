@@ -123,8 +123,42 @@
   .m-na { background: #efefef; color: #9e9e9e; }
   .m-none { background: #fff; color: #B8C0CF; }
 
+  /* 面談用ボタン（生徒ごとの箱） */
+  .btn-iv { float: right; margin: 6px 0 0 6px; background: #2A5FB4; color: #fff; border: 0; border-radius: 16px; padding: 6px 12px; font-size: 12px; font-weight: bold; }
+  .marks-mini:after { content: ""; display: table; clear: both; }
+
+  /* 面談モード（その生徒だけを画面いっぱいに） */
+  body.iv-mode { background: #FFFFFF; }
+  .iv-bar { background: #1F2A44; color: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; overflow: hidden; }
+  .iv-bar-label { font-size: 11px; opacity: .75; margin: 0 0 2px; }
+  .iv-name { font-size: 24px; font-weight: bold; margin: 0; float: left; line-height: 1.3; }
+  .iv-name .s-grade { font-size: 13px; background: #fff; color: #1F2A44; vertical-align: 4px; }
+  .iv-btns { float: right; text-align: right; }
+  .iv-btns button { display: inline-block; margin-left: 6px; border-radius: 16px; padding: 7px 12px; font-size: 12.5px; font-weight: bold; }
+  .btn-iv-exit { background: #fff; color: #1F2A44; border: 0; }
+  .btn-iv-refresh { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+  .iv-sub { clear: both; font-size: 12.5px; opacity: .85; margin: 6px 0 0; padding-top: 2px; }
+  .iv-sec { font-size: 15px; font-weight: bold; color: #1F2A44; margin: 18px 2px 8px; border-left: 4px solid #2A5FB4; padding-left: 8px; }
+  .iv-note { font-size: 12px; color: #6B7488; margin: -2px 2px 8px; }
+  table.tr { border-collapse: collapse; font-size: 15px; min-width: 100%; }
+  table.tr th { background: #E2EBF9; color: #1F2A44; font-size: 13px; padding: 8px 6px; white-space: nowrap; text-align: center; border-bottom: 1px solid #C9D4E6; }
+  table.tr td { padding: 8px 6px; text-align: center; border-bottom: 1px solid #EEF2F8; white-space: nowrap; }
+  table.tr td.sj { text-align: left; font-weight: bold; padding-left: 10px; }
+  table.tr td.sc b { font-size: 17px; }
+  table.tr .df { display: block; font-size: 11px; line-height: 1.2; }
+  table.tr tr.total td { background: #F7F9FD; font-weight: bold; border-top: 2px solid #C9D4E6; }
+  .iv-mode table.gt { font-size: 15px; }
+  .iv-mode table.gt th { font-size: 12px; padding: 7px 2px 5px; }
+  .iv-mode table.gt td { padding: 8px 2px; }
+  .iv-mode table.gt .score { font-size: 17px; }
+  .iv-mode .t-head { font-size: 14.5px; padding: 11px 12px; }
+  .iv-mode .t-sum { font-size: 13px; }
+  .iv-mode .t-sum b { font-size: 15px; }
+
   /* タブレット横向きなど広い画面では、生徒BOXを2列に */
   @media (min-width: 760px) {
+    .iv-name { font-size: 28px; }
+    table.tr { font-size: 16px; }
     .card-col { float: left; width: 50%; }
     .card-col:nth-child(2n+1) { clear: left; }
     h1 { font-size: 22px; }
@@ -158,7 +192,10 @@
   var data = null;
   var fromCache = false;
   var loading = false;
-  var state = { tab: "cards", grade: "all", q: "", test: "", openCards: {}, openTests: {}, cell: null };
+  var state = { tab: "cards", grade: "all", q: "", test: "", openCards: {}, openTests: {}, cell: null, iv: null };
+  var STORAGE_IV = "connect-admin-interview";
+  function ssGet(k) { try { return window.sessionStorage ? sessionStorage.getItem(k) : null; } catch (e) { return null; } }
+  function ssSet(k, v) { try { if (window.sessionStorage) { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } } catch (e) {} }
 
   // ---------- 小さな道具 ----------
   function esc(s) {
@@ -288,6 +325,12 @@
   // ---------- 画面 ----------
   function render() {
     if (!data) return;
+    if (state.iv) {
+      var ivs = findStudent(state.iv);
+      if (ivs) { renderInterview(ivs); return; }
+      state.iv = null; ssSet(STORAGE_IV, "");
+    }
+    document.body.className = "";
     var html = "";
     html += '<div class="head"><div class="head-title"><p class="eyebrow">CONNEC＋</p><h1>管理者用 成績一覧</h1></div>';
     html += '<div class="head-right"><span class="updated">' + (loading ? "読み込み中…" : "更新 " + esc(data.updatedAt || "")) + "</span>";
@@ -348,7 +391,7 @@
       } else {
         html += '<p class="s-latest" style="color:#8A94A8">成績はまだ入力されていません</p>';
       }
-      html += '<div class="marks-mini">' + marksMiniHtml(s) + "</div>";
+      html += '<div class="marks-mini"><button type="button" class="btn-iv" data-interview="' + esc(s.id) + '">面談用に表示</button>' + marksMiniHtml(s) + "</div>";
       html += "</div>";
       html += '<div class="card-body">';
       if (!tests.length) html += '<p class="empty">成績データがまだありません</p>';
@@ -372,10 +415,10 @@
     }
     return html;
   }
-  function testBlockHtml(key, t, open) {
+  function testBlockHtml(key, t, open, hidePhoto) {
     var html = '<div class="t-block' + (open ? " open" : "") + '">';
     html += '<div class="t-head" data-toggletest="' + esc(key) + '"><span class="t-name">' + esc(t.n) + "</span>";
-    html += '<span class="t-sum">計<b>' + testTotal(t) + "</b>点（" + t.r.length + "科目）" + (t.p ? '<span class="ph ok">写真済</span>' : '<span class="ph ng">写真未</span>') + "</span></div>";
+    html += '<span class="t-sum">計<b>' + testTotal(t) + "</b>点（" + t.r.length + "科目）" + (hidePhoto ? "" : (t.p ? '<span class="ph ok">写真済</span>' : '<span class="ph ng">写真未</span>')) + "</span></div>";
     html += '<div class="t-body"><table class="gt"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:17%"><col style="width:18%"><col style="width:18%"></colgroup>';
     html += '<tr><th class="subj">科目</th><th>得点</th><th>前回比</th><th>目標</th><th>平均</th></tr>';
     for (var i = 0; i < t.r.length; i++) {
@@ -501,12 +544,98 @@
     return html;
   }
 
+  // ===== 面談モード：選んだ生徒だけを画面いっぱいに表示（ほかの生徒の名前・成績は画面に出さない） =====
+  function findStudent(id) {
+    for (var i = 0; i < data.students.length; i++) if (data.students[i].id === id) return data.students[i];
+    return null;
+  }
+  function shortTestName(n) {
+    var i = indexOf(data.testNames, n);
+    return i >= 0 && data.testLabels[i] ? data.testLabels[i] : n;
+  }
+  // 科目 × テストの推移表（定期テスト・実力テストを別の表に）
+  function trendTableHtml(s, names) {
+    var tests = [], i, j, k;
+    for (i = 0; i < CHRONO.length; i++) {
+      if (indexOf(names, CHRONO[i]) === -1) continue;
+      var t = findTest(s, CHRONO[i]);
+      if (t) tests.push(t);
+    }
+    if (!tests.length) return "";
+    var subjects = [], seen = {};
+    var base = JHS_MAIN.concat(JHS_SUB);
+    for (i = 0; i < tests.length; i++) for (j = 0; j < tests[i].r.length; j++) {
+      var nm = tests[i].r[j][0];
+      if (!seen[nm]) { seen[nm] = true; subjects.push(nm); }
+    }
+    if (!s.free) subjects.sort(function (a, b) { var x = indexOf(base, a), y = indexOf(base, b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    var html = '<div class="tbl-wrap"><table class="tr"><tr><th>科目</th>';
+    for (i = 0; i < tests.length; i++) html += "<th>" + esc(shortTestName(tests[i].n)) + "</th>";
+    html += "</tr>";
+    for (j = 0; j < subjects.length; j++) {
+      html += '<tr><td class="sj">' + esc(subjects[j]) + "</td>";
+      for (i = 0; i < tests.length; i++) {
+        var row = null;
+        for (k = 0; k < tests[i].r.length; k++) if (tests[i].r[k][0] === subjects[j]) row = tests[i].r[k];
+        if (!row) { html += '<td style="color:#B8C0CF">-</td>'; continue; }
+        var reach = isNum(row[3]) && Number(row[1]) >= Number(row[3]);
+        html += '<td class="sc"><b class="' + (reach ? "reach" : "") + '">' + esc(row[1]) + "</b>" + (isNum(row[2]) ? diffHtml(row[2], "df") : "") + "</td>";
+      }
+      html += "</tr>";
+    }
+    html += '<tr class="total"><td class="sj">合計</td>';
+    for (i = 0; i < tests.length; i++) html += "<td>" + testTotal(tests[i]) + '<span class="df" style="color:#8A94A8;font-weight:normal">' + tests[i].r.length + "科目</span></td>";
+    html += "</tr></table></div>";
+    return html;
+  }
+  function renderInterview(s) {
+    document.body.className = "iv-mode";
+    var html = '<div class="iv-bar"><p class="iv-bar-label">面談用の表示（この生徒だけが表示されています）</p>';
+    html += '<p class="iv-name">' + esc(s.name) + '<span class="s-grade">' + esc(s.grade) + "</span></p>";
+    html += '<div class="iv-btns"><button type="button" class="btn-iv-refresh" data-act="refresh">' + (loading ? "読み込み中…" : "↻ 最新") + '</button><button type="button" class="btn-iv-exit" data-ivexit="1">✕ 終わる</button></div>';
+    html += '<p class="iv-sub">更新 ' + esc(data.updatedAt || "") + "</p></div>";
+    if (!s.tests.length) {
+      html += '<p class="empty" style="font-size:15px;padding:40px 10px">成績はまだ入力されていません</p>';
+      app.innerHTML = html;
+      return;
+    }
+    var t1 = trendTableHtml(s, data.testNames.slice(0, 5));
+    var t2 = s.free ? "" : trendTableHtml(s, data.testNames.slice(5));
+    html += '<p class="iv-note">緑色の点数は目標に届いた科目、小さい数字は前回からの変化です（表は横にスクロールできます）</p>';
+    if (t1) html += '<p class="iv-sec">定期テストの推移</p>' + t1;
+    if (t2) html += '<p class="iv-sec">実力テストの推移</p>' + t2;
+    html += '<p class="iv-sec">テストごとの詳しい成績（目標・平均点）</p>';
+    var tests = testsNewestFirst(s);
+    for (var j = 0; j < tests.length; j++) {
+      var key = "iv|" + s.id + "|" + tests[j].n;
+      var open = state.openTests[key] !== undefined ? state.openTests[key] : j === 0;
+      html += testBlockHtml(key, tests[j], open, true);
+    }
+    app.innerHTML = html;
+  }
+  function startInterview(id) {
+    state.iv = id;
+    ssSet(STORAGE_IV, id);
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function exitInterview() {
+    if (!window.confirm("面談用の表示を終わって、一覧に戻りますか？\n（ほかの生徒の成績が表示されます）")) return;
+    var id = state.iv;
+    state.iv = null;
+    ssSet(STORAGE_IV, "");
+    render();
+    try { var el = document.querySelector('[data-card="' + id + '"]'); if (el && el.scrollIntoView) el.scrollIntoView(); } catch (e) {}
+  }
+
   // ---------- 操作 ----------
   app.onclick = function (ev) {
     var e = ev || window.event;
     var t = e.target || e.srcElement;
     var el;
     if ((el = closestAttr(t, "data-act"))) { load(true); return; }
+    if ((el = closestAttr(t, "data-interview"))) { startInterview(el.getAttribute("data-interview")); return; }
+    if ((el = closestAttr(t, "data-ivexit"))) { exitInterview(); return; }
     if ((el = closestAttr(t, "data-tab"))) { state.tab = el.getAttribute("data-tab"); state.cell = null; lsSet(STORAGE_TAB, state.tab); render(); return; }
     if ((el = closestAttr(t, "data-grade"))) { state.grade = el.getAttribute("data-grade"); state.cell = null; render(); return; }
     if ((el = closestAttr(t, "data-togglecard"))) {
@@ -559,6 +688,8 @@
   }
   var savedTab = lsGet(STORAGE_TAB);
   if (savedTab === "cards" || savedTab === "list" || savedTab === "status") state.tab = savedTab;
+  // 面談中にページを読み込み直しても、一覧に戻らないようにする（同じタブの中だけ）
+  if (ssGet(STORAGE_IV)) state.iv = ssGet(STORAGE_IV);
   var cached = lsGet(STORAGE_DATA);
   if (cached) { try { data = JSON.parse(cached); fromCache = true; } catch (e) { data = null; } }
   if (data) render();
