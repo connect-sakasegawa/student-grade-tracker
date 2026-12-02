@@ -260,6 +260,53 @@
   .bday-message { font-size: 14px; line-height: 1.85; color: var(--ink); white-space: pre-wrap; text-align: left; margin: 0 0 20px; }
   .bday-close { width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; }
   .bday-banner-chevron { margin-left: auto; font-size: 22px; line-height: 1; color: var(--muted); }
+  /* ===== 誕生日の花束 ===== */
+  .bq-pink { color: #C2386B; font-weight: 700; }
+  .bday-other-banner { padding: 8px 8px 8px 12px; gap: 6px; }
+  .bday-other-open { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; background: none; border: none; padding: 4px 0; text-align: left; font-family: inherit; color: var(--ink); }
+  .bq-send { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 72px; padding: 7px 8px 6px; border-radius: 12px; border: 1.5px solid #E58BAE; background: #fff; color: #C2386B; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; box-shadow: 0 2px 6px rgba(194,56,107,0.15); transition: transform 0.12s ease; }
+  .bq-send:active { transform: scale(0.92); }
+  .bq-send-icon { font-size: 24px; line-height: 1; }
+  .bq-send.sent { background: linear-gradient(135deg, #FFE3EE, #FFD0E1); border-color: #F2A7C3; color: #A0284F; box-shadow: none; }
+  .bq-send.sent .bq-send-icon { animation: bq-heartbeat 1.4s ease 1; }
+  .bq-pop { background: #FFF4F8; border: 1px solid #F6C6D8; border-radius: 14px; padding: 12px 12px 12px; margin: 0 0 12px; }
+  .bq-pop-line { font-size: 13px; line-height: 1.6; margin: 0 0 10px; }
+  .bq-pop-names { font-size: 12px; color: var(--muted); }
+  .bq-send-big { width: 100%; padding: 13px; border: none; border-radius: 10px; background: linear-gradient(135deg, #F06D9C, #E2477E); color: #fff; font-size: 16px; font-weight: 700; font-family: inherit; box-shadow: 0 4px 12px rgba(226,71,126,0.35); transition: transform 0.12s ease; }
+  .bq-send-big:active { transform: scale(0.96); }
+  .bq-send-big.sent { background: #FFE3EE; color: #A0284F; box-shadow: none; }
+  .bday-close-sub { background: #EEF1F6; color: var(--ink); font-weight: 600; font-size: 14px; padding: 11px; }
+  .bq-box { background: #FFF4F8; border: 1px solid #F6C6D8; border-radius: 14px; padding: 12px; margin: 0 0 16px; text-align: left; }
+  .bq-box-head { font-size: 14px; font-weight: 700; color: #C2386B; margin: 0 0 8px; }
+  .bq-box-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .bq-chip { display: inline-block; background: #fff; border: 1px solid #F2A7C3; color: #8E2447; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; font-weight: 600; }
+  .bq-replay { width: 100%; padding: 9px; border: 1px dashed #E58BAE; border-radius: 10px; background: #fff; color: #C2386B; font-size: 13px; font-weight: 700; font-family: inherit; }
+  .bq-overlay { position: fixed; inset: 0; z-index: 70; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 40%, rgba(255,214,231,0.99), rgba(255,240,246,0.99) 55%, rgba(255,250,240,0.99)); animation: bday-fade 0.35s ease; }
+  .bq-overlay.closing { opacity: 0; transition: opacity 0.25s ease; }
+  .bq-petals { position: absolute; inset: 0; pointer-events: none; }
+  .bq-petal { position: absolute; top: -40px; animation-name: bq-fall; animation-timing-function: linear; animation-iteration-count: infinite; opacity: 0.9; }
+  .bq-stage { position: relative; z-index: 1; width: 100%; max-width: 360px; text-align: center; }
+  .bq-glow { position: absolute; left: 50%; top: 70px; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,196,214,0.55) 0 12deg, rgba(255,255,255,0) 12deg 24deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); animation: bq-spin 14s linear infinite, bday-fade 0.8s ease; pointer-events: none; }
+  .bq-bouquet { position: relative; font-size: 112px; line-height: 1.2; height: 140px; animation: bq-pop 0.9s cubic-bezier(.2,1.5,.4,1) both, bq-sway 3s ease-in-out 0.9s infinite; transform-origin: 50% 90%; filter: drop-shadow(0 8px 14px rgba(194,56,107,0.25)); }
+  .bq-title { position: relative; font-size: 26px; font-weight: 800; color: #C2386B; margin: 6px 0 4px; letter-spacing: 0.04em; animation: bq-rise 0.5s ease 0.5s both; }
+  .bq-count { position: relative; font-size: 15px; color: var(--ink); margin: 0 0 14px; animation: bq-rise 0.5s ease 0.7s both; }
+  .bq-count b { font-size: 26px; color: #C2386B; margin-right: 2px; }
+  .bq-names { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 0 0 22px; max-height: 34vh; overflow-y: auto; }
+  .bq-names .bq-chip { font-size: 14px; padding: 6px 12px; box-shadow: 0 2px 6px rgba(194,56,107,0.12); animation: bq-rise 0.4s ease both; }
+  .bq-names .bq-chip.new::after { content: "NEW"; margin-left: 5px; font-size: 9.5px; font-weight: 800; color: #fff; background: #E2477E; border-radius: 6px; padding: 1px 4px; vertical-align: 2px; }
+  .bq-thanks { position: relative; width: 100%; padding: 14px; border: none; border-radius: 12px; background: linear-gradient(135deg, #F06D9C, #E2477E); color: #fff; font-size: 16px; font-weight: 800; font-family: inherit; box-shadow: 0 6px 16px rgba(226,71,126,0.35); animation: bq-rise 0.5s ease 1.2s both; }
+  .bq-fx { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
+  .bq-fly { position: absolute; font-size: 40px; transform: translate(-50%, -50%); animation: bq-fly 1.1s cubic-bezier(.3,.7,.4,1) forwards; }
+  .bq-bit { position: absolute; font-size: 18px; transform: translate(-50%, -50%); animation: bq-burst 0.9s ease-out forwards; }
+  @keyframes bq-fall { 0% { transform: translate(0, -5vh) rotate(0deg); } 50% { transform: translate(var(--sway), 50vh) rotate(180deg); } 100% { transform: translate(0, 110vh) rotate(360deg); } }
+  @keyframes bq-spin { to { transform: rotate(360deg); } }
+  @keyframes bq-pop { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.18) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+  @keyframes bq-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes bq-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bq-fly { 0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; } 35% { transform: translate(-50%, -90%) scale(1.6); opacity: 1; } 100% { transform: translate(-50%, -260%) scale(1.1); opacity: 0; } }
+  @keyframes bq-burst { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; } }
+  @keyframes bq-heartbeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.3); } 45% { transform: scale(0.95); } 65% { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .bq-petals, .bq-glow { display: none; } .bq-bouquet { animation: none; } }
   .bday-other-banner { background: #EAF1FC; border-color: #9DB7E3; }
   .bday-sub-line { font-size: 14px; margin: -4px 0 14px; color: var(--ink); }
   .bday-animal { background: #F6F9FF; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; margin: 0 0 14px; }
@@ -524,6 +571,7 @@
     currentData = data;
     renderShell();
     maybeShowBirthdayPopup();
+    startBouquetWatch();
     kdPrefetch();
     checkAppVersion();
     if (currentTab === "schedule" && needsScheduleAck()) markTeacherScheduleSeen();
@@ -539,7 +587,7 @@
   // ===== 画面の版 =====
   // teacher.html を更新したら、この版の文字を必ず変える。
   // 開いたときに最新の teacher.html の版を確かめ、古い版が表示されていたら自動で読み込み直す(ホーム画面のアプリで古い画面が残るのを防ぐ)
-  const TEACHER_APP_VERSION = "2026-11-26-7";
+  const TEACHER_APP_VERSION = "2026-12-02-1";
   async function checkAppVersion() {
     try {
       const res = await fetch(location.pathname + "?_vc=" + Date.now(), { cache: "no-store" });
@@ -605,20 +653,43 @@
     const d = new Date();
     return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   }
+  function noSpace(s) { return String(s || "").replace(/[\s　]+/g, ""); }
   function birthdayInfo() {
     const b = currentData && currentData.birthday;
     return b && isTrueFlag(b.isToday) && b.message ? b : null;
   }
+  // 自分に届いた花束(贈ってくれた先生の名前の一覧、贈られた順)
+  function myBouquetFrom() {
+    const b = birthdayInfo();
+    return b && Array.isArray(b.bouquetFrom) ? b.bouquetFrom : [];
+  }
+  // 「宮本先生、田中先生 ほか2人」のように名前を並べる
+  function bouquetNamesText(names, max) {
+    const list = (names || []).map((n) => escapeHtml(noSpace(n)) + "先生");
+    const m = max || 3;
+    if (list.length <= m) return list.join("、");
+    return list.slice(0, m).join("、") + ` ほか${list.length - m}人`;
+  }
   function birthdayBannerHtml() {
     const b = birthdayInfo();
     if (!b) return "";
+    const n = myBouquetFrom().length;
     return `<button type="button" id="bday-banner" class="bday-banner">
       <span class="bday-banner-icon">🎂</span>
-      <span class="bday-banner-text">${escapeHtml(String(b.name || currentData.teacherName).replace(/[\s\u3000]+/g, ""))}先生、お誕生日おめでとうございます!
-        <span class="bday-banner-sub">タップして、塾からのメッセージを読む</span></span>
+      <span class="bday-banner-text">${escapeHtml(noSpace(b.name || currentData.teacherName))}先生、お誕生日おめでとうございます!
+        <span class="bday-banner-sub">${n ? `<b class="bq-pink">💐 ${n}人の先生から花束が届いています</b>` : "タップして、塾からのメッセージを読む"}</span></span>
     </button>`;
   }
-  function showBirthdayPopup() {
+  function myBouquetBoxHtml() {
+    const from = myBouquetFrom();
+    if (!from.length) return "";
+    return `<div class="bq-box">
+      <div class="bq-box-head">💐 花束が届いています(${from.length}人)</div>
+      <div class="bq-box-names">${from.map((n) => `<span class="bq-chip">${escapeHtml(noSpace(n))}先生</span>`).join("")}</div>
+      <button type="button" class="bq-replay">💐 花束をもう一度ひらく</button>
+    </div>`;
+  }
+  function showBirthdayPopup(onClose) {
     const b = birthdayInfo();
     if (!b || document.getElementById("bday-overlay")) return;
     const overlay = document.createElement("div");
@@ -632,28 +703,97 @@
       <p class="bday-emoji">🎉🎂🎉</p>
       <p class="bday-title">${escapeHtml(title)}</p>
       <p class="bday-message">${escapeHtml(body)}</p>
+      ${myBouquetBoxHtml()}
       <button type="button" class="bday-close">HAPPY BIRTHDAY</button>
     </div>`;
     document.body.appendChild(overlay);
-    const close = () => overlay.remove();
+    const close = () => { overlay.remove(); if (typeof onClose === "function") onClose(); else maybeShowBouquetArrival(); };
     overlay.querySelector(".bday-close").addEventListener("click", close);
+    const replay = overlay.querySelector(".bq-replay");
+    if (replay) replay.addEventListener("click", () => { overlay.remove(); showBouquetArrival(0); });
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
   }
+
+  // ===== 花束が届いたときの演出(誕生日の本人) =====
+  // まだ見ていない花束があれば、花びらが舞う画面で「花束が届きました」と表示する。見た数はこの端末に記録する
+  const BQ_SEEN_KEY = () => "connect-bq-seen-" + todayKey();
+  function bqSeenCount() { try { return Number(localStorage.getItem(BQ_SEEN_KEY()) || 0); } catch (err) { return 0; } }
+  function bqSetSeen(n) { try { localStorage.setItem(BQ_SEEN_KEY(), String(n)); } catch (err) {} }
+  function maybeShowBouquetArrival() {
+    const from = myBouquetFrom();
+    const seen = bqSeenCount();
+    if (from.length <= seen) return;
+    if (document.getElementById("bday-overlay") || document.getElementById("bq-overlay")) return;
+    showBouquetArrival(seen);
+  }
+  function petalsHtml(count) {
+    const kinds = ["🌸", "🌷", "🌹", "💮", "🌼", "🌸"];
+    let h = "";
+    for (let i = 0; i < count; i++) {
+      const left = Math.round(Math.random() * 100);
+      const dur = (4 + Math.random() * 3).toFixed(2);
+      const delay = (-Math.random() * 6).toFixed(2);
+      const size = Math.round(16 + Math.random() * 14);
+      const sway = Math.round(20 + Math.random() * 40) * (Math.random() < 0.5 ? -1 : 1);
+      h += `<span class="bq-petal" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:${delay}s;--sway:${sway}px;">${kinds[i % kinds.length]}</span>`;
+    }
+    return h;
+  }
+  // newFrom: この数より後ろ(新しく届いた分)に「NEW」をつける
+  function showBouquetArrival(newFrom) {
+    const from = myBouquetFrom();
+    if (!from.length || document.getElementById("bq-overlay")) return;
+    const overlay = document.createElement("div");
+    overlay.id = "bq-overlay"; overlay.className = "bq-overlay";
+    overlay.innerHTML = `<div class="bq-petals" aria-hidden="true">${petalsHtml(28)}</div>
+      <div class="bq-stage" role="dialog" aria-modal="true">
+        <div class="bq-glow" aria-hidden="true"></div>
+        <div class="bq-bouquet">💐</div>
+        <p class="bq-title">花束が届きました!</p>
+        <p class="bq-count"><b>${from.length}</b>人の先生から</p>
+        <div class="bq-names">${from.map((n, i) => `<span class="bq-chip${i >= newFrom ? " new" : ""}" style="animation-delay:${(0.9 + i * 0.12).toFixed(2)}s">${escapeHtml(noSpace(n))}先生</span>`).join("")}</div>
+        <button type="button" class="bq-thanks">ありがとう!</button>
+      </div>`;
+    document.body.appendChild(overlay);
+    bqSetSeen(from.length);
+    const close = () => { overlay.classList.add("closing"); setTimeout(() => overlay.remove(), 250); };
+    overlay.querySelector(".bq-thanks").addEventListener("click", close);
+  }
+
   // ===== 今日が誕生日の、ほかの講師のお知らせ =====
   function otherBirthdays() {
     const list = currentData && currentData.birthdayTeachers;
     return Array.isArray(list) ? list : [];
   }
-  function otherBirthdayName(t) { return String(t.name || "").replace(/[\s\u3000]+/g, ""); }
+  function otherBirthdayName(t) { return noSpace(t.name); }
+  function otherBouquetLine(t) {
+    const from = Array.isArray(t.bouquetFrom) ? t.bouquetFrom : [];
+    if (!from.length) return "いちばん乗りで花束を贈りましょう";
+    return `💐 ${from.length}人が花束を贈りました`;
+  }
   function otherBirthdayBannersHtml() {
     return otherBirthdays().map((t, i) => {
       const nm = escapeHtml(otherBirthdayName(t));
-      return `<button type="button" class="bday-banner bday-other-banner" data-bi="${i}">
-        <span class="bday-banner-icon">🎂</span>
-        <span class="bday-banner-text">今日は${nm}先生のお誕生日です</span>
-        <span class="bday-banner-chevron">›</span>
-      </button>`;
+      const sent = !!t.sentByMe;
+      return `<div class="bday-banner bday-other-banner">
+        <button type="button" class="bday-other-open" data-bi="${i}">
+          <span class="bday-banner-icon">🎂</span>
+          <span class="bday-banner-text">今日は${nm}先生のお誕生日です
+            <span class="bday-banner-sub">${otherBouquetLine(t)}</span></span>
+        </button>
+        <button type="button" class="bq-send${sent ? " sent" : ""}" data-bi="${i}" ${sent ? "disabled" : ""} aria-label="${nm}先生に花束を贈る">
+          <span class="bq-send-icon">💐</span><span class="bq-send-label">${sent ? "贈りました" : "花束を贈る"}</span>
+        </button>
+      </div>`;
     }).join("");
+  }
+  function otherPopupBouquetHtml(t, i) {
+    const from = Array.isArray(t.bouquetFrom) ? t.bouquetFrom : [];
+    const sent = !!t.sentByMe;
+    return `<div class="bq-pop">
+      <div class="bq-pop-line">${from.length ? `💐 <b>${from.length}人</b>が花束を贈りました<br><span class="bq-pop-names">${bouquetNamesText(from, 6)}</span>` : "まだだれも花束を贈っていません"}</div>
+      <button type="button" class="bq-send-big${sent ? " sent" : ""}" data-bi="${i}" ${sent ? "disabled" : ""}>${sent ? "💐 花束を贈りました" : "💐 花束を贈る"}</button>
+    </div>`;
   }
   function showOtherBirthdayPopup(i) {
     const t = otherBirthdays()[i];
@@ -661,25 +801,138 @@
     const nm = escapeHtml(otherBirthdayName(t));
     const overlay = document.createElement("div");
     overlay.id = "bday-overlay"; overlay.className = "bday-overlay";
+    overlay.dataset.bi = String(i);
     overlay.innerHTML = `<div class="bday-modal" role="dialog" aria-modal="true">
       <p class="bday-emoji">🎂🎉</p>
       <p class="bday-title">今日は${nm}先生の<br>お誕生日です</p>
       ${t.n ? `<p class="bday-sub-line">コネクト入社後、<b>${t.n}回目</b>のお誕生日です</p>` : ""}
       ${t.animal ? `<div class="bday-animal"><div class="bday-animal-who">${nm}先生は</div><div class="bday-animal-emoji">${t.animal.emoji}</div><div class="bday-animal-name">動物占いで「${escapeHtml(t.animal.name)}」タイプです</div><div class="bday-animal-desc">${escapeHtml(t.animal.desc)}</div></div>` : ""}
+      <div id="bq-pop-slot">${otherPopupBouquetHtml(t, i)}</div>
       <p class="bday-hint">見かけたら、ぜひ一言お祝いを伝えましょう!</p>
-      <button type="button" class="bday-close">おめでとうございます🎉</button>
+      <button type="button" class="bday-close bday-close-sub">とじる</button>
     </div>`;
     document.body.appendChild(overlay);
-    const close = () => overlay.remove();
+    const close = () => { overlay.remove(); maybeShowBouquetArrival(); };
     overlay.querySelector(".bday-close").addEventListener("click", close);
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    bindBouquetSendButtons(overlay);
+  }
+
+  // ===== 花束を贈る(ほかの講師) =====
+  // ワンタップで贈れる。押した瞬間に画面を「贈りました」にして演出を出し、裏で送信する(失敗したら元に戻す)
+  const bqSending = new Set();
+  function bindBouquetSendButtons(root) {
+    root.querySelectorAll(".bq-send, .bq-send-big").forEach((el) => el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sendBouquet(Number(el.dataset.bi), el);
+    }));
+  }
+  function playBouquetSend(srcEl) {
+    const r = srcEl ? srcEl.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const layer = document.createElement("div");
+    layer.className = "bq-fx";
+    let h = `<span class="bq-fly" style="left:${x}px;top:${y}px;">💐</span>`;
+    const bits = ["🌸", "💗", "🌷", "✨", "🌸", "💗", "🌼", "✨", "🌹", "💗"];
+    bits.forEach((c, k) => {
+      const ang = (Math.PI * 2 * k) / bits.length - Math.PI / 2;
+      const dist = 60 + Math.random() * 30;
+      h += `<span class="bq-bit" style="left:${x}px;top:${y}px;--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist)}px;animation-delay:${(Math.random() * 0.08).toFixed(2)}s;">${c}</span>`;
+    });
+    layer.innerHTML = h;
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1500);
+  }
+  function refreshBirthdayUi() {
+    const area = document.getElementById("bday-area");
+    if (area) { area.innerHTML = birthdayBannerHtml() + otherBirthdayBannersHtml(); bindBirthdayArea(); }
+    const ov = document.getElementById("bday-overlay");
+    const slot = document.getElementById("bq-pop-slot");
+    if (ov && slot && ov.dataset.bi !== undefined) {
+      const i = Number(ov.dataset.bi), t = otherBirthdays()[i];
+      if (t) { slot.innerHTML = otherPopupBouquetHtml(t, i); bindBouquetSendButtons(slot); }
+    }
+  }
+  function saveDataCache() {
+    try { appCacheSet(APP_CACHE_KEY, currentData); } catch (err) {}
+  }
+  async function sendBouquet(i, srcEl) {
+    const t = otherBirthdays()[i];
+    if (!t || t.sentByMe) return;
+    const key = noSpace(t.name);
+    if (bqSending.has(key)) return;
+    bqSending.add(key);
+    const me = noSpace(currentData.teacherName);
+    const before = Array.isArray(t.bouquetFrom) ? t.bouquetFrom.slice() : [];
+    t.sentByMe = true;
+    t.bouquetFrom = before.indexOf(me) >= 0 ? before : before.concat(me);
+    t.bouquetCount = t.bouquetFrom.length;
+    playBouquetSend(srcEl);
+    refreshBirthdayUi();
+    showToast(`${key}先生に花束を贈りました💐`);
+    try {
+      const res = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "sendBouquet", teacherId, toName: t.name }) });
+      const r = await res.json();
+      if (!r.ok) throw new Error(r.error || "error");
+      if (Array.isArray(r.bouquetFrom)) { t.bouquetFrom = r.bouquetFrom; t.bouquetCount = r.bouquetFrom.length; }
+    } catch (err) {
+      t.sentByMe = false; t.bouquetFrom = before; t.bouquetCount = before.length;
+      showToast("花束を贈れませんでした。電波の良い場所でもう一度お試しください");
+    }
+    bqSending.delete(key);
+    saveDataCache();
+    refreshBirthdayUi();
+  }
+
+  // ===== 誕生日の日だけ、花束の届き具合をときどき確認する =====
+  // アプリを開いている間は1分ごと、ほかのアプリから戻ってきたときにも確認する(誕生日の人がいない日は何もしない)
+  let bqWatchTimer = null;
+  function startBouquetWatch() {
+    if (bqWatchTimer || !(birthdayInfo() || otherBirthdays().length)) return;
+    bqWatchTimer = setInterval(() => { if (document.visibilityState === "visible") refreshBouquets(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshBouquets(); });
+  }
+  let bqRefreshing = false;
+  async function refreshBouquets() {
+    if (bqRefreshing || !currentData) return;
+    bqRefreshing = true;
+    try {
+      const res = await fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "getBouquets", teacherId }) });
+      const r = await res.json();
+      if (r && r.ok) {
+        if (currentData.birthday && Array.isArray(r.myBouquetFrom)) currentData.birthday.bouquetFrom = r.myBouquetFrom;
+        if (Array.isArray(r.birthdayTeachers)) {
+          // 送信中の相手は、手元の「贈りました」表示を優先する
+          const old = otherBirthdays();
+          currentData.birthdayTeachers = r.birthdayTeachers.map((nt) => {
+            const ot = old.find((o) => noSpace(o.name) === noSpace(nt.name));
+            return ot && bqSending.has(noSpace(nt.name)) ? ot : nt;
+          });
+        }
+        saveDataCache();
+        refreshBirthdayUi();
+        maybeShowBouquetArrival();
+      }
+    } catch (err) {}
+    bqRefreshing = false;
   }
 
   function maybeShowBirthdayPopup() {
     if (!birthdayInfo()) return;
     const key = "connect-bday-shown-" + todayKey();
-    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch (err) {}
-    showBirthdayPopup();
+    let shown = false;
+    try { shown = !!localStorage.getItem(key); if (!shown) localStorage.setItem(key, "1"); } catch (err) {}
+    // その日はじめて開いたときはお祝いメッセージ → 閉じたら花束の演出。2回目以降は、新しい花束があるときだけ演出
+    if (!shown) showBirthdayPopup();
+    else maybeShowBouquetArrival();
+  }
+
+  function bindBirthdayArea() {
+    const bdayBanner = document.getElementById("bday-banner");
+    if (bdayBanner) bdayBanner.addEventListener("click", () => showBirthdayPopup());
+    document.querySelectorAll(".bday-other-open").forEach((el) => el.addEventListener("click", () => showOtherBirthdayPopup(Number(el.dataset.bi))));
+    const area = document.getElementById("bday-area");
+    if (area) bindBouquetSendButtons(area);
   }
 
   function renderShell() {
@@ -688,8 +941,7 @@
       <p class="eyebrow">個別指導塾コネクト 講師用</p>
       <h1>CONNEC＋</h1>
       <p class="teacher-name">${escapeHtml(data.teacherName)} 先生</p>
-      ${birthdayBannerHtml()}
-      ${otherBirthdayBannersHtml()}
+      <div id="bday-area">${birthdayBannerHtml()}${otherBirthdayBannersHtml()}</div>
       <div id="tab-content"></div>
       <nav class="tabbar">
         <button class="tab-btn ${currentTab === "schedule" ? "active" : ""}" data-tab="schedule"><span class="tab-icon">📅</span>スケジュール${data.hasUnreadSchedule ? '<span class="tab-unread-dot"></span>' : ""}</button>
@@ -701,9 +953,7 @@
       </nav>
     `;
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    const bdayBanner = document.getElementById("bday-banner");
-    if (bdayBanner) bdayBanner.addEventListener("click", showBirthdayPopup);
-    document.querySelectorAll(".bday-other-banner").forEach((el) => el.addEventListener("click", () => showOtherBirthdayPopup(Number(el.dataset.bi))));
+    bindBirthdayArea();
     const tabEl = document.getElementById("tab-content");
     if (currentTab === "schedule") renderSchedule(tabEl);
     else if (currentTab === "grades") renderGrades(tabEl);
