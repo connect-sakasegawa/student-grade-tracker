@@ -251,12 +251,18 @@
 
   .schedule-month-select { margin-bottom: 14px; }
   .schedule-updated-note { font-size: 12px; color: var(--muted); text-align: right; margin: 0 0 14px; }
-  .schedule-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .schedule-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  /* 見出し(〇限・時間)を画面上に固定するため、外枠ではスクロールさせない(表は幅100%に収まる) */
+  .schedule-scroll { overflow: visible; }
+  .schedule-table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .schedule-col-date { width: 66px; }
-  .schedule-table th, .schedule-table td { border: 1px solid var(--line); padding: 4px 2px; text-align: center; font-size: 10px; overflow: hidden; }
+  .schedule-table th, .schedule-table td { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 2px; text-align: center; font-size: 10px; overflow: hidden; }
   .schedule-table th { background: var(--paper); color: var(--muted); font-weight: 700; }
   .schedule-table th.schedule-time-row { font-weight: 500; font-size: 8.5px; color: var(--muted); }
+  /* 見出し行を下にスクロールしても画面の上に残す(iPhoneのホーム画面アプリでは時計の下に止まる) */
+  .schedule-table thead th { position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; background: var(--paper); box-shadow: 0 1px 0 var(--line); }
+  .schedule-table thead th .schedule-th-period { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .schedule-table thead th .schedule-th-time { display: block; font-size: 8.5px; font-weight: 500; color: var(--muted); line-height: 1.25; margin-top: 1px; }
+  .schedule-safe-cover { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--paper); z-index: 21; }
   .schedule-table td.schedule-daycell { background: var(--paper); font-weight: 700; color: var(--ink); text-align: left; padding-left: 4px; font-size: 10px; white-space: normal; line-height: 1.3; }
   .schedule-table tr.schedule-today td { background: #FBE7D0; }
   .schedule-table td.schedule-cell-changed { background: #FFF6C4; font-weight: 700; color: #8A6A1E; }
@@ -265,6 +271,10 @@
   .schedule-table tr td.schedule-nostudy { font-weight: 700; font-size: 12px; letter-spacing: .2em; }
   .schedule-table tr.schedule-nostudy-row td.schedule-cell-changed { background: #FFF6C4; color: #8A6A1E; }
   .schedule-table td.schedule-daycell .schedule-nostudy-tag { display: block; font-size: 9px; color: #2F3542; }
+  /* 一部の時限だけ自習不可(例: 1〜3限) */
+  .schedule-table tr td.schedule-nostudy.schedule-nostudy-narrow { font-size: 9px; letter-spacing: 0; white-space: nowrap; }
+  .schedule-table tr td.schedule-nostudy-cell { background: #BFC4CC; color: #2F3542; }
+  .schedule-table tr td.schedule-nostudy-cell.schedule-cell-changed { background: #FFF6C4; color: #8A6A1E; }
   .schedule-legend-swatch.nostudy { background: #BFC4CC; border-color: #A3A9B3; }
   .schedule-legend { font-size: 11px; color: var(--muted); margin: 10px 0 0; display: flex; align-items: center; gap: 6px; }
   .schedule-legend-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #FFF6C4; border: 1px solid var(--line); }
@@ -3364,10 +3374,27 @@
   // ---------- スケジュールタブ ----------
   const SCHEDULE_PERIODS = ["1限", "2限", "3限", "4限", "5限", "6限"];
   // 自習不可の日。スケジュールのその日を灰色で塗りつぶし、右側の文字を表示します。
-  // 追加するときは "年-月-日": "表示する文字" を1行ずつ足してください(例: "2027-01-10": "自習不可",)
+  // 1日まるごと自習不可 → "年-月-日": "表示する文字",  (例: "2027-01-10": "自習不可",)
+  // 一部の時限だけ自習不可 → "年-月-日": { label: "表示する文字", periods: [時限の数字] },  (例: 1〜3限なら periods: [1, 2, 3])
   const NO_STUDY_DAYS = {
     "2026-12-13": "自習不可",
+    "2027-01-17": { label: "自習不可", periods: [1, 2, 3] },
   };
+  // NO_STUDY_DAYS の1日分を読み取る。periods が null なら1日まるごと、配列なら ["1限","2限",...] の時限だけ
+  function noStudyInfo(dateKey) {
+    const v = NO_STUDY_DAYS[dateKey];
+    if (!v) return null;
+    if (typeof v === "string") return { label: v, periods: null };
+    const ps = Array.isArray(v.periods) && v.periods.length ? v.periods.map((p) => String(p).replace(/限$/, "") + "限") : null;
+    return { label: v.label || "自習不可", periods: ps };
+  }
+  // ["1限","2限","3限"] → "1〜3限"、続いていなければ "1・3限"
+  function noStudyPeriodText(periods) {
+    const nums = periods.map((p) => parseInt(p, 10)).filter((n) => !isNaN(n)).sort((a, b) => a - b);
+    if (nums.length === 0) return "";
+    const seq = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+    return (seq && nums.length > 1 ? `${nums[0]}〜${nums[nums.length - 1]}` : nums.join("・")) + "限";
+  }
   const SCHEDULE_TIMES = ["13:00〜14:20", "14:30〜15:50", "16:00〜17:20", "17:30〜18:50", "19:00〜20:20", "20:30〜21:50"];
   const SCHEDULE_DOW = ["日", "月", "火", "水", "木", "金", "土"];
 
@@ -3447,8 +3474,7 @@
     if (updatedAt) html += `<p class="schedule-updated-note">最終更新:${formatDate(updatedAt)}</p>`;
 
     html += `<div class="schedule-scroll"><table class="schedule-table"><colgroup><col class="schedule-col-date" />${SCHEDULE_PERIODS.map(() => `<col />`).join("")}</colgroup>`;
-    html += `<thead><tr><th rowspan="2">日付</th>${SCHEDULE_PERIODS.map((p) => `<th>${p}</th>`).join("")}</tr>`;
-    html += `<tr>${SCHEDULE_TIMES.map((t) => `<th class="schedule-time-row">${t}</th>`).join("")}</tr></thead><tbody>`;
+    html += `<thead><tr><th>日付</th>${SCHEDULE_PERIODS.map((p, i) => `<th><span class="schedule-th-period">${p}</span><span class="schedule-th-time">${SCHEDULE_TIMES[i] || ""}</span></th>`).join("")}</tr></thead><tbody>`;
 
     let hasNoStudyDay = false;
     for (let day = 1; day <= daysInMonth; day++) {
@@ -3457,9 +3483,11 @@
       const dow = SCHEDULE_DOW[dowIndex];
       const isToday = dateCompact === todayCompact;
       const dowStyle = dowIndex === 0 ? ' style="color:#C0392B;"' : "";
-      const noStudyLabel = NO_STUDY_DAYS[`${year}-${String(monthNum).padStart(2, "0")}-${String(day).padStart(2, "0")}`];
+      const ns = noStudyInfo(`${year}-${String(monthNum).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+      const noStudyLabel = ns && !ns.periods ? ns.label : "";
+      const partPeriods = ns && ns.periods ? ns.periods : null;
+      if (ns) hasNoStudyDay = true;
       if (noStudyLabel) {
-        hasNoStudyDay = true;
         const hasLesson = SCHEDULE_PERIODS.some((period) => cellMap[`${dateCompact}_${period}`]);
         if (!hasLesson) {
           // 授業がない日は、時間の欄をまとめて1つの灰色の枠にして文字を出す
@@ -3467,19 +3495,35 @@
           continue;
         }
       }
-      html += `<tr class="${[isToday ? "schedule-today" : "", noStudyLabel ? "schedule-nostudy-row" : ""].join(" ").trim()}"><td class="schedule-daycell"${dowStyle}>${monthNum}/${day}<br>(${dow})${noStudyLabel ? `<span class="schedule-nostudy-tag">${escapeHtml(noStudyLabel)}</span>` : ""}</td>`;
-      SCHEDULE_PERIODS.forEach((period) => {
+      let rowCells = "";
+      let partLabelShown = false;
+      for (let i = 0; i < SCHEDULE_PERIODS.length; i++) {
+        const period = SCHEDULE_PERIODS[i];
         const cell = cellMap[`${dateCompact}_${period}`];
-        if (!cell) { html += `<td></td>`; return; }
+        const partGray = !!partPeriods && partPeriods.indexOf(period) !== -1;
+        if (partGray && !cell) {
+          // 一部の時限だけ自習不可: 授業のない灰色の時限は続けて1つの枠にまとめ、最初の枠に文字を出す
+          let span = 1;
+          while (i + span < SCHEDULE_PERIODS.length && partPeriods.indexOf(SCHEDULE_PERIODS[i + span]) !== -1 && !cellMap[`${dateCompact}_${SCHEDULE_PERIODS[i + span]}`]) span++;
+          rowCells += `<td class="schedule-nostudy${span === 1 ? " schedule-nostudy-narrow" : ""}"${span > 1 ? ` colspan="${span}"` : ""}>${partLabelShown ? "" : escapeHtml(ns.label)}</td>`;
+          partLabelShown = true;
+          i += span - 1;
+          continue;
+        }
+        if (!cell) { rowCells += `<td></td>`; continue; }
         const isChanged = cell.changed === true || cell.changed === "TRUE" || cell.changed === "true";
-        html += `<td class="${isChanged ? "schedule-cell-changed" : ""}">${escapeHtml(cell.subject)}</td>`;
-      });
-      html += `</tr>`;
+        const cls = [isChanged ? "schedule-cell-changed" : "", partGray ? "schedule-nostudy-cell" : ""].join(" ").trim();
+        rowCells += `<td class="${cls}">${escapeHtml(cell.subject)}</td>`;
+      }
+      // 日付の下の小さい文字: 1日まるごとなら表示文字、一部の時限で枠に文字が出せなかったときは「1〜3限自習不可」
+      const dayTag = noStudyLabel || (partPeriods && !partLabelShown ? `${noStudyPeriodText(partPeriods)}${ns.label}` : "");
+      html += `<tr class="${[isToday ? "schedule-today" : "", noStudyLabel ? "schedule-nostudy-row" : ""].join(" ").trim()}"><td class="schedule-daycell"${dowStyle}>${monthNum}/${day}<br>(${dow})${dayTag ? `<span class="schedule-nostudy-tag">${escapeHtml(dayTag)}</span>` : ""}</td>${rowCells}</tr>`;
     }
 
     html += `</tbody></table></div>`;
+    html += `<div class="schedule-safe-cover"></div>`;
     html += `<p class="schedule-legend"><span class="schedule-legend-swatch"></span>前回から日時が変更になったコマ</p>`;
-    if (hasNoStudyDay) html += `<p class="schedule-legend"><span class="schedule-legend-swatch nostudy"></span>自習不可の日（自習はできません）</p>`;
+    if (hasNoStudyDay) html += `<p class="schedule-legend"><span class="schedule-legend-swatch nostudy"></span>自習不可（灰色の日・時間は自習できません）</p>`;
     html += `</div>`;
 
     html += koshuCounterHtml(monthNum);
