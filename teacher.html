@@ -84,12 +84,18 @@
   .schedule-month-select { margin-bottom: 14px; }
   .schedule-month-select select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; font-family: inherit; background: #fff; color: var(--ink); }
   .schedule-updated-note { font-size: 12px; color: var(--muted); text-align: right; margin: 0 0 14px; }
-  .schedule-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .schedule-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  /* 見出し(〇限・時間)を画面上に固定するため、外枠ではスクロールさせない(表は幅100%に収まる) */
+  .schedule-scroll { overflow: visible; }
+  .schedule-table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .schedule-col-date { width: 60px; }
-  .schedule-table th, .schedule-table td { border: 1px solid var(--line); padding: 4px 2px; text-align: center; font-size: 10px; overflow: hidden; }
+  .schedule-table th, .schedule-table td { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 2px; text-align: center; font-size: 10px; overflow: hidden; }
   .schedule-table th { background: var(--paper); color: var(--muted); font-weight: 700; }
   .schedule-table th.schedule-time-row { font-weight: 500; font-size: 8.5px; color: var(--muted); }
+  /* 見出し行を下にスクロールしても画面の上に残す(iPhoneのホーム画面アプリでは時計の下に止まる) */
+  .schedule-table thead th { position: -webkit-sticky; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; background: var(--paper); box-shadow: 0 1px 0 var(--line); }
+  .schedule-table thead th .schedule-th-period { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .schedule-table thead th .schedule-th-time { display: block; font-size: 8.5px; font-weight: 500; color: var(--muted); line-height: 1.25; margin-top: 1px; }
+  .schedule-safe-cover { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--paper); z-index: 21; }
   .schedule-table td.schedule-daycell { background: var(--paper); font-weight: 700; color: var(--ink); text-align: left; padding-left: 4px; font-size: 10px; white-space: normal; line-height: 1.3; }
   .schedule-table tr.schedule-today td { background: #E2EBF9; }
   .schedule-table td.schedule-cell-changed { background: #FFF6C4; font-weight: 700; color: #8A6A1E; }
@@ -1141,8 +1147,7 @@
     if (updatedAt) html += `<p class="schedule-updated-note">最終更新:${formatDate(updatedAt)}</p>`;
 
     html += `<div class="schedule-scroll"><table class="schedule-table"><colgroup><col class="schedule-col-date" />${SCHEDULE_PERIODS.map(() => `<col />`).join("")}</colgroup>`;
-    html += `<thead><tr><th rowspan="2">日付</th>${SCHEDULE_PERIODS.map((p) => `<th>${p}</th>`).join("")}</tr>`;
-    html += `<tr>${SCHEDULE_TIMES.map((t) => `<th class="schedule-time-row">${t}</th>`).join("")}</tr></thead><tbody>`;
+    html += `<thead><tr><th>日付</th>${SCHEDULE_PERIODS.map((p, i) => `<th><span class="schedule-th-period">${p}</span><span class="schedule-th-time">${SCHEDULE_TIMES[i] || ""}</span></th>`).join("")}</tr></thead><tbody>`;
 
     for (let day = 1; day <= daysInMonth; day++) {
       const dateCompact = `${year}${String(monthNum).padStart(2, "0")}${String(day).padStart(2, "0")}`;
@@ -1167,6 +1172,7 @@
     }
 
     html += `</tbody></table></div>`;
+    html += `<div class="schedule-safe-cover"></div>`;
     html += `<p class="schedule-legend"><span class="schedule-legend-swatch"></span>前回から日時が変更になったコマ</p>`;
     html += `</div>`;
     el.innerHTML = html;
