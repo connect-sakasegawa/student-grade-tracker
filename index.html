@@ -733,6 +733,163 @@
   .od-toc-item small { display: block; font-size: 11.5px; color: var(--muted); }
   .od-toc-item .od-cnt { flex: none; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
   .od-toc-item .od-cnt.all { color: var(--od-ok); }
+  /* v45 志望校カード（3アプリ共通） */
+  .uv-tag { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 7px; vertical-align: 1px; line-height: 1.4; }
+  .uv-tag.new { background: #C0392B; color: #fff; }
+  .uv-tag.plan { background: #E4ECF8; color: #2A5FB4; }
+  .uv-tag.off, .uv-tag.ng { background: #ECE8E3; color: #777; }
+  .uv-tag.pass { background: #FDE9EF; color: #C2185B; }
+  .uv-sc { position: relative; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 12px; padding: 11px 12px 10px; margin-bottom: 10px; }
+  .uv-sc.compact { padding: 8px 10px; margin-bottom: 7px; }
+  .uv-sc.off { border-left-color: #bbb; background: #F6F3EF; }
+  .uv-sc.off .uv-sc-name, .uv-sc.off .uv-sc-fac, .uv-sc.off .uv-sc-meth { color: #999; text-decoration: line-through; }
+  .uv-sc-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+  .uv-sc-rank { font-size: 12px; font-weight: 800; color: var(--brand); }
+  .uv-sc.off .uv-sc-rank { color: #999; }
+  .uv-sc-name { font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .uv-sc.compact .uv-sc-name { font-size: 14.5px; }
+  .uv-sc-fac { font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+  .uv-sc-meth { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; font-size: 12.5px; padding: 5px 0; border-top: 1px dashed var(--line); }
+  .uv-sc-meth .d { font-weight: 800; white-space: nowrap; text-align: right; }
+  .uv-sc-meth .rs { grid-column: 1 / 3; font-size: 11.5px; color: #C0392B; }
+  .uv-sc-subj { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .uv-my { margin-top: 8px; background: #F4F7FC; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; line-height: 1.55; }
+  .uv-my b.gap { color: #C0392B; }
+  .uv-my b.over { color: var(--growth, #3E7C59); }
+  .uv-my-src { display: block; color: var(--muted); font-size: 10.5px; }
+  .uv-bar { position: relative; height: 8px; border-radius: 999px; background: #DDE5F2; margin: 5px 0 3px; }
+  .uv-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #2A5FB4; }
+  .uv-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #C0392B; }
+  .uv-ct { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .uv-diff { display: block; font-size: 12px; line-height: 1.6; }
+  .uv-diff.add::before { content: "＋ "; color: #3E7C59; font-weight: 800; }
+  .uv-diff.del::before { content: "－ "; color: #C0392B; font-weight: 800; }
+  .uv-diff.chg::before { content: "↻ "; color: #2A5FB4; font-weight: 800; }
+  .uv-diff.res::before { content: "✓ "; color: #C2185B; font-weight: 800; }
+  .uv-chgbox { background: #FDECEA; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+  .uv-chgbox b { font-size: 12px; }
+  /* v45 志望校入力（生徒アプリ） */
+  .uv-sec { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .uv-hint { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .uv-mini { flex: none; white-space: nowrap; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 34px; }
+  .uv-mini.brand { border-color: var(--brand); color: var(--brand); }
+  .uv-mini.icon { min-width: 36px; }
+  .uv-mini:disabled { opacity: .35; cursor: default; }
+  .uv-proxy { background: #1F2A44; color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 0 0 10px; line-height: 1.5; }
+  .uv-proxy span { display: block; font-size: 11.5px; opacity: .85; }
+  .uv-moshi { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #E4ECF8; border: 1px solid #C9D8F0; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+  .uv-moshi .l { font-size: 11.5px; color: #2A5FB4; font-weight: 700; }
+  .uv-moshi .v { font-size: 13px; font-weight: 800; }
+  .uv-moshi .v big { font-size: 20px; color: #2A5FB4; }
+  .uv-moshi .none { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .uv-ctcard { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; margin-bottom: 12px; }
+  .uv-ctsum { font-size: 12.5px; line-height: 1.55; }
+  .uv-ctsum span { display: block; color: var(--muted); font-size: 11.5px; }
+  .uv-sc-act { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .uv-sc-act .sp { flex: 1; }
+  .uv-result { margin-top: 8px; padding: 8px 9px; border-radius: 8px; background: #FFF8E1; border: 1px dashed #E0B84E; font-size: 12px; }
+  .uv-result .btns { display: flex; gap: 6px; margin-top: 6px; }
+  .uv-result .btns button { flex: 1; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 9px 4px; font-family: inherit; font-size: 13px; font-weight: 800; color: var(--ink); cursor: pointer; }
+  .uv-result .btns button.pass { border-color: #E57399; color: #C2185B; }
+  .uv-result .btns button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .uv-result .btns button.on.pass { background: #C2185B; border-color: #C2185B; }
+  .uv-add { width: 100%; border: 1.5px dashed var(--brand); background: var(--brand-soft); color: var(--brand); border-radius: 12px; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 800; margin: 2px 0 14px; cursor: pointer; }
+  .uv-hist { font-size: 12px; border-top: 1px dashed var(--line); padding: 7px 0; line-height: 1.6; }
+  .uv-hist:first-of-type { border-top: none; }
+  .uv-by { color: var(--muted); font-size: 11px; margin-left: 4px; }
+  .uv-savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; margin: 0 auto; max-width: 560px; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -3px 12px rgba(0,0,0,.08); padding: 10px 14px calc(env(safe-area-inset-bottom) + 12px); display: flex; align-items: center; gap: 10px; }
+  .uv-savebar .msg { display: block; flex: 1; margin: 0; padding: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+  .uv-savebar .msg b { display: block; font-size: 13px; color: var(--ink); }
+  .uv-savebar.dirty .msg b { color: #C0392B; }
+  .uv-savebar .save { border: none; border-radius: 10px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 800; background: var(--brand); color: #fff; box-shadow: 0 3px 0 #A85608; cursor: pointer; }
+  .uv-savebar .save:disabled { background: #E9E2D8; color: #9A8F83; box-shadow: none; cursor: default; }
+  .uv-sheet-bg { position: fixed; inset: 0; z-index: 65; background: rgba(31,42,68,.45); display: flex; justify-content: center; align-items: flex-end; }
+  .uv-sheet { width: 100%; max-width: 560px; max-height: 94vh; max-height: 94dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--paper); border-radius: 18px 18px 0 0; padding: 0 14px; }
+  .uv-sheet-head { position: sticky; top: 0; z-index: 3; background: var(--paper); margin: 0 -14px 8px; padding: 12px 14px 9px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .uv-sheet-head .grab { position: absolute; left: 50%; top: 5px; width: 40px; height: 4px; margin-left: -20px; border-radius: 9px; background: #D6C9B8; }
+  .uv-sheet-head h3 { margin: 4px 0 0; font-size: 16px; }
+  .uv-sheet-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 66; margin: 0 auto; max-width: 560px; background: #fff; border-top: 1px solid var(--line); padding: 10px 14px calc(env(safe-area-inset-bottom) + 12px); display: flex; gap: 8px; }
+  .uv-sheet-foot .ok { flex: 1; border: none; border-radius: 10px; padding: 13px; font-family: inherit; font-size: 15px; font-weight: 800; background: var(--brand); color: #fff; box-shadow: 0 3px 0 #A85608; cursor: pointer; }
+  .uv-sheet-foot .cancel { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 13px 14px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .uv-step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .uv-step-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .uv-step-h .n { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 11.5px; margin-right: 6px; }
+  .uv-step.done .uv-step-h { margin-bottom: 0; }
+  .uv-step .val { font-size: 15px; font-weight: 800; margin-top: 4px; }
+  .uv-chg { border: none; background: none; color: var(--brand); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 4px 0; cursor: pointer; }
+  .uv-search { width: 100%; padding: 11px 12px; border: 1.5px solid var(--brand); border-radius: 10px; font-family: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .uv-num { width: 140px; padding: 11px 12px; border: 1.5px solid var(--brand); border-radius: 10px; font-family: inherit; font-size: 18px; font-weight: 700; background: #fff; color: var(--ink); }
+  .uv-sugg { border: 1px solid var(--line); border-radius: 10px; margin-top: 6px; overflow: hidden; background: #fff; }
+  .uv-sugg button { display: flex; justify-content: space-between; gap: 8px; width: 100%; border: none; border-top: 1px solid var(--line); background: #fff; padding: 12px; font-family: inherit; font-size: 15px; font-weight: 700; text-align: left; color: var(--ink); cursor: pointer; }
+  .uv-sugg button:first-child { border-top: none; }
+  .uv-sugg button small { color: var(--muted); font-weight: 500; font-size: 11.5px; flex: none; }
+  .uv-sugg button.o { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .uv-grp { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 10px 0 5px; }
+  .uv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .uv-chips button, .uv-grid2 button { border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 12px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .uv-chips button.on, .uv-grid2 button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .uv-chips button.o, .uv-grid2 button.o { border-style: dashed; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .uv-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .uv-grid2 button { border-radius: 10px; padding: 10px 6px; font-size: 13px; line-height: 1.3; }
+  .uv-grid2 button.o { grid-column: 1 / 3; }
+  .uv-meth { border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px; margin-bottom: 7px; background: #fff; }
+  .uv-meth.sel { border-color: var(--brand); background: #FFFBF5; }
+  .uv-meth-name { font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+  .uv-meth-name .ctb { font-size: 10.5px; font-weight: 700; color: #2A5FB4; background: #E4ECF8; border-radius: 999px; padding: 1px 6px; margin-left: 4px; }
+  .uv-meth-note { font-size: 11px; color: var(--muted); margin: 2px 0 4px; line-height: 1.45; }
+  .uv-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .uv-dates button { border: 1.5px solid var(--line); background: #fff; border-radius: 9px; padding: 8px 10px; font-family: inherit; font-size: 14px; font-weight: 800; color: var(--ink); min-width: 72px; cursor: pointer; }
+  .uv-dates button small { font-weight: 500; font-size: 11px; }
+  .uv-dates button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .uv-dates button.clash { border-color: #C0392B; }
+  .uv-dates button.clash::after { content: " ⚠"; color: #C0392B; }
+  .uv-dates button.on.clash::after { color: #fff; }
+  .uv-meth-res { font-size: 11.5px; color: #C0392B; margin-top: 5px; }
+  .uv-more { width: 100%; border: none; background: none; color: var(--brand); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 0; cursor: pointer; }
+  .uv-danger { display: block; margin: 6px auto 0; border: none; background: none; color: #C0392B; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px; cursor: pointer; }
+  .uv-del-note { text-align: center; font-size: 11px; color: var(--muted); margin: 0; }
+  .uv-dlg-bg { position: fixed; inset: 0; z-index: 80; background: rgba(31,42,68,.5); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .uv-dlg { width: 100%; max-width: 330px; background: #fff; border-radius: 16px; padding: 18px 16px 14px; text-align: center; }
+  .uv-dlg h4 { margin: 0 0 6px; font-size: 16px; }
+  .uv-dlg p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .uv-dlg button { display: block; width: 100%; border-radius: 10px; padding: 12px; font-family: inherit; font-size: 14.5px; font-weight: 800; margin-top: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .uv-dlg button.p { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .uv-dlg button.d { color: #C0392B; }
+  /* v46 模試の成績（数値） */
+  .mv-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .mv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 14px; }
+  .mv-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .mv-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .mv-tbl th { font-size: 11px; color: var(--muted); font-weight: 700; text-align: center; padding: 4px 3px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .mv-tbl td { text-align: center; padding: 6px 3px; border-bottom: 1px solid #F1E8DC; vertical-align: middle; }
+  .mv-tbl td:first-child, .mv-tbl th:first-child { text-align: left; }
+  .mv-tbl td small { color: var(--muted); font-size: 10.5px; }
+  .mv-tbl tr.tot td { font-weight: 800; background: #FFF8EE; }
+  .mv-avg { font-size: 10.5px; color: var(--muted); }
+  .mv-tbl .up { color: #2A5FB4; font-weight: 800; } .mv-tbl .down { color: #C0392B; font-weight: 800; }
+  .mv-dist, .mv-trend { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .mv-dist-h { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .mv-dist-h span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .mv-drow { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 4.2em; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .mv-drow.tot { font-weight: 800; }
+  .mv-drow .bar { position: relative; height: 10px; background: #F1E8DC; border-radius: 6px; }
+  .mv-drow .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #2A5FB4; border-radius: 6px; }
+  .mv-drow .bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #C0392B; }
+  .mv-drow .g { font-size: 12px; font-weight: 800; text-align: right; }
+  .mv-drow .g.gap { color: #C0392B; } .mv-drow .g.ok { color: var(--growth, #3E7C59); }
+  .mv-note { font-size: 11px; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+  .mv-more { margin-top: 8px; font-size: 12.5px; } .mv-more summary { cursor: pointer; color: var(--brand); font-weight: 700; padding: 4px 0; }
+  .mv-old { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid #F1E8DC; font-size: 12.5px; }
+  .scroll-x { overflow-x: auto; }
+  .mv-in { border-top: 1px solid #F1E8DC; padding: 9px 0; }
+  .mv-in:first-of-type { border-top: none; padding-top: 0; }
+  .mv-in-h { font-size: 13.5px; font-weight: 800; margin-bottom: 5px; }
+  .mv-in-name { width: 100%; margin-bottom: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 16px; background: #fff; color: var(--ink); }
+  .mv-in-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mv-in-g label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+  .mv-in-g input { width: 100%; margin-top: 2px; padding: 9px 4px; border: 1.5px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; background: #fff; color: var(--ink); }
+  .mv-in-g input:focus { border-color: var(--brand); outline: none; }
+  .mv-del { display: block; width: 100%; margin: 4px 0 10px; border: 1px solid #E5B4A8; background: #fff; color: #C0392B; border-radius: 10px; padding: 11px; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -746,13 +903,6 @@
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzLZBA7mn6gGj0VrTIF6ztWv50v0W3syRwdl5nyg5Xq0c94iAef8gpLGZiJpZr2B4rggQ/exec";
   // 学習手帳の公開スイッチ。false のあいだは「現在準備中」と表示する。公開するときは true に書き換える
   const NOTEBOOK_ENABLED = false;
-  // 公開前でも学習手帳を使える生徒(氏名の空白は無視して照合)。全員に公開したら、この設定は使われない
-  const NOTEBOOK_TEST_STUDENTS = ["見本中学生", "見本高校生"];
-  function notebookEnabled() {
-    if (NOTEBOOK_ENABLED) return true;
-    const name = String((currentData && currentData.studentName) || "").replace(/\s/g, "");
-    return NOTEBOOK_TEST_STUDENTS.includes(name);
-  }
   const LOADING_TEXT = `<p class="loading-title">CONNEC＋</p><p class="loading-sub">『自分ひとりで勉強できる力と姿勢を育む』</p>`;
 
   // コネーシャの画像。オリジナルのイラスト(PNGなど)を使うときは、GitHubの icons フォルダに画像をアップロードして、
@@ -876,6 +1026,8 @@
   const STORAGE_KEY_ID = "connect-student-id";
   const urlId = params.get("id");
   const studentId = urlId || localStorage.getItem(STORAGE_KEY_ID);
+  // v45: 講師アプリから「代わりに編集」で開いたとき（志望校入力だけを開く。この端末に生徒IDは覚えない）
+  const UC_PROXY = (urlId && params.get("proxy")) || "";
   const appEl = document.getElementById("app");
 
   let currentData = null;
@@ -1067,6 +1219,12 @@
       appEl.innerHTML = `<div class="id-error">専用リンクが正しくありません。<br />講師から送られたリンクからアクセスしてください。</div>`;
       return;
     }
+    if (UC_PROXY) {
+      currentData = { ok: true, isHighSchool: true };
+      appEl.innerHTML = `<div class="loading-screen">志望校入力を開いています…</div>`;
+      setTimeout(ucOpenShiboForm, 0);
+      return;
+    }
     await loadAndRender();
   }
 
@@ -1110,7 +1268,7 @@
       const cached = appCacheGet(APP_CACHE_KEY);
       if (cached && cached.ok) {
         currentData = cached;
-        if (cached.isElementary && currentTab === "grades") currentTab = notebookEnabled() ? "notebook" : "schedule";
+        if (cached.isElementary && currentTab === "grades") currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
         try { renderShell(); fromCache = true; } catch (err) { currentData = null; }
         if (fromCache) showSyncBadge(true);
       }
@@ -1132,7 +1290,7 @@
     currentData = data;
     if (fromCache) { selectedWeekStart = null; invalidateWeekCache(); }
     if (!selectedWeekStart) selectedWeekStart = data.weekStart;
-    if (data.isElementary && currentTab === "grades") currentTab = notebookEnabled() ? "notebook" : "schedule";
+    if (data.isElementary && currentTab === "grades") currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
     renderShell();
     ucPrefetchShibo();
   }
@@ -1181,7 +1339,7 @@
     const rank = data.rank;
     // 階級は「畑」タブの下に移動した。コネーシャは小学生には表示しない
     if (currentTab === "ranks") currentTab = "garden";
-    if (currentTab === "konesha" && data.isElementary) currentTab = notebookEnabled() ? "notebook" : "schedule";
+    if (currentTab === "konesha" && data.isElementary) currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
     appEl.innerHTML = `
       <p class="eyebrow">個別指導塾コネクト</p>
       <h1>CONNEC＋</h1>
@@ -1194,7 +1352,7 @@
         <p class="grades-guide-item"><strong>得点</strong>テストが返却されたら、なるべく早く入力しましょう。</p>
         <p class="grades-guide-item"><strong>平均点</strong>学校から成績表が返却されたら入力しましょう。小数点以下は切り捨てて入力してください。</p>
         <p class="grades-guide-item"><strong>成績表</strong>下にある「テストごとの記録」から、成績表の写真をアップロードしましょう。</p>
-        ${data.isHighSchool ? `<p class="grades-guide-item"><strong>模試の成績表</strong>模試帳票の「点数」と「志望校判定」がわかるページをアップロードしてください。</p>` : ""}
+        ${data.isHighSchool ? `<p class="grades-guide-item"><strong>模試の成績</strong>下の「模試の成績」に、科目ごとの得点・平均点・偏差値を入れてください。成績表の写真も、確認用にアップロードしてください。</p>` : ""}
       </div>` : ""}
       <div id="tab-content"></div>
       <nav class="tabbar">
@@ -1842,7 +2000,7 @@
   }
 
   // ---- コネーシャ質問チャット ----
-  const KONESHA_DESC_LINES = ["コネクトに住みつく学問の神様", "趣味は寺社仏閣巡り", "カメムシが苦手"];
+  const KONESHA_DESC_LINES = ["コネクトに住みつく学問の神様", "趣味は神社仏閣巡り", "カメムシが苦手"];
   const KONESHA_NO_TEXT_LABEL = "(画像を送りました)";
   const koneshaState = { info: null, infoError: "", loadingInfo: false, category: null, mode: "hint", hintLevel: "light", pending: null, motion: null, voice: false, sessions: { hint: [], explain: [], study: [] }, cur: { hint: null, explain: null, study: null }, view: "board", page: null, full: false, fresh: false, loaded: false, busy: false, draft: "", error: "", image: null, imageBusy: false, el: null };
 
@@ -2384,7 +2542,7 @@
       ${(!isRealHS && !isES) ? '<div id="naishin-section"></div>' : ""}
       <p class="section-title">テストごとの記録</p>
       <div id="tests-list">${tests.length === 0 ? '<div class="card"><p class="empty">まだ記録がありません</p></div>' : ""}</div>
-      ${isRealHS ? renderMockExamSection() : ""}
+      ${isRealHS ? mvStudentSectionHtml() + renderMockExamSection() : ""}
     `;
     const testsListEl = document.getElementById("tests-list");
     tests.forEach((t) => {
@@ -2444,6 +2602,7 @@
     drawNaishin();
     const mockUploadInput = document.getElementById("mock-exam-photo-input");
     if (mockUploadInput) mockUploadInput.addEventListener("change", handleMockExamPhotosSelected);
+    if (isRealHS) mvStartStudent();
   }
 
   function naishinFmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
@@ -2621,7 +2780,7 @@
   function renderMockExamSection() {
     const mockExams = currentData.mockExams || [];
     return `
-      <p class="section-title">模試の成績表</p>
+      <p class="section-title">模試の成績表の写真（確認用）</p>
       <div class="card">
         ${mockExams.map((m) => {
           const statusHtml = m.filled
@@ -2837,7 +2996,7 @@
 
   // ---------- 学習手帳タブ ----------
   function renderNotebook(el) {
-    if (!notebookEnabled()) {
+    if (!NOTEBOOK_ENABLED) {
       el.innerHTML = `
         ${odEntryHtml()}
         <div class="card coming-soon-card">
@@ -3251,7 +3410,7 @@
   function renderGardenStage() {
     const garden = currentData.garden || { nutrientCount: 0, readyCount: 0, missionsPerStage: 3 };
     const n = garden.nutrientCount;
-    let iconSvg = "", statusText = notebookEnabled() ? "まだ何も植えていません。学習手帳でミッションを完了すると育ち始めます" : "まだ何も植えていません。学習手帳が始まったら、ミッションを完了すると育ち始めます";
+    let iconSvg = "", statusText = NOTEBOOK_ENABLED ? "まだ何も植えていません。学習手帳でミッションを完了すると育ち始めます" : "まだ何も植えていません。学習手帳が始まったら、ミッションを完了すると育ち始めます";
     if (n === 1) { iconSvg = SPROUT_ICON; statusText = "芽が出た!"; }
     else if (n === 2) { iconSvg = BUD_ICON; statusText = "つぼみがふくらんできた"; }
     else if (garden.readyCount > 0 && n === 0) { statusText = "次の株を育て始めています"; }
@@ -3613,6 +3772,130 @@
     return ucMethodsFor(k, fac).find((r) => r.method === name) || UC_R.find((r) => r.k === k && r.method === name) || null;
   }
 
+  // ===== v45 志望校：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
+  // 模試の合格目安：河合塾 全統模試のボーダー偏差値（2027年度入試予想・合格可能性50%、学部の代表値。学科・方式で±2.5違うことあり）。年度ごとに作り直す
+  const UC_MEYASU = {"kwansei":{"文学部":55,"教育学部":52.5,"神学部":52.5,"社会学部":52.5,"人間福祉学部":52.5,"国際学部":60,"法学部":55,"総合政策学部":52.5,"経済学部":55,"商学部":55,"理学部":52.5,"工学部":52.5,"生命環境学部":52.5,"建築学部":52.5},"kansai":{"文学部":55,"外国語学部":55,"法学部":55,"政策創造学部":55,"経済学部":57.5,"商学部":55,"社会学部":55,"総合情報学部":50,"社会安全学部":52.5,"ビジネスデータサイエンス学部":52.5,"人間健康学部":52.5,"システム理工学部":52.5,"環境都市工学部":52.5,"化学生命工学部":52.5},"doshisha":{"文学部":60,"神学部":55,"文化情報学部":57.5,"心理学部":60,"グローバル地域文化学部":60,"法学部":60,"政策学部":60,"経済学部":60,"商学部":62.5,"社会学部":57.5,"グローバル・コミュニケーション学部":57.5,"スポーツ健康科学部":55,"理工学部":60,"生命医科学部":60},"ritsumei":{"文学部":55,"総合心理学部":57.5,"産業社会学部":55,"国際関係学部":57.5,"法学部":55,"政策科学部":55,"経済学部":57.5,"経営学部":57.5,"食マネジメント学部":55,"映像学部":52.5,"デザイン・アート学部":55,"スポーツ健康科学部":52.5,"情報理工学部":57.5,"理工学部":52.5,"生命科学部":52.5,"薬学部":55}};
+  const UC_MEYASU_SRC = "河合塾 全統模試 2027年度入試 ボーダー偏差値（学部の代表値）";
+  const UC_ST = { off: "受けない", pass: "合格", fail: "不合格", absent: "欠席" };
+  function ucHasDev(m) { return !!(m && m.dev !== "" && m.dev != null && isFinite(Number(m.dev))); }
+  function ucCardUniv(c) { return c.u === UC_OTHER ? ((c.free || {}).name || "") : ((UC_UM[c.u] || {}).name || ""); }
+  function ucCardFac(c) { return c.u === UC_OTHER ? ((c.free || {}).fac || "") : (c.fac === UC_OTHER ? (c.facFree || "") : (c.fac || "")); }
+  function ucCardDept(c) { return c.u === UC_OTHER ? ((c.free || {}).dept || "") : (c.dept === UC_OTHER ? (c.deptFree || "") : (c.dept || "")); }
+  function ucCardKey(c) { return c.u === UC_OTHER ? "o:" + ((c.free || {}).name || "") : c.u + "|" + ucCardFac(c); }
+  function ucCardLabel(c) { return [ucCardUniv(c), ucCardFac(c)].filter(Boolean).join(" "); }
+  // 志望順位（「受けない」は数えない）
+  function ucRanks(cards) { let r = 0; return (cards || []).map((c) => (c.st === "off" ? 0 : ++r)); }
+  // 試験日の一覧（その志望校）
+  function ucCardExamDates(c) {
+    if (c.u === UC_OTHER) { const d = ucYmdToMd((c.free || {}).date); return d ? [d] : []; }
+    return (c.meths || []).map((mm) => { const r = ucFindMethod(c.u, mm.m, c.fac); return mm.date || (r && r.ex.length === 1 ? r.ex[0] : ""); }).filter(Boolean);
+  }
+  function ucIsPast(md) { const [m, d] = String(md).split("/").map(Number); if (!m) return false; const t = new Date(UC_YEAR, m - 1, d); const now = new Date(); now.setHours(0, 0, 0, 0); return t <= now; }
+  function ucNowMd() { const n = new Date(); return (n.getMonth() + 1) + "/" + n.getDate(); }
+  function ucMeyasuFor(c) { if (!c || c.u === UC_OTHER) return null; const v = (UC_MEYASU[c.u] || {})[c.fac]; return typeof v === "number" ? v : null; }
+  // 模試の合格目安（全統模試の偏差値が入っているときだけ、本人とくらべる）
+  function ucMeyasuHtml(c, moshi, compact) {
+    const mv = ucMeyasuFor(c); if (mv == null || c.st === "off") return "";
+    const dev = ucHasDev(moshi) ? Number(moshi.dev) : null;
+    const zentou = dev != null && mvIsZentou((moshi && moshi.name) || "");
+    if (compact) return `<div class="uv-my">合格目安 <b>${mv.toFixed(1)}</b>${zentou ? `／本人 <b>${dev.toFixed(1)}</b>　${mv - dev > 0 ? `<b class="gap">あと ${(mv - dev).toFixed(1)}</b>` : `<b class="over">目安クリア</b>`}` : ""}<span class="uv-my-src">（全統模試の偏差値）</span></div>`;
+    if (!zentou) return `<div class="uv-my">模試の合格目安（全統模試の偏差値） <b>${mv.toFixed(1)}</b><span class="uv-my-src">${dev != null ? "入っている模試が全統模試ではないので、くらべていません（模試によって偏差値の物差しが違います）。" : "上の「最新の模試」に全統模試の偏差値を入れると、目安とくらべられます。"}</span></div>`;
+    const pct = (v) => Math.max(0, Math.min(100, (v - 40) / 30 * 100));
+    return `<div class="uv-my">模試の合格目安 <b>偏差値 ${mv.toFixed(1)}</b>　あなた <b>${dev.toFixed(1)}</b>　${mv - dev > 0 ? `<b class="gap">あと ${(mv - dev).toFixed(1)}</b>` : `<b class="over">目安クリア</b>`}<div class="uv-bar"><i style="width:${pct(dev)}%"></i><s style="left:${pct(mv)}%"></s></div><span class="uv-my-src">青＝あなた　赤い線＝合格目安（${ucEsc(UC_MEYASU_SRC)}）</span></div>`;
+  }
+  function ucStTagHtml(c) {
+    if (c.st === "off") return `<span class="uv-tag off">受けない</span>`;
+    if (c.st === "pass") return `<span class="uv-tag pass">合格🌸</span>`;
+    if (c.st === "fail" || c.st === "absent") return `<span class="uv-tag ng">${UC_ST[c.st]}</span>`;
+    return `<span class="uv-tag plan">受験予定</span>`;
+  }
+  // 志望校1校分のたたんだカード（extra＝カードの下に足すボタンなど）
+  function ucCardHtml(c, rank, moshi, extra, compact) {
+    const off = c.st === "off";
+    let h = `<div class="uv-sc${off ? " off" : ""}${compact ? " compact" : ""}"><div class="uv-sc-top"><span class="uv-sc-rank">${off ? "―" : "第" + rank + "志望"}</span>${ucStTagHtml(c)}${c._changed ? `<span class="uv-tag new">変更</span>` : ""}</div>`;
+    h += `<div class="uv-sc-name">${ucEsc(ucCardUniv(c) || "（大学名なし）")}</div>`;
+    const sub = [ucCardFac(c), ucCardDept(c)].filter(Boolean).join("　");
+    if (sub) h += `<div class="uv-sc-fac">${ucEsc(sub)}</div>`;
+    if (c.u === UC_OTHER) {
+      const f = c.free || {}; const d1 = ucYmdToMd(f.date), d2 = ucYmdToMd(f.res);
+      if (f.method || d1) h += `<div class="uv-sc-meth"><span>${ucEsc(f.method || "試験")}</span><span class="d">${d1 ? `${d1}（${ucWd(d1)}）` : "日付未定"}</span>${d2 ? `<span class="rs">合格発表 ${d2}（${ucWd(d2)}）</span>` : ""}</div>`;
+    } else {
+      (c.meths || []).forEach((mm) => {
+        const r = ucFindMethod(c.u, mm.m, c.fac);
+        const date = mm.date || (r && r.ex.length === 1 ? r.ex[0] : "");
+        h += `<div class="uv-sc-meth"><span>${ucEsc(mm.m)}</span><span class="d">${date ? `${date}（${ucWd(date)}）` : (r && !r.ex.length ? "共テのみ" : "日程未選択")}</span>${r && r.res ? `<span class="rs">合格発表 ${r.res}（${ucWd(r.res)}）${r.chk ? " ※要項で確認" : ""}</span>` : ""}</div>`;
+      });
+      if (!(c.meths || []).length) h += `<div class="uv-sc-meth"><span style="color:var(--muted)">方式・日程はまだ選んでいません</span><span></span></div>`;
+    }
+    if (!compact && (c.subj || []).length) h += `<div class="uv-sc-subj">受験科目：${ucEsc(c.subj.join("・"))}</div>`;
+    h += ucMeyasuHtml(c, moshi, compact);
+    if (off && c.stAt) h += `<div class="uv-sc-subj">${ucEsc(c.stAt)}に「受けない」に変更</div>`;
+    return h + (extra || "") + `</div>`;
+  }
+  // 志望校の一覧（保護者・講師用。見るだけ）
+  function ucCardsViewHtml(data, opts) {
+    opts = opts || {};
+    const cards = (data && data.cards) || [];
+    const ct = data && data.ct;
+    const ranks = ucRanks(cards);
+    const changedKeys = opts.changedKeys || {};
+    let h = "";
+    if (ct && ct.take) {
+      const lbl = (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", ""])[1];
+      h += `<div class="uv-ct"><b>共通テスト</b> <span class="uv-tag ${ct.take === "yes" ? "plan" : "off"}">${ucEsc(lbl)}</span>${ct.take === "yes" && (ct.subj || []).length ? `<div class="uv-sc-subj">${ucEsc(ct.subj.join("・"))}</div>` : ""}</div>`;
+    }
+    if (opts.moshiList && opts.moshiList.length) h += mvSummaryHtml(opts.moshiList, cards);
+    else if (opts.showMoshi && data && ucHasDev(data.moshi)) h += `<div class="uv-ct"><b>最新の模試</b> ${ucEsc(data.moshi.name || "")}　総合偏差値 <b>${Number(data.moshi.dev).toFixed(1)}</b></div>`;
+    if (!cards.length) return h || `<p class="uc-sub">まだ登録されていません。</p>`;
+    return h + cards.map((c, i) => ucCardHtml(Object.assign({}, c, { _changed: !!changedKeys[ucCardKey(c)] }), ranks[i], data.moshi, "", opts.compact)).join("");
+  }
+  // 前回の保存から何が変わったか → [[種類, 文]]（種類：add 追加 / del 削除・やめる / chg 変更 / res 結果）
+  function ucShiboDiff(prev, cur) {
+    const out = [];
+    const cc = (cur && cur.cards) || [];
+    if (!prev) { out.push(["add", `はじめて登録（${cc.length}校）`]); return out; }
+    const pc = prev.cards || [];
+    const pr = {}, cr = {}, pm = {}, cm = {};
+    ucRanks(pc).forEach((r, i) => { pr[ucCardKey(pc[i])] = r; pm[ucCardKey(pc[i])] = pc[i]; });
+    ucRanks(cc).forEach((r, i) => { cr[ucCardKey(cc[i])] = r; cm[ucCardKey(cc[i])] = cc[i]; });
+    const ms = (c) => c.u === UC_OTHER ? [[(c.free || {}).method || "", ucYmdToMd((c.free || {}).date)].filter(Boolean).join(" ")].filter(Boolean) : (c.meths || []).map((m) => `${m.m} ${m.date || ""}`.trim());
+    cc.forEach((c) => {
+      const k = ucCardKey(c), nm = ucCardLabel(c), p = pm[k];
+      if (!p) { out.push(["add", c.st === "off" ? `${nm} を追加（受けない）` : `${nm} を第${cr[k]}志望に追加`]); return; }
+      const ps = p.st || "", cs = c.st || "";
+      if (ps !== cs) {
+        if (cs === "off") out.push(["del", `${nm} を「受けない」に`]);
+        else if (ps === "off") out.push(["add", `${nm} を受けるに戻す`]);
+        else if (cs) out.push(["res", `${nm}：${UC_ST[cs]}`]);
+        else out.push(["chg", `${nm}：結果を取り消し`]);
+      }
+      if (cs !== "off" && ps !== "off" && pr[k] !== cr[k]) out.push(["chg", `${nm}：第${pr[k]}志望 → 第${cr[k]}志望`]);
+      const a = ms(p), b = ms(c);
+      const ad = b.filter((x) => !a.includes(x)), rm = a.filter((x) => !b.includes(x));
+      if (ad.length) out.push(["add", `${nm}：${ad.join("、")} を追加`]);
+      if (rm.length) out.push(["del", `${nm}：${rm.join("、")} をやめる`]);
+      if (ucCardDept(p) !== ucCardDept(c)) out.push(["chg", `${nm}：学科を「${ucCardDept(c) || "未選択"}」に`]);
+      if ((p.subj || []).join() !== (c.subj || []).join()) out.push(["chg", `${nm}：受験科目を変更`]);
+    });
+    pc.forEach((p) => { if (!cm[ucCardKey(p)]) out.push(["del", `${ucCardLabel(p)} を削除`]); });
+    const pct = prev.ct || {}, cct = (cur && cur.ct) || {};
+    if ((pct.take || "") !== (cct.take || "")) out.push(["chg", `共通テスト：${(UC_CT_TAKE.find((x) => x[0] === cct.take) || ["", "未選択"])[1]}`]);
+    else if ((pct.subj || []).join() !== (cct.subj || []).join()) out.push(["chg", "共通テストの科目を変更"]);
+    const pmo = prev.moshi || {}, cmo = (cur && cur.moshi) || {};
+    if (String(pmo.dev == null ? "" : pmo.dev) !== String(cmo.dev == null ? "" : cmo.dev) || (pmo.name || "") !== (cmo.name || "")) { if (ucHasDev(cmo)) out.push(["chg", `模試：${cmo.name || ""} 偏差値 ${Number(cmo.dev).toFixed(1)}`]); }
+    return out;
+  }
+  // 変わった志望校のキー（カードに「変更」印を付ける）
+  function ucChangedKeys(prev, cur) {
+    const out = {}; if (!prev) return out;
+    const pm = {}; (prev.cards || []).forEach((c) => { pm[ucCardKey(c)] = c; });
+    const pr = {}; ucRanks(prev.cards || []).forEach((r, i) => { pr[ucCardKey(prev.cards[i])] = r; });
+    const cards = (cur && cur.cards) || []; const cr = ucRanks(cards);
+    cards.forEach((c, i) => { const k = ucCardKey(c), p = pm[k]; if (!p || ucCardSig(p) !== ucCardSig(c) || pr[k] !== cr[i]) out[k] = true; });
+    return out;
+  }
+  function ucCardSig(c) { const f = c.free || {}; return JSON.stringify([c.u, ucCardFac(c), ucCardDept(c), (c.meths || []).map((m) => m.m + "@" + (m.date || "")), (c.subj || []).join(), c.st || "", c.u === UC_OTHER ? [f.method || "", f.date || "", f.res || ""] : ""]); }
+  function ucDiffHtml(diff) { return diff.map(([k, t]) => `<span class="uv-diff ${k}">${ucEsc(t)}</span>`).join(""); }
   // 保存された志望校データ → カレンダー用の予定 [{d, t:"ex"|"rs", txt, who}]
   function ucEventsFromShibo(data, who) {
     const ev = [];
@@ -3626,8 +3909,10 @@
       if (d1 || !subj.length) ev.push({ d: "1/16", t: "ex", who, univ: "共テ", txt: `共通テスト 1日目${d1 ? `（${pick(UC_CT_DAY1)}）` : "（科目未選択）"}`, rank: "" });
       if (d2 || !subj.length) ev.push({ d: "1/17", t: "ex", who, univ: "共テ", txt: `共通テスト 2日目${d2 ? `（${pick(UC_CT_DAY2)}）` : "（科目未選択）"}`, rank: "" });
     }
+    const ranks = ucRanks(cards);
     cards.forEach((c, ci) => {
-      const rank = `第${ci + 1}`;
+      if (c.st === "off") return; // v45: 受けないことにした志望校は予定に出さない
+      const rank = `第${ranks[ci]}`;
       if (c.u === UC_OTHER) {
         const f = c.free || {};
         const name = f.name || "自由入力の大学";
@@ -3649,20 +3934,194 @@
     return ev.filter((e) => { const key = `${e.d}|${e.t}|${e.who || ""}|${e.txt}`; if (seen.has(key)) return false; seen.add(key); return true; })
       .sort((a, b) => ucNum(a.d) - ucNum(b.d) || (a.t === "ex" ? -1 : 1));
   }
-  function ucShiboSummaryHtml(data) {
-    const cards = (data && data.cards) || [];
-    const ct = data && data.ct;
-    if (!cards.length && !(ct && ct.take)) return `<p class="uc-sub">まだ登録されていません。</p>`;
-    const ctLabel = ct && ct.take ? (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", ""])[1] : "";
-    const ctHtml = ctLabel ? `<li><b>共通テスト</b> ${ucEsc(ctLabel)}${ct.take === "yes" && (ct.subj || []).length ? `<span style="display:block;color:var(--muted);font-size:11.5px;">科目：${ucEsc(ct.subj.join("・"))}</span>` : ""}</li>` : "";
-    return `<ul style="margin:2px 0 0;padding-left:1.1em;">${ctHtml}${cards.map((c, ci) => {
-      let head;
-      if (c.u === UC_OTHER) { const f = c.free || {}; head = [f.name, f.fac, f.dept].filter(Boolean).join(" "); }
-      else { const u = UC_UM[c.u]; head = [u ? u.name : "", c.fac === UC_OTHER ? c.facFree : c.fac, c.dept === UC_OTHER ? c.deptFree : c.dept].filter(Boolean).join(" "); }
-      const meths = (c.meths || []).map((mm) => { const r = ucFindMethod(c.u, mm.m, c.fac); if (!r) return ""; const date = mm.date || (r.ex.length === 1 ? r.ex[0] : (r.ex.length ? "日程未選択" : "共テのみ")); return `${mm.m}（${date}${r.res ? `／発表 ${r.res}` : ""}）`; }).filter(Boolean);
-      if (c.u === UC_OTHER) { const f = c.free || {}; if (f.date || f.res) meths.push(`試験 ${ucYmdToMd(f.date) || "未定"}／発表 ${ucYmdToMd(f.res) || "未定"}`); }
-      return `<li><b>第${ci + 1}志望</b> ${ucEsc(head)}${meths.length ? `<span class="uc-fac" style="display:block;color:var(--muted);font-size:11.5px;">${ucEsc(meths.join("、"))}</span>` : ""}${(c.subj || []).length ? `<span style="display:block;color:var(--muted);font-size:11.5px;">科目：${ucEsc(c.subj.join("・"))}</span>` : ""}</li>`;
-    }).join("")}</ul>`;
+  // v45: 志望校の中身はカードで表示（保護者・講師）
+  function ucShiboSummaryHtml(data, opts) { return ucCardsViewHtml(data, Object.assign({ compact: true, showMoshi: true }, opts || {})); }
+
+  // ===== v46 模試の成績（数値）：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
+  const MV_KINDS = ["全統記述模試（河合塾）", "全統共通テスト模試（河合塾）", "全統高2模試（河合塾）", "進研模試（ベネッセ）", "駿台全国模試（駿台）", "駿台・ベネッセ 共通テスト模試", "共通テスト本番レベル模試（東進）"];
+  const MV_SUBJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  function mvN(v) { return v === "" || v == null || !isFinite(Number(v)) ? null : Number(v); }
+  function mvF(v) { const n = mvN(v); return n == null ? "" : (Math.round(n * 10) / 10).toString(); }
+  function mvD(v) { const n = mvN(v); return n == null ? "" : n.toFixed(1); } // 偏差値は小数1けたで
+  function mvYm(ym) { const m = /^(\d{4})-(\d{2})$/.exec(ym || ""); return m ? `${m[1]}年${Number(m[2])}月` : ""; }
+  function mvTitle(r) { return `${mvYm(r.ym)} ${r.kind || ""}`; }
+  // 志望校の目安（全統記述模試の偏差値）とくらべてよい模試か
+  function mvIsZentou(kind) { return /全統(記述|高2)?模試/.test(kind || ""); }
+  function mvFirstCard(cards) { return (cards || []).find((c) => c.st !== "off" && c.u) || null; }
+  function mvSubjName(k, o) { const base = (MV_SUBJ.find((x) => x[0] === k) || ["", k])[1]; return o && o.name ? `${base}<small>（${ucEsc(o.name)}）</small>` : base; }
+  // 1回分の表：科目 / 得点 / 平均点との差 / 偏差値
+  function mvRecTableHtml(r) {
+    const rows = MV_SUBJ.filter(([k]) => r.subj && r.subj[k]).map(([k]) => [k, r.subj[k]]);
+    if (r.total && (mvN(r.total.sc) != null || mvN(r.total.dev) != null)) rows.push(["t", r.total]);
+    if (!rows.length) return "";
+    return `<table class="mv-tbl"><thead><tr><th>科目</th><th>得点</th><th>平均との差</th><th>偏差値</th></tr></thead><tbody>${rows.map(([k, o]) => {
+      const sc = mvN(o.sc), full = mvN(o.full), avg = mvN(o.avg), dev = mvN(o.dev);
+      const diff = sc != null && avg != null ? Math.round((sc - avg) * 10) / 10 : null;
+      return `<tr class="${k === "t" ? "tot" : ""}"><td>${k === "t" ? "総合" : mvSubjName(k, o)}</td><td>${sc != null ? `<b>${mvF(sc)}</b>${full != null ? `<small>/${mvF(full)}</small>` : ""}` : "－"}${avg != null ? `<div class="mv-avg">平均 ${mvF(avg)}</div>` : ""}</td><td>${diff == null ? "－" : `<span class="${diff >= 0 ? "up" : "down"}">${diff >= 0 ? "+" : ""}${diff}</span>`}</td><td>${dev != null ? `<b>${mvD(dev)}</b>` : "－"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+  }
+  // 志望校までの距離：第1志望の合格目安（全統模試の偏差値）と、科目ごとの偏差値をくらべる
+  function mvDistHtml(r, cards) {
+    const c = mvFirstCard(cards);
+    const mv = c ? ucMeyasuFor(c) : null;
+    if (!c || mv == null) return "";
+    const label = ucCardLabel(c);
+    if (!mvIsZentou(r.kind)) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">この模試は偏差値の物差しが違うため、志望校の目安とはくらべていません。全統記述模試・全統高2模試（河合塾）を入れると、科目ごとの距離が出ます。</p></div>`;
+    const items = MV_SUBJ.filter(([k]) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null).map(([k, name]) => [name, mvN(r.subj[k].dev)]);
+    if (r.total && mvN(r.total.dev) != null) items.push(["総合", mvN(r.total.dev)]);
+    if (!items.length) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">偏差値を入れると、目安までの距離が出ます。</p></div>`;
+    const pct = (v) => Math.max(0, Math.min(100, (v - 35) / 40 * 100));
+    return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div>${items.map(([name, d]) => {
+      const gap = Math.round((mv - d) * 10) / 10;
+      return `<div class="mv-drow${name === "総合" ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><i style="width:${pct(d)}%"></i><s style="left:${pct(mv)}%"></s></span><span class="g ${gap > 0 ? "gap" : "ok"}">${gap > 0 ? `あと${gap}` : "クリア"}</span></div>`;
+    }).join("")}<p class="mv-note">青＝あなたの偏差値、赤い線＝合格目安（学部の総合の目安を、科目ごとにもあてはめています）。</p></div>`;
+  }
+  // 同じ種類の模試の偏差値の推移（古い→新しい、最大4回）
+  function mvTrendHtml(list) {
+    if (!list || !list.length) return "";
+    const kind = list[0].kind;
+    const same = list.filter((r) => r.kind === kind).slice(0, 4).reverse();
+    if (same.length < 2) return "";
+    const keys = MV_SUBJ.filter(([k]) => same.some((r) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null));
+    const rows = keys.map(([k, name]) => [name, same.map((r) => mvN(((r.subj || {})[k] || {}).dev))]);
+    if (same.some((r) => r.total && mvN(r.total.dev) != null)) rows.push(["総合", same.map((r) => mvN((r.total || {}).dev))]);
+    if (!rows.length) return "";
+    return `<div class="mv-trend"><div class="mv-dist-h">${ucEsc(kind)}の偏差値の推移</div><div class="scroll-x"><table class="mv-tbl"><thead><tr><th>科目</th>${same.map((r) => { const m = /-(\d{2})$/.exec(r.ym || ""); return `<th>${m ? Number(m[1]) + "月" : ""}</th>`; }).join("")}</tr></thead><tbody>${rows.map(([name, vs]) => {
+      return `<tr class="${name === "総合" ? "tot" : ""}"><td>${name}</td>${vs.map((v, i) => { const p = i ? vs[i - 1] : null; const cls = v != null && p != null ? (v > p ? "up" : v < p ? "down" : "") : ""; return `<td>${v == null ? "－" : `<span class="${cls}">${mvD(v)}${cls === "up" ? "↑" : cls === "down" ? "↓" : ""}</span>`}</td>`; }).join("")}</tr>`;
+    }).join("")}</tbody></table></div></div>`;
+  }
+  // 保護者・講師アプリ用：最新の模試＋距離＋推移＋これまでの模試
+  function mvSummaryHtml(list, cards) {
+    if (!list || !list.length) return "";
+    const r = list[0];
+    let h = `<div class="mv-box"><div class="mv-head"><b>模試の成績</b><span>${ucEsc(mvTitle(r))}</span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvTrendHtml(list)}`;
+    if (list.length > 1) h += `<details class="mv-more"><summary>これまでの模試（${list.length}回）</summary>${list.map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}</span><b>${x.total && mvN(x.total.dev) != null ? "総合 " + mvD(x.total.dev) : ""}</b></div>`).join("")}</details>`;
+    return h + `</div>`;
+  }
+
+  // ===== v46 生徒アプリ：模試の成績を数値で入れる（高校生のみ）=====
+  // データは志望校と同じ getShibo の返事（moshiList）に入ってくる。保存・削除の返事も同じ形
+  let mvSheet = null;
+  function mvList() { return (ucShibo && ucShibo.moshiList) || []; }
+  function mvStudentSectionHtml() {
+    if (!ucShibo) { const c = ucReadCache(); if (c) ucShibo = c; }
+    return `<p class="section-title">模試の成績</p><div class="card" id="mv-student">${mvStudentInnerHtml()}</div>`;
+  }
+  function mvStudentInnerHtml() {
+    if (!ucShibo) return `<p class="empty">読み込み中...</p>`;
+    const list = mvList();
+    const cards = (ucShibo.latest && ucShibo.latest.data && ucShibo.latest.data.cards) || [];
+    let h = `<p class="mv-note" style="margin:0 0 8px;font-size:12.5px;">模試の成績表を見ながら、科目ごとの<b>得点・平均点・偏差値</b>を入れよう。志望校までの距離と、偏差値の推移がわかります。</p><button type="button" class="uv-add" id="mv-add">＋ 模試の結果を入れる</button>`;
+    if (!list.length) return h + `<p class="empty" style="margin:0;">まだ入っていません</p>`;
+    const r = list[0];
+    h += `<div class="mv-box"><div class="mv-head"><b>${ucEsc(mvTitle(r))}</b><span><button type="button" class="uv-mini" data-mved="${ucEsc(r.id)}">直す</button></span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvTrendHtml(list)}${r.editor ? `<p class="mv-note">${ucEsc(r.editor)}先生が入力</p>` : ""}</div>`;
+    if (list.length > 1) h += `<p class="mv-dist-h" style="margin:12px 0 4px;">これまでの模試</p>${list.slice(1).map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}${x.total && mvN(x.total.dev) != null ? `<small style="display:block;color:var(--muted);">総合偏差値 ${mvD(x.total.dev)}</small>` : ""}</span><button type="button" class="uv-mini" data-mved="${ucEsc(x.id)}">見る・直す</button></div>`).join("")}`;
+    return h;
+  }
+  function mvRefresh() { const el = document.getElementById("mv-student"); if (!el) return; el.innerHTML = mvStudentInnerHtml(); mvBindStudent(); }
+  function mvBindStudent() {
+    const box = document.getElementById("mv-student"); if (!box) return;
+    const add = document.getElementById("mv-add"); if (add) add.addEventListener("click", () => mvOpenSheet(null));
+    box.querySelectorAll("[data-mved]").forEach((b) => b.addEventListener("click", () => mvOpenSheet(b.dataset.mved)));
+  }
+  // 成績タブを開いたとき：前回の内容ですぐ出して、最新は裏で取りに行く
+  function mvStartStudent() {
+    mvBindStudent();
+    if (ucShibo && ucShiboFresh) return;
+    ucLoadShibo().then(mvRefresh).catch(() => { if (!ucShibo) { const el = document.getElementById("mv-student"); if (el) el.innerHTML = `<p class="empty">通信に失敗しました。電波の良い場所でもう一度開いてください。</p>`; } });
+  }
+  function mvSchoolYear() { const n = new Date(); return n.getMonth() + 1 >= 4 ? n.getFullYear() : n.getFullYear() - 1; }
+  function mvOpenSheet(id) {
+    const r = id ? mvList().find((x) => x.id === id) : null;
+    const sy = mvSchoolYear();
+    let month = String(new Date().getMonth() + 1), fy = sy, kind = MV_KINDS[0], other = "";
+    if (r) {
+      const m = /^(\d{4})-(\d{2})$/.exec(r.ym || "");
+      if (m) { month = String(Number(m[2])); fy = Number(m[2]) >= 4 ? Number(m[1]) : Number(m[1]) - 1; }
+      if (MV_KINDS.indexOf(r.kind) !== -1) kind = r.kind; else { kind = "その他"; other = r.kind || ""; }
+    }
+    const subj = {};
+    MV_SUBJ.forEach(([k, , full]) => { const o = (r && r.subj && r.subj[k]) || {}; subj[k] = { name: o.name || "", sc: mvF(o.sc), full: o.full != null && o.full !== "" ? mvF(o.full) : String(full), avg: mvF(o.avg), dev: mvF(o.dev) }; });
+    const t = (r && r.total) || {};
+    mvSheet = { id: r ? r.id : "", month, fy, kind, other, subj, total: { sc: mvF(t.sc), full: mvF(t.full), avg: mvF(t.avg), dev: mvF(t.dev) } };
+    let el = document.getElementById("mv-sheet");
+    if (!el) {
+      el = document.createElement("div"); el.id = "mv-sheet"; el.className = "uv-sheet-bg"; document.body.appendChild(el);
+      el.addEventListener("click", mvOnSheetClick); el.addEventListener("input", mvOnSheetInput);
+    }
+    document.body.style.overflow = "hidden";
+    mvRenderSheet(true);
+  }
+  function mvCloseSheet() { mvSheet = null; const el = document.getElementById("mv-sheet"); if (el) el.remove(); if (!document.getElementById("uc-overlay")) document.body.style.overflow = ""; }
+  function mvInGrid(k, o, withName) {
+    const f = (fld, label) => `<label>${label}<input type="text" inputmode="decimal" maxlength="6" data-mvk="${k}" data-mvf="${fld}" value="${ucEsc(o[fld] || "")}"></label>`;
+    return `${withName ? `<input class="mv-in-name" type="text" maxlength="20" data-mvk="${k}" data-mvf="name" value="${ucEsc(o.name || "")}" placeholder="${k === "s" ? "科目名（例：日本史）" : "科目名（例：化学）"}">` : ""}<div class="mv-in-g">${f("sc", "得点")}${f("full", "満点")}${f("avg", "平均点")}${f("dev", "偏差値")}</div>`;
+  }
+  function mvRenderSheet(toTop) {
+    const el = document.getElementById("mv-sheet"); if (!el || !mvSheet) return;
+    const s = mvSheet, sy = mvSchoolYear();
+    const old = el.querySelector(".uv-sheet"); const st = old && !toTop ? old.scrollTop : 0;
+    const months = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+    let inner = ucStep(1, "いつの模試？", "", `<div class="uv-chips" style="margin-bottom:8px;">${[sy, sy - 1].map((y) => `<button type="button" class="${s.fy === y ? "on" : ""}" data-mv="fy" data-v="${y}">${y === sy ? "今年度" : "去年度"}（${y}年度）</button>`).join("")}</div><div class="uv-chips">${months.map((m) => `<button type="button" class="${String(m) === s.month ? "on" : ""}" data-mv="month" data-v="${m}">${m}月</button>`).join("")}</div>`);
+    inner += ucStep(2, "どの模試？", "", `<div class="uv-chips">${MV_KINDS.concat(["その他"]).map((k) => `<button type="button" class="${k === s.kind ? "on" : ""}" data-mv="kind" data-v="${ucEsc(k)}">${ucEsc(k)}</button>`).join("")}</div>${s.kind === "その他" ? `<input class="uv-search" style="margin-top:8px;" type="text" maxlength="40" data-mvf="other" value="${ucEsc(s.other)}" placeholder="予備校名と模試名（例：代ゼミ 共通テスト入試プレ）">` : ""}`);
+    inner += ucStep(3, "科目ごとの成績", "", `<p class="mv-note" style="margin:0 0 8px;">受けた科目だけ入れてください。成績表に書いてある数字をそのまま写します（偏差値がわからないときは空のままでOK）。</p>${MV_SUBJ.map(([k, name]) => `<div class="mv-in"><div class="mv-in-h">${name}</div>${mvInGrid(k, s.subj[k], k === "s" || k === "r")}</div>`).join("")}`);
+    inner += ucStep(4, "総合（成績表の「総合」の欄）", "", `<div class="mv-in" style="border:none;padding:0;margin:0;">${mvInGrid("t", s.total, false)}</div><p class="mv-note">志望校の「合格目安」とくらべるのは、総合の偏差値です。</p>`);
+    el.innerHTML = `<div class="uv-sheet" role="dialog" aria-modal="true" aria-label="模試の結果"><div class="uv-sheet-head"><span class="grab"></span><h3>${s.id ? "模試の結果を直す" : "模試の結果を入れる"}</h3><button type="button" class="uv-mini" data-mv="close">閉じる</button></div>${inner}${s.id ? `<button type="button" class="mv-del" data-mv="del">この模試の記録を消す</button>` : ""}<div style="height:90px"></div></div><div class="uv-sheet-foot"><button type="button" class="cancel" data-mv="close">やめる</button><button type="button" class="ok" data-mv="save">保存する</button></div>`;
+    const sh = el.querySelector(".uv-sheet"); if (sh) sh.scrollTop = st;
+  }
+  function mvOnSheetInput(e) {
+    const t = e.target, s = mvSheet; if (!s || !t.dataset) return;
+    if (t.dataset.mvf === "other") { s.other = t.value; return; }
+    const k = t.dataset.mvk, f = t.dataset.mvf; if (!k || !f) return;
+    (k === "t" ? s.total : s.subj[k])[f] = t.value;
+  }
+  function mvToNum(v) { const raw = String(v == null ? "" : v).replace(/[０-９．]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).trim(); if (raw === "") return ""; const n = Number(raw); return isFinite(n) ? n : NaN; }
+  async function mvOnSheetClick(e) {
+    if (e.target.id === "mv-sheet") { mvCloseSheet(); return; }
+    const b = e.target.closest("[data-mv]"); if (!b || !mvSheet) return;
+    const a = b.dataset.mv, s = mvSheet;
+    if (a === "close") { mvCloseSheet(); return; }
+    if (a === "fy") { s.fy = Number(b.dataset.v); mvRenderSheet(); return; }
+    if (a === "month") { s.month = b.dataset.v; mvRenderSheet(); return; }
+    if (a === "kind") { s.kind = b.dataset.v; mvRenderSheet(); return; }
+    if (a === "del") {
+      if (!window.confirm("この模試の記録を消しますか？")) return;
+      b.disabled = true;
+      try {
+        const payload = { action: "deleteMoshi", studentId, id: s.id }; if (UC_PROXY) payload.teacherId = UC_PROXY;
+        const data = await ucPost(payload); if (!data.ok) throw new Error(data.error);
+        ucSaveCount++; ucShibo = data; ucShiboFresh = true; ucWriteCache(data);
+        mvCloseSheet(); mvRefresh(); showToast("模試の記録を消しました");
+      } catch (err) { b.disabled = false; showToast("消せませんでした。もう一度お試しください", "error"); }
+      return;
+    }
+    if (a !== "save") return;
+    // 入力チェック
+    const kind = s.kind === "その他" ? String(s.other || "").trim() : s.kind;
+    if (!kind) { showToast("模試の名前を入れてください", "error"); return; }
+    const conv = (o, label) => {
+      const out = { name: String(o.name || "").trim() };
+      for (const f of ["sc", "full", "avg", "dev"]) { const v = mvToNum(o[f]); if (Number.isNaN(v)) throw new Error(`${label}の数字を確かめてください`); out[f] = v; }
+      if (out.dev !== "" && (out.dev < 20 || out.dev > 90)) throw new Error(`${label}の偏差値は20〜90で入れてください`);
+      if (out.sc !== "" && out.full !== "" && out.sc > out.full) throw new Error(`${label}の得点が満点をこえています`);
+      if (out.avg !== "" && out.full !== "" && out.avg > out.full) throw new Error(`${label}の平均点が満点をこえています`);
+      return out;
+    };
+    const subj = {}; let total;
+    try {
+      MV_SUBJ.forEach(([k, name]) => { const o = conv(s.subj[k], name); if (o.sc !== "" || o.avg !== "" || o.dev !== "") subj[k] = o; });
+      total = conv(s.total, "総合");
+    } catch (err) { showToast(err.message, "error"); return; }
+    if (!Object.keys(subj).length && total.dev === "" && total.sc === "") { showToast("点数か偏差値を1つ以上入れてください", "error"); return; }
+    const m = Number(s.month), y = m >= 4 ? s.fy : s.fy + 1;
+    const rec = { id: s.id, ym: `${y}-${String(m).padStart(2, "0")}`, kind, subj, total: (total.sc !== "" || total.avg !== "" || total.dev !== "") ? total : null };
+    b.disabled = true; b.textContent = "保存中...";
+    try {
+      const payload = { action: "saveMoshi", studentId, rec }; if (UC_PROXY) payload.teacherId = UC_PROXY;
+      const data = await ucPost(payload); if (!data.ok) throw new Error(data.error);
+      ucSaveCount++; ucShibo = data; ucShiboFresh = true; ucWriteCache(data);
+      mvCloseSheet(); mvRefresh(); showToast("模試の結果を保存しました");
+    } catch (err) { b.disabled = false; b.textContent = "保存する"; showToast(err.message && err.message.length < 40 ? err.message : "保存できませんでした。もう一度お試しください", "error"); }
   }
 
   // ---------- カレンダー表示（生徒・保護者・講師で共通） ----------
@@ -3794,8 +4253,8 @@
   let ucShiboFresh = false;   // サーバーから取った最新データかどうか
   let ucShiboPromise = null;  // 取りに行っている途中なら同じものを使う
   let ucSaveCount = 0;
-  function ucReadCache() { try { const s = localStorage.getItem(UC_CACHE_KEY + studentId); return s ? JSON.parse(s) : null; } catch (err) { return null; } }
-  function ucWriteCache(d) { try { localStorage.setItem(UC_CACHE_KEY + studentId, JSON.stringify(d)); } catch (err) {} }
+  function ucReadCache() { if (UC_PROXY) return null; try { const s = localStorage.getItem(UC_CACHE_KEY + studentId); return s ? JSON.parse(s) : null; } catch (err) { return null; } }
+  function ucWriteCache(d) { if (UC_PROXY) return; try { localStorage.setItem(UC_CACHE_KEY + studentId, JSON.stringify(d)); } catch (err) {} }
   function ucFetchShibo() {
     if (ucShiboPromise) return ucShiboPromise;
     const startSave = ucSaveCount;
@@ -3828,7 +4287,7 @@
 
   // 志望校入力の画面から開く（戻るときは入力途中の内容のまま志望校入力に戻る）
   async function ucOpenCalendarStudent() {
-    const body = ucOpenOverlay("大学入試カレンダー", "志望校入力に戻る", () => { ucOpenOverlay("志望校入力", "私の成績表に戻る"); ucRenderForm(); });
+    const body = ucOpenOverlay("大学入試カレンダー", "志望校入力に戻る", () => { ucOpenFormOverlay(); ucRenderForm(); });
     ucCal.day = null; ucCal.view = null; ucCal.month = null;
     const personal = ucForm ? ucEventsFromShibo({ cards: ucCleanCards(ucForm.cards), ct: ucForm.ct }, "") : [];
     ucRenderCalendar(body, {
@@ -3838,25 +4297,47 @@
     const ov = document.getElementById("uc-overlay"); if (ov) ov.scrollTop = 0;
   }
 
-  // ---------- 志望校入力フォーム ----------
-  let ucForm = null; // { cards: [...] }
-  function ucNewCard() { return { u: "", fac: "", facFree: "", dept: "", deptFree: "", meths: [], subj: [], free: {} }; }
+  // ---------- 志望校入力フォーム（v45：たたんだ一覧＋1校ずつ編集シート＋画面下の保存ボタン） ----------
+  // 講師アプリの「面談しながら代わりに編集する」から開いたとき：index.html?id=生徒ID&proxy=講師ID
+  let ucForm = null;   // { ct, moshi, cards }
+  let ucDirty = false; // 保存していない変更があるか
+  let ucSheet = null;  // 下から出る編集画面 { mode: "card"|"ct"|"moshi", ... }
+  // 大学の読み（検索用）
+  const UC_YOMI = { kobe: "こうべだいがく こうだい しんだい", omu: "おおさかこうりつだいがく だいこうだい こうりつ", hyogo: "ひょうごけんりつだいがく けんりつ けんだい", doshisha: "どうししゃだいがく どうだい", ritsumei: "りつめいかんだいがく りつめい", kwansei: "かんせいがくいんだいがく かんがく", kansai: "かんさいだいがく かんだい", kindai: "きんきだいがく きんだい", konan: "こうなんだいがく", ryukoku: "りゅうこくだいがく", kyosan: "きょうとさんぎょうだいがく きょうさん", setsunan: "せつなんだいがく", otemon: "おうてもんがくいんだいがく おうてもん", kobegakuin: "こうべがくいんだいがく しんいん", momoyama: "ももやまがくいんだいがく ももやま", oit: "おおさかこうぎょうだいがく だいこうだい", oue: "おおさかけいざいだいがく だいけいだい", kansaigaidai: "かんさいがいこくごだいがく かんがいだい", seikei: "おおさかせいけいだいがく せいけい", mukogawa: "むこがわだいがく むこじょ", konanwomen: "こうなんじょしだいがく こうじょ", yamato: "やまとだいがく", osakac: "おおさかでんきつうしんだいがく でんつう", dwc: "どうししゃじょしだいがく どうじょ", kwu: "きょうとじょしだいがく きょうじょ" };
+  const UC_MOSHI_KINDS = MV_KINDS.concat(["その他"]); // v46: 予備校名つき（成績タブの模試入力と同じ）
+  function ucNewCard() { return { u: "", fac: "", facFree: "", dept: "", deptFree: "", meths: [], subj: [], free: {}, st: "", stAt: "" }; }
+  // 前の版で保存したデータも同じ形にそろえる（受験日が1日しかない方式は日付を入れておく）
+  function ucNormCard(c) {
+    const out = Object.assign(ucNewCard(), JSON.parse(JSON.stringify(c || {})));
+    out.free = out.free || {}; out.subj = out.subj || []; out.st = out.st || ""; out.stAt = out.stAt || "";
+    out.meths = (out.meths || []).filter((m) => m && m.m).map((m) => { const r = ucFindMethod(out.u, m.m, out.fac); let date = m.date || ""; if (r && !date && r.ex.length === 1) date = r.ex[0]; return { m: m.m, date }; });
+    return out;
+  }
   function ucFormFromShibo(sh) {
     const saved = sh && sh.latest && sh.latest.data;
-    return { ct: saved && saved.ct ? JSON.parse(JSON.stringify(saved.ct)) : { take: "", subj: [] }, cards: saved && saved.cards && saved.cards.length ? JSON.parse(JSON.stringify(saved.cards)) : [ucNewCard()] };
+    return {
+      ct: saved && saved.ct ? JSON.parse(JSON.stringify(saved.ct)) : { take: "", subj: [] },
+      moshi: saved && saved.moshi ? Object.assign({ name: "", dev: "" }, saved.moshi) : { name: "", dev: "" },
+      cards: saved && saved.cards ? saved.cards.map(ucNormCard) : [],
+    };
+  }
+  function ucOpenFormOverlay() {
+    const body = ucOpenOverlay("志望校入力", UC_PROXY ? "講師アプリに戻る" : "私の成績表に戻る", ucTryLeave);
+    const ov = document.getElementById("uc-overlay");
+    if (ov && !document.getElementById("uv-savebar")) ov.insertAdjacentHTML("beforeend", `<div class="uv-savebar" id="uv-savebar"></div>`);
+    return body;
   }
   async function ucOpenShiboForm() {
-    const body = ucOpenOverlay("志望校入力", "私の成績表に戻る");
+    const body = ucOpenFormOverlay();
+    ucDirty = false;
     if (ucShibo && ucShiboFresh) { ucForm = ucFormFromShibo(ucShibo); ucRenderForm(); return; }
     const cached = ucShibo || ucReadCache();
     if (cached) {
       // 前回の内容ですぐ表示 → 最新を裏で確認し、まだ何も触っていなければ差しかえる
       ucShibo = cached;
       ucForm = ucFormFromShibo(cached); ucRenderForm();
-      const snap = JSON.stringify(ucForm);
       ucFetchShibo().then((fresh) => {
-        const formOpen = document.querySelector("#uc-body [data-ucsave]");
-        if (!formOpen || JSON.stringify(ucForm) !== snap) return;
+        if (!document.getElementById("uv-savebar") || ucDirty || ucSheet) return;
         ucForm = ucFormFromShibo(fresh); ucRenderForm();
       }).catch(() => {});
       return;
@@ -3866,135 +4347,342 @@
     ucForm = ucFormFromShibo(ucShibo);
     ucRenderForm();
   }
-  function ucSelect(id, label, opts, val, disabled) {
-    return `<div class="uc-field"><label for="${id}">${label}</label><select id="${id}" ${disabled ? "disabled" : ""}>${opts.map(([v, t]) => `<option value="${ucEsc(v)}" ${String(v) === String(val) ? "selected" : ""}>${ucEsc(t)}</option>`).join("")}</select></div>`;
+  function ucLeave() {
+    ucDirty = false; ucCloseSheet();
+    if (UC_PROXY) { location.href = `teacher.html?teacherId=${encodeURIComponent(UC_PROXY)}`; return; }
+    ucCloseOverlay();
   }
-  function ucInput(id, label, val, type, ph) {
-    return `<div class="uc-field"><label for="${id}">${label}</label><input id="${id}" type="${type || "text"}" value="${ucEsc(val || "")}" placeholder="${ucEsc(ph || "")}" maxlength="60"></div>`;
+  function ucTryLeave() {
+    if (!ucDirty) { ucLeave(); return; }
+    ucDialog("保存していない変更があります", "このまま戻ると、さっきの変更は消えてしまいます。", [
+      { label: "保存して戻る", cls: "p", fn: () => ucSaveShibo(true) },
+      { label: "編集を続ける", fn: () => {} },
+      { label: "保存せずに戻る", cls: "d", fn: ucLeave },
+    ]);
   }
+  window.addEventListener("beforeunload", (e) => { if (ucDirty && document.getElementById("uv-savebar")) { e.preventDefault(); e.returnValue = ""; } });
+  function ucDialog(title, text, buttons) {
+    const old = document.getElementById("uv-dlg"); if (old) old.remove();
+    const el = document.createElement("div");
+    el.id = "uv-dlg"; el.className = "uv-dlg-bg";
+    el.innerHTML = `<div class="uv-dlg" role="dialog" aria-modal="true"><h4>${ucEsc(title)}</h4><p>${ucEsc(text)}</p>${buttons.map((b, i) => `<button type="button" class="${b.cls || ""}" data-i="${i}">${ucEsc(b.label)}</button>`).join("")}</div>`;
+    document.body.appendChild(el);
+    el.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => { el.remove(); buttons[Number(btn.dataset.i)].fn(); }));
+  }
+  function ucMarkDirty(msg) { ucDirty = true; ucRenderForm(); if (msg) showToast(msg); }
+
+  // ---------- 一覧 ----------
   function ucRenderForm() {
     const body = document.getElementById("uc-body");
     if (!body || !ucForm) return;
     const cards = ucForm.cards;
     const events = ucEventsFromShibo({ cards, ct: ucForm.ct }, "");
     const exCount = {}; events.filter((e) => e.t === "ex").forEach((e) => { exCount[e.d] = (exCount[e.d] || 0) + 1; });
-    const saved = ucShibo && ucShibo.latest;
-    let html = `<div class="card grades-guide-card">
-        <p class="grades-guide-title">志望校の入力のしかた</p>
-        <p class="grades-guide-item"><strong>登録</strong>共通テストを受けるかどうかを選んでから、第1志望から順に大学→学部→学科→方式を選び、受験科目をタップして「保存する」を押します。「保存する」ボタンは各枠の下にあり、どれを押しても全部の内容が保存されます。一覧にない大学は、大学の欄のいちばん下「一覧にない大学（自由に書く）」を選んでください。</p>
-        <p class="grades-guide-item"><strong>修正</strong>この画面を開くと、前に保存した内容が入った状態で出ます。変えたいところを選び直して、もう一度「保存する」を押してください。最後に保存した内容が、先生と保護者の方のアプリに表示されます。</p>
-        <p class="grades-guide-item"><strong>やめる・入れかえる</strong>受けなくなった志望校は「削除」、順番を入れかえたいときは「↑ 上へ」を押してから「保存する」を押します。前の内容は下の「変更履歴」に残ります。</p>
-        ${saved && saved.savedAtLabel ? `<p class="grades-guide-item" style="font-weight:700;">最後に保存した日時：${ucEsc(saved.savedAtLabel)}</p>` : ""}
-      </div>
-      <div class="uc-calcard">
+    const ms = ucForm.moshi || {};
+    const ct = ucForm.ct || (ucForm.ct = { take: "", subj: [] });
+    let html = "";
+    if (UC_PROXY) html += `<div class="uv-proxy">✏️ 講師が代わりに編集しています${ucShibo && ucShibo.studentName ? `：<b>${ucEsc(ucShibo.studentName)}</b>さん` : ""}<span>保存すると、変更履歴に先生の名前が残ります。</span></div>`;
+    html += `<p class="uc-sub" style="margin:0 2px 10px;">志望校は「編集」で直せます。最後に画面下の「保存する」を押すと、先生と保護者の方のアプリにも表示されます。</p>`;
+    html += `<div class="uv-moshi"><div><div class="l">最新の模試${ms.name ? `（${ucEsc(ms.name)}）` : ""}</div><div class="v">${ucHasDev(ms) ? `総合偏差値 <big>${Number(ms.dev).toFixed(1)}</big>` : `<span class="none">まだ入っていません</span>`}</div></div><button type="button" class="uv-mini" data-uv="moshi">${ucHasDev(ms) ? "直す" : "入れる"}</button></div>`;
+    const ctLabel = (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", "未選択"])[1];
+    html += `<div class="card uv-ctcard"><div><div class="uv-sec" style="margin:0 0 2px;">共通テスト <span class="uv-tag ${ct.take === "yes" ? "plan" : "off"}">${ucEsc(ctLabel)}</span></div><div class="uv-ctsum">${ct.take === "yes" ? ((ct.subj || []).length ? ucEsc(ct.subj.join("・")) : "科目がまだ選ばれていません") : (ct.take ? "" : "受けるかどうかを選んでください")}<span>1/16（土）・1/17（日）</span></div></div><button type="button" class="uv-mini brand" data-uv="ct">編集</button></div>`;
+    html += `<div class="uv-sec" style="margin:4px 2px 8px;">志望校 ${cards.length > 1 ? `<span class="uv-hint">▲▼で順番を入れかえ</span>` : ""}</div>`;
+    if (!cards.length) html += `<p class="uc-sub" style="margin:0 2px 10px;">まだ志望校がありません。下の「＋ 志望校を追加」から入れてください。</p>`;
+    const ranks = ucRanks(cards);
+    cards.forEach((c, i) => {
+      const off = c.st === "off";
+      const past = !off && ucCardExamDates(c).some(ucIsPast);
+      let extra = "";
+      if (past) extra += `<div class="uv-result">✏️ 試験おつかれさま！結果がわかったら入れてね<div class="btns">${[["pass", "合格"], ["fail", "不合格"], ["absent", "欠席"]].map(([k, t]) => `<button type="button" class="${k === "pass" ? "pass" : ""}${c.st === k ? " on" : ""}" data-uv="res" data-i="${i}" data-k="${k}" aria-pressed="${c.st === k}">${t}</button>`).join("")}</div></div>`;
+      extra += `<div class="uv-sc-act">${off
+        ? `<button type="button" class="uv-mini" data-uv="undo" data-i="${i}">受けるに戻す</button><span class="sp"></span><button type="button" class="uv-mini" data-uv="edit" data-i="${i}">編集</button>`
+        : `<button type="button" class="uv-mini brand" data-uv="edit" data-i="${i}">✏️ 編集</button><button type="button" class="uv-mini" data-uv="off" data-i="${i}">受けない</button><span class="sp"></span><button type="button" class="uv-mini icon" data-uv="up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="上へ">▲</button><button type="button" class="uv-mini icon" data-uv="down" data-i="${i}" ${i === cards.length - 1 ? "disabled" : ""} aria-label="下へ">▼</button>`}</div>`;
+      html += ucCardHtml(c, ranks[i], ms, extra, false);
+    });
+    if (cards.length < UC_MAX_CARDS) html += `<button type="button" class="uv-add" data-uv="add">＋ 志望校を追加</button>`;
+    html += `<div class="card"><p class="section-title" style="margin-top:0;">あなたの受験予定</p>${events.length ? events.map((e) => `<div class="uc-plan-row ${e.t === "rs" ? "rs" : ""}"><span class="d">${e.d}（${ucWd(e.d)}）</span><span>${ucEsc(e.txt)}</span></div>`).join("") : `<p class="uc-sub" style="margin:0;">受験日を選ぶと、ここに日付順で出ます。</p>`}${Object.entries(exCount).filter(([, n]) => n > 1).map(([d, n]) => `<div class="uc-warn">⚠ ${d}（${ucWd(d)}）に試験が${n}つ重なっています</div>`).join("")}</div>`;
+    html += `<div class="uc-calcard">
         <p class="uc-calcard-title">大学入試カレンダー</p>
         <p class="uc-calcard-text">選んだ大学の<b>受験日</b>と<b>合格発表日</b>は、カレンダーで確認できるよ。ほかの大学の日程も見られます。</p>
         <button type="button" class="uc-calcard-btn" id="uc-open-cal"><span>大学入試カレンダーを見る<small>2027年1〜3月の入試日（黒）と合格発表日（赤）</small></span><span class="uc-arrow">›</span></button>
       </div>`;
-    html += `<div class="card"><p class="section-title" style="margin-top:0;">あなたの受験予定</p>${events.length ? events.map((e) => `<div class="uc-plan-row ${e.t === "rs" ? "rs" : ""}"><span class="d">${e.d}（${ucWd(e.d)}）</span><span>${ucEsc(e.txt)}</span></div>`).join("") : `<p class="uc-sub" style="margin:0;">方式と受験日を選ぶと、ここに日付順で出ます。</p>`}${Object.entries(exCount).filter(([, n]) => n > 1).map(([d, n]) => `<div class="uc-warn">⚠ ${d}（${ucWd(d)}）に試験が${n}つ重なっています</div>`).join("")}</div>`;
-    const ct = ucForm.ct || (ucForm.ct = { take: "", subj: [] });
-    html += `<div class="card"><div class="uc-card-head"><span class="uc-rank">共通テスト</span><span class="uc-sub" style="margin:0;">1/16（土）・1/17（日）</span></div>
-      <div class="uc-field"><label>共通テストを受けますか？</label><div class="uc-seg" style="margin:0;">${UC_CT_TAKE.map(([v, t]) => `<button type="button" data-ucct="${v}" class="${ct.take === v ? "on" : ""}" aria-pressed="${ct.take === v}">${t}</button>`).join("")}</div></div>
-      ${ct.take === "yes" ? `<div class="uc-field" style="margin-top:10px;"><label>受験科目（タップで選ぶ）</label>${UC_CT_SUBJ.map(([g, list]) => `<p class="uc-sub" style="margin:6px 0 3px;font-weight:700;">${g}<span style="font-weight:400;">（${UC_CT_DAY1.includes(g) ? "1日目" : "2日目"}）</span></p><div class="uc-subj">${list.map((sj) => `<button type="button" data-ucctsubj="${ucEsc(sj)}" class="${(ct.subj || []).includes(sj) ? "on" : ""}" aria-pressed="${(ct.subj || []).includes(sj)}">${ucEsc(sj)}</button>`).join("")}</div>`).join("")}</div>` : ""}
-      <button type="button" class="uc-save" data-ucsave="1" style="margin-top:12px;">保存する</button>
-    </div>`;
-    cards.forEach((c, ci) => {
-      html += `<div class="card"><div class="uc-card-head"><span class="uc-rank">第${ci + 1}志望</span><span>${ci > 0 ? `<button type="button" class="uc-mini" data-ucup="${ci}">↑ 上へ</button>` : ""}<button type="button" class="uc-mini" data-ucdel="${ci}">削除</button></span></div>`;
-      html += ucSelect(`uc-u-${ci}`, "大学", [["", "選んでください"], ...UC_U.map((u) => [u.key, u.name]), [UC_OTHER, "一覧にない大学（自由に書く）"]], c.u);
-      if (c.u === UC_OTHER) {
-        const f = c.free || {};
-        html += `<div class="uc-free"><p class="uc-sub" style="margin:0 0 6px;color:var(--ink);">一覧にない大学は、自分で入力してください。</p>${ucInput(`uc-fn-${ci}`, "大学名", f.name, "text", "例：明治大学")}${ucInput(`uc-ff-${ci}`, "学部", f.fac, "text", "例：政治経済学部")}${ucInput(`uc-fd-${ci}`, "学科", f.dept, "text", "例：経済学科")}${ucInput(`uc-fm-${ci}`, "方式（わかれば）", f.method, "text", "例：学部別入試")}<div class="uc-two">${ucInput(`uc-fx-${ci}`, "試験日", f.date, "date")}${ucInput(`uc-fr-${ci}`, "合格発表日", f.res, "date")}</div></div>`;
-      } else if (c.u) {
-        const facs = Object.keys(UC_FAC[c.u] || {});
-        html += ucSelect(`uc-f-${ci}`, "学部", [["", "選んでください"], ...facs.map((f) => [f, f]), [UC_OTHER, "一覧にない学部（自由に書く）"]], c.fac);
-        if (c.fac === UC_OTHER) html += ucInput(`uc-ff2-${ci}`, "学部名", c.facFree, "text", "例：〇〇学部");
-        const depts = c.fac && c.fac !== UC_OTHER ? ((UC_FAC[c.u] || {})[c.fac] || []) : [];
-        if (c.fac === UC_OTHER) html += ucInput(`uc-df2-${ci}`, "学科名", c.deptFree, "text", "例：〇〇学科");
-        else {
-          html += ucSelect(`uc-d-${ci}`, "学科", [["", "選んでください"], ...depts.map((d) => [d, d]), [UC_OTHER, "一覧にない学科（自由に書く）"]], c.dept, !c.fac);
-          if (c.dept === UC_OTHER) html += ucInput(`uc-df-${ci}`, "学科名", c.deptFree, "text", "例：〇〇学科");
-        }
-        if (c.fac) {
-          const list = ucMethodsFor(c.u, c.fac);
-          html += `<div class="uc-field"><label>受験する方式と日程</label></div>`;
-          if (!c.meths.length) c.meths.push({ m: "", date: "" });
-          c.meths.forEach((mm, mi) => {
-            const r = list.find((x) => x.method === mm.m) || null;
-            if (r && r.ex.length === 1) mm.date = r.ex[0];
-            if (r && !r.ex.length) mm.date = "";
-            const dateSel = r && r.ex.length > 1
-              ? ucSelect(`uc-md-${ci}-${mi}`, "受験日を選ぶ", [["", "選ぶ"], ...r.ex.map((d) => [d, `${d}（${ucWd(d)}）`])], mm.date)
-              : ucSelect(`uc-md-${ci}-${mi}`, "試験日", [[mm.date || "", r ? (r.ex.length ? `${r.ex[0]}（${ucWd(r.ex[0])}）` : "共テのみ") : "―"]], mm.date || "", true);
-            html += `<div class="uc-meth"><div class="uc-two">${ucSelect(`uc-m-${ci}-${mi}`, "方式", [["", "選んでください"], ...list.map((x) => [x.method, x.method + (x.ct ? "（共テのみ）" : "")])], mm.m)}${dateSel}</div>${r ? `<div class="uc-mres">合格発表 ${r.res ? `${r.res}（${ucWd(r.res)}）` : "未定"}${r.chk ? " ※要項で確認" : ""}</div>${r.note ? `<div class="uc-sub" style="margin:2px 0 0;">${ucEsc(r.note)}</div>` : ""}` : ""}${c.meths.length > 1 ? `<button type="button" class="uc-mini" data-ucmdel="${ci}-${mi}">この方式を外す</button>` : ""}</div>`;
-          });
-          html += `<button type="button" class="uc-add" data-ucmadd="${ci}">＋ 方式を追加</button>`;
-        }
-      }
-      if (c.u) {
-        html += `<div class="uc-field" style="margin-top:10px;"><label>受験科目（タップで選ぶ）</label><div class="uc-subj">${UC_SUBJ.map((s) => `<button type="button" data-ucsubj="${ci}" data-s="${s}" class="${(c.subj || []).includes(s) ? "on" : ""}" aria-pressed="${(c.subj || []).includes(s)}">${s}</button>`).join("")}</div></div>`;
-      }
-      html += `<button type="button" class="uc-save" data-ucsave="1" style="margin-top:12px;">保存する</button></div>`;
-    });
-    if (cards.length < UC_MAX_CARDS) html += `<button type="button" class="uc-add" id="uc-add-card">＋ 志望校を追加</button><div style="height:12px"></div>`;
     const hist = (ucShibo && ucShibo.history) || [];
-    html += `<div class="card" style="margin-top:14px;"><p class="section-title" style="margin-top:0;">変更履歴</p>${hist.length ? hist.map((h) => `<div class="uc-hist"><b>${ucEsc(h.savedAtLabel || "")}</b><div>${ucEsc(h.summary || "")}</div></div>`).join("") : `<p class="uc-sub" style="margin:0;">保存すると、ここに記録が残ります。</p>`}</div>`;
+    html += `<div class="card"><p class="section-title" style="margin-top:0;">変更履歴</p>${hist.length ? hist.map((h, i) => {
+      const prev = hist[i + 1];
+      const diff = h.data ? ucShiboDiff(prev && prev.data ? prev.data : (prev ? { cards: [] } : null), h.data) : null;
+      return `<div class="uv-hist"><b>${ucEsc(h.savedAtLabel || "")}</b>${h.editor ? `<span class="uv-by">（${ucEsc(h.editor)}先生が編集）</span>` : ""}${diff ? (diff.length ? ucDiffHtml(diff) : `<span class="uv-diff chg">変更なしで保存</span>`) : `<div>${ucEsc(h.summary || "")}</div>`}</div>`;
+    }).join("") : `<p class="uc-sub" style="margin:0;">保存すると、ここに記録が残ります。</p>`}</div>`;
+    html += `<div style="height:84px"></div>`;
     body.innerHTML = html;
-    ucBindForm();
-  }
-  function ucBindForm() {
-    const cards = ucForm.cards;
-    const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, fn));
-    cards.forEach((c, ci) => {
-      const g = (id) => document.getElementById(id);
-      if (g(`uc-u-${ci}`)) g(`uc-u-${ci}`).addEventListener("change", (e) => { const keepSubj = c.subj; Object.assign(c, ucNewCard(), { u: e.target.value, subj: keepSubj }); ucRenderForm(); });
-      if (g(`uc-f-${ci}`)) g(`uc-f-${ci}`).addEventListener("change", (e) => { c.fac = e.target.value; c.dept = ""; c.deptFree = ""; c.meths = []; ucRenderForm(); });
-      if (g(`uc-d-${ci}`)) g(`uc-d-${ci}`).addEventListener("change", (e) => { c.dept = e.target.value; ucRenderForm(); });
-      [["uc-ff2-", "facFree"], ["uc-df2-", "deptFree"], ["uc-df-", "deptFree"]].forEach(([p, k]) => { if (g(p + ci)) g(p + ci).addEventListener("input", (e) => { c[k] = e.target.value; }); });
-      [["uc-fn-", "name"], ["uc-ff-", "fac"], ["uc-fd-", "dept"], ["uc-fm-", "method"]].forEach(([p, k]) => { if (g(p + ci)) g(p + ci).addEventListener("input", (e) => { c.free[k] = e.target.value; }); });
-      [["uc-fx-", "date"], ["uc-fr-", "res"]].forEach(([p, k]) => { if (g(p + ci)) g(p + ci).addEventListener("change", (e) => { c.free[k] = e.target.value; ucRenderForm(); }); });
-      (c.meths || []).forEach((mm, mi) => {
-        if (g(`uc-m-${ci}-${mi}`)) g(`uc-m-${ci}-${mi}`).addEventListener("change", (e) => { mm.m = e.target.value; mm.date = ""; ucRenderForm(); });
-        if (g(`uc-md-${ci}-${mi}`)) g(`uc-md-${ci}-${mi}`).addEventListener("change", (e) => { mm.date = e.target.value; ucRenderForm(); });
-      });
-    });
-    on("[data-ucup]", "click", (e) => { const i = Number(e.currentTarget.dataset.ucup); [cards[i - 1], cards[i]] = [cards[i], cards[i - 1]]; ucRenderForm(); });
-    on("[data-ucdel]", "click", (e) => { cards.splice(Number(e.currentTarget.dataset.ucdel), 1); if (!cards.length) cards.push(ucNewCard()); ucRenderForm(); });
-    on("[data-ucmadd]", "click", (e) => { cards[Number(e.currentTarget.dataset.ucmadd)].meths.push({ m: "", date: "" }); ucRenderForm(); });
-    on("[data-ucmdel]", "click", (e) => { const [ci, mi] = e.currentTarget.dataset.ucmdel.split("-").map(Number); cards[ci].meths.splice(mi, 1); ucRenderForm(); });
-    on("[data-ucsubj]", "click", (e) => { const c = cards[Number(e.currentTarget.dataset.ucsubj)], s = e.currentTarget.dataset.s; c.subj = (c.subj || []).includes(s) ? c.subj.filter((x) => x !== s) : [...(c.subj || []), s]; e.currentTarget.classList.toggle("on"); e.currentTarget.setAttribute("aria-pressed", String(c.subj.includes(s))); });
-    on("[data-ucct]", "click", (e) => { ucForm.ct.take = e.currentTarget.dataset.ucct; ucRenderForm(); });
-    on("[data-ucctsubj]", "click", (e) => { const ct = ucForm.ct, sj = e.currentTarget.dataset.ucctsubj; ct.subj = (ct.subj || []).includes(sj) ? ct.subj.filter((x) => x !== sj) : [...(ct.subj || []), sj]; e.currentTarget.classList.toggle("on"); e.currentTarget.setAttribute("aria-pressed", String(ct.subj.includes(sj))); });
-    const add = document.getElementById("uc-add-card");
-    if (add) add.addEventListener("click", () => { cards.push(ucNewCard()); ucRenderForm(); });
-    on("[data-ucsave]", "click", ucSaveShibo);
+    ucRenderSaveBar();
+    body.onclick = ucOnListClick;
     const calBtn = document.getElementById("uc-open-cal");
     if (calBtn) calBtn.addEventListener("click", ucOpenCalendarStudent);
   }
+  function ucRenderSaveBar() {
+    const bar = document.getElementById("uv-savebar"); if (!bar) return;
+    const saved = ucShibo && ucShibo.latest;
+    bar.className = "uv-savebar " + (ucDirty ? "dirty" : "clean");
+    bar.innerHTML = `<div class="msg">${ucDirty ? `<b>保存していない変更があります</b>押すまで先生には届きません` : `<b>保存済み</b>${saved && saved.savedAtLabel ? ucEsc(saved.savedAtLabel) : "まだ保存していません"}`}</div><button type="button" class="save" id="uv-save" ${ucDirty ? "" : "disabled"}>${ucDirty ? "保存する" : "保存済み ✓"}</button>`;
+    document.getElementById("uv-save").addEventListener("click", () => ucSaveShibo(false));
+  }
+  function ucOnListClick(e) {
+    const b = e.target.closest("[data-uv]"); if (!b || b.disabled) return;
+    const a = b.dataset.uv, i = Number(b.dataset.i), cards = ucForm.cards;
+    if (a === "edit") ucOpenSheet({ mode: "card", idx: i });
+    else if (a === "add") ucOpenSheet({ mode: "card", idx: -1 });
+    else if (a === "ct") ucOpenSheet({ mode: "ct" });
+    else if (a === "moshi") ucOpenSheet({ mode: "moshi" });
+    else if (a === "up" && i > 0) { [cards[i - 1], cards[i]] = [cards[i], cards[i - 1]]; ucMarkDirty(); }
+    else if (a === "down" && i < cards.length - 1) { [cards[i + 1], cards[i]] = [cards[i], cards[i + 1]]; ucMarkDirty(); }
+    else if (a === "off") { cards[i].st = "off"; cards[i].stAt = ucNowMd(); ucMarkDirty("「受けない」にしました。記録は残ります"); }
+    else if (a === "undo") { cards[i].st = ""; cards[i].stAt = ""; ucMarkDirty(); }
+    else if (a === "res") { const k = b.dataset.k; cards[i].st = cards[i].st === k ? "" : k; cards[i].stAt = cards[i].st ? ucNowMd() : ""; ucMarkDirty(); }
+  }
+
+  // ---------- 下から出る編集画面 ----------
+  function ucOpenSheet(opts) {
+    if (opts.mode === "card") {
+      const isNew = opts.idx < 0;
+      ucSheet = { mode: "card", idx: opts.idx, isNew, card: isNew ? ucNewCard() : ucNormCard(ucForm.cards[opts.idx]), pickU: isNew, pickF: false, q: "", showCt: false };
+      if (!isNew) ucSheet.showCt = ucSheet.card.meths.some((m) => { const r = ucFindMethod(ucSheet.card.u, m.m, ucSheet.card.fac); return r && r.ct; });
+    } else if (opts.mode === "ct") ucSheet = { mode: "ct", ct: JSON.parse(JSON.stringify(ucForm.ct || { take: "", subj: [] })) };
+    else if (opts.mode === "moshi") {
+      const m = ucForm.moshi || {};
+      const mt = /^(\d{1,2})月\s*(.*)$/.exec(m.name || "");
+      ucSheet = { mode: "moshi", month: mt ? mt[1] : String(new Date().getMonth() + 1), kind: mt ? mt[2] : (m.name || MV_KINDS[0]), dev: ucHasDev(m) ? String(m.dev) : "" };
+    }
+    let el = document.getElementById("uv-sheet");
+    if (!el) { el = document.createElement("div"); el.id = "uv-sheet"; el.className = "uv-sheet-bg"; document.body.appendChild(el); el.addEventListener("click", ucOnSheetClick); el.addEventListener("input", ucOnSheetInput); }
+    ucRenderSheet(true);
+  }
+  function ucCloseSheet() { ucSheet = null; const el = document.getElementById("uv-sheet"); if (el) el.remove(); }
+  function ucSheetRankLabel() {
+    if (ucSheet.isNew) return "志望校を追加";
+    const r = ucRanks(ucForm.cards)[ucSheet.idx];
+    return r ? `第${r}志望を編集` : "志望校を編集";
+  }
+  function ucRenderSheet(toTop) {
+    const el = document.getElementById("uv-sheet"); if (!el || !ucSheet) return;
+    const old = el.querySelector(".uv-sheet");
+    const st = old && !toTop ? old.scrollTop : 0;
+    let title = "", inner = "", okLabel = "この内容にする";
+    if (ucSheet.mode === "card") { title = ucSheetRankLabel(); inner = ucSheetCardHtml(); if (ucSheet.isNew) okLabel = "追加する"; }
+    else if (ucSheet.mode === "ct") { title = "共通テスト"; inner = ucSheetCtHtml(); }
+    else { title = "最新の模試"; inner = ucSheetMoshiHtml(); }
+    el.innerHTML = `<div class="uv-sheet" role="dialog" aria-modal="true" aria-label="${ucEsc(title)}"><div class="uv-sheet-head"><span class="grab"></span><h3>${ucEsc(title)}</h3><button type="button" class="uv-mini" data-sv="close">閉じる</button></div>${inner}<div style="height:90px"></div></div><div class="uv-sheet-foot"><button type="button" class="cancel" data-sv="close">やめる</button><button type="button" class="ok" data-sv="ok">${okLabel}</button></div>`;
+    const sh = el.querySelector(".uv-sheet"); if (sh) sh.scrollTop = st;
+  }
+  function ucInput(id, label, val, type, ph) {
+    return `<div class="uc-field"><label for="${id}">${label}</label><input id="${id}" type="${type || "text"}" value="${ucEsc(val || "")}" placeholder="${ucEsc(ph || "")}" maxlength="60"></div>`;
+  }
+  function ucStep(n, label, right, body, done) {
+    return `<div class="uv-step${done ? " done" : ""}"><div class="uv-step-h"><span><span class="n">${n}</span>${label}</span>${right || ""}</div>${body}</div>`;
+  }
+  function ucSuggHtml(q) {
+    const norm = (s) => String(s || "").replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60)).replace(/\s/g, "");
+    const nq = norm(q);
+    const hit = nq ? UC_U.filter((u) => norm(u.name).includes(nq) || norm(u.short).includes(nq) || (UC_YOMI[u.key] || "").split(" ").some((y) => y.startsWith(nq))) : [];
+    if (!nq) return "";
+    return `<div class="uv-sugg">${hit.map((u) => `<button type="button" data-sv="setU" data-k="${u.key}">${ucEsc(u.name)}<small>${ucEsc(u.group)}</small></button>`).join("")}<button type="button" data-sv="other" class="o">「${ucEsc(q)}」が出てこない → 一覧にない大学として書く<small></small></button></div>`;
+  }
+  function ucSheetCardHtml() {
+    const s = ucSheet, c = s.card;
+    let h = "";
+    // ① 大学
+    if (c.u && !s.pickU) {
+      h += ucStep(1, "大学", `<button type="button" class="uv-chg" data-sv="pickU">変更</button>`, `<div class="val">${ucEsc(c.u === UC_OTHER ? "一覧にない大学（自分で書く）" : (UC_UM[c.u] || {}).name || "")}</div>`, true);
+    } else {
+      const groups = [...new Set(UC_U.map((u) => u.group))];
+      h += ucStep(1, "大学を選ぶ", "", `<input class="uv-search" id="uv-q" type="search" placeholder="大学名やよみで検索（例：かんだい）" value="${ucEsc(s.q)}" autocomplete="off"><div id="uv-sugg">${ucSuggHtml(s.q)}</div>
+        <div id="uv-groups" ${s.q ? 'style="display:none"' : ""}>${groups.map((g) => `<div class="uv-grp">${ucEsc(g)}</div><div class="uv-chips">${UC_U.filter((u) => u.group === g).map((u) => `<button type="button" class="${c.u === u.key ? "on" : ""}" data-sv="setU" data-k="${u.key}">${ucEsc(u.short)}</button>`).join("")}</div>`).join("")}<div class="uv-grp">そのほか</div><div class="uv-chips"><button type="button" class="o" data-sv="other">一覧にない大学（自分で書く）</button></div></div>`);
+      return h;
+    }
+    // 一覧にない大学
+    if (c.u === UC_OTHER) {
+      const f = c.free || (c.free = {});
+      h += ucStep(2, "大学の情報を書く", "", `${ucInput("uv-fn", "大学名", f.name, "text", "例：明治大学")}${ucInput("uv-ff", "学部", f.fac, "text", "例：政治経済学部")}${ucInput("uv-fd", "学科", f.dept, "text", "例：経済学科")}${ucInput("uv-fm", "方式（わかれば）", f.method, "text", "例：学部別入試")}<div class="uc-two">${ucInput("uv-fx", "試験日", f.date, "date")}${ucInput("uv-fr", "合格発表日", f.res, "date")}</div>`);
+      h += ucSheetSubjHtml(3);
+      if (!s.isNew) h += ucSheetDelHtml();
+      return h;
+    }
+    // ② 学部
+    const facs = Object.keys(UC_FAC[c.u] || {});
+    if (c.fac && !s.pickF) {
+      h += ucStep(2, "学部", `<button type="button" class="uv-chg" data-sv="pickF">変更</button>`, `<div class="val">${ucEsc(c.fac === UC_OTHER ? (c.facFree || "一覧にない学部") : c.fac)}</div>`, true);
+    } else {
+      h += ucStep(2, "学部を選ぶ", "", `<div class="uv-grid2">${facs.map((f) => `<button type="button" class="${c.fac === f ? "on" : ""}" data-sv="setF" data-f="${ucEsc(f)}">${ucEsc(f)}</button>`).join("")}<button type="button" class="o" data-sv="setF" data-f="${UC_OTHER}">一覧にない学部（自分で書く）</button></div>`);
+      return h;
+    }
+    // ③ 学科
+    if (c.fac === UC_OTHER) {
+      h += ucStep(3, "学部名・学科名を書く", "", `${ucInput("uv-ff2", "学部名", c.facFree, "text", "例：〇〇学部")}${ucInput("uv-df2", "学科名", c.deptFree, "text", "例：〇〇学科")}`);
+    } else {
+      const depts = (UC_FAC[c.u] || {})[c.fac] || [];
+      if (depts.length === 1 && !c.dept) c.dept = depts[0];
+      if (depts.length === 1 && c.dept === depts[0]) h += ucStep(3, "学科", `<span class="uv-hint">1つだけなので自動で入りました</span>`, `<div class="val">${ucEsc(depts[0])}</div>`, true);
+      else h += ucStep(3, "学科を選ぶ", "", `<div class="uv-chips">${depts.map((d) => `<button type="button" class="${c.dept === d ? "on" : ""}" data-sv="setD" data-d="${ucEsc(d)}">${ucEsc(d)}</button>`).join("")}<button type="button" class="o${c.dept === UC_OTHER ? " on" : ""}" data-sv="setD" data-d="${UC_OTHER}">一覧にない学科</button></div>${c.dept === UC_OTHER ? ucInput("uv-df", "学科名", c.deptFree, "text", "例：〇〇学科") : ""}`);
+    }
+    // ④ 受ける日
+    const list = ucMethodsFor(c.u, c.fac);
+    const clash = {};
+    ucForm.cards.forEach((o, j) => { if (j === s.idx || o.st === "off") return; ucCardExamDates(o).forEach((d) => { (clash[d] = clash[d] || []).push((UC_UM[o.u] || {}).short || (o.free || {}).name || ""); }); });
+    const sel = (m) => c.meths.filter((p) => p.m === m);
+    const mrow = (r) => {
+      const ss = sel(r.method);
+      const hit = ss.filter((p) => clash[p.date]);
+      return `<div class="uv-meth${ss.length ? " sel" : ""}"><div class="uv-meth-name">${ucEsc(r.method)}${r.ct ? `<span class="ctb">共テの点だけ</span>` : ""}</div>${r.note ? `<div class="uv-meth-note">${ucEsc(r.note)}</div>` : ""}
+        <div class="uv-dates">${r.ex.length ? r.ex.map((d) => { const on = ss.some((p) => p.date === d); return `<button type="button" class="${on ? "on" : ""}${clash[d] ? " clash" : ""}" data-sv="pick" data-m="${ucEsc(r.method)}" data-d="${d}" aria-pressed="${on}">${d}<small>（${ucWd(d)}）</small></button>`; }).join("") : `<button type="button" class="${ss.length ? "on" : ""}" data-sv="pick" data-m="${ucEsc(r.method)}" data-d="" aria-pressed="${!!ss.length}">出願する</button>`}</div>
+        ${ss.length && r.res ? `<div class="uv-meth-res">合格発表 ${r.res}（${ucWd(r.res)}）${r.chk ? " ※要項で確認" : ""}</div>` : ""}${hit.length ? `<div class="uv-meth-res">⚠ ${hit.map((p) => `${p.date}は${clash[p.date].join("・")}と重なっています`).join("／")}</div>` : ""}</div>`;
+    };
+    const general = list.filter((r) => !r.ct), ctonly = list.filter((r) => r.ct);
+    // 入試データが変わって、今の一覧にない方式を選んでいた場合も外せるように出しておく
+    const lost = c.meths.filter((p) => !list.some((r) => r.method === p.m));
+    let mh = general.map(mrow).join("");
+    if (ctonly.length) mh += s.showCt ? ctonly.map(mrow).join("") : `<button type="button" class="uv-more" data-sv="showCt">＋ 共通テスト利用の方式も見る（${ctonly.length}）</button>`;
+    if (lost.length) mh += `<div class="uv-meth sel"><div class="uv-meth-note">前に選んだ方式（今の日程表にありません）</div><div class="uv-dates">${lost.map((p) => `<button type="button" class="on" data-sv="pick" data-m="${ucEsc(p.m)}" data-d="${ucEsc(p.date)}">${ucEsc(p.m)} ${ucEsc(p.date)} ✕</button>`).join("")}</div></div>`;
+    if (!list.length && !lost.length) mh = `<p class="uc-sub" style="margin:0;">この大学の日程データがありません。</p>`;
+    h += ucStep(4, "受ける日をタップ", `<span class="uv-hint">いくつでも選べます</span>`, mh);
+    h += ucSheetSubjHtml(5);
+    if (!s.isNew) h += ucSheetDelHtml();
+    return h;
+  }
+  function ucSheetSubjHtml(n) {
+    const c = ucSheet.card;
+    const other = ucForm.cards.find((o, j) => j !== ucSheet.idx && (o.subj || []).length);
+    return ucStep(n, "受験科目", other ? `<button type="button" class="uv-chg" data-sv="copySubj">ほかの志望校と同じにする</button>` : "", `<div class="uc-subj">${UC_SUBJ.map((x) => `<button type="button" class="${c.subj.includes(x) ? "on" : ""}" data-sv="subj" data-s="${x}" aria-pressed="${c.subj.includes(x)}">${x}</button>`).join("")}</div>`);
+  }
+  function ucSheetDelHtml() { return `<button type="button" class="uv-danger" data-sv="del">この志望校を削除する（入力ミスのとき）</button><p class="uv-del-note">受けなくなったときは、一覧の「受けない」を使うと記録が残ります。</p>`; }
+  function ucSheetCtHtml() {
+    const ct = ucSheet.ct;
+    let h = ucStep(1, "共通テストを受けますか？", "", `<div class="uc-seg" style="margin:0;">${UC_CT_TAKE.map(([v, t]) => `<button type="button" data-sv="ctTake" data-v="${v}" class="${ct.take === v ? "on" : ""}" aria-pressed="${ct.take === v}">${t}</button>`).join("")}</div>`);
+    if (ct.take === "yes") h += ucStep(2, "受験科目（タップで選ぶ）", "", UC_CT_SUBJ.map(([g, list]) => `<p class="uc-sub" style="margin:6px 0 3px;font-weight:700;">${g}<span style="font-weight:400;">（${UC_CT_DAY1.includes(g) ? "1日目" : "2日目"}）</span></p><div class="uc-subj">${list.map((sj) => `<button type="button" data-sv="ctSubj" data-s="${ucEsc(sj)}" class="${(ct.subj || []).includes(sj) ? "on" : ""}" aria-pressed="${(ct.subj || []).includes(sj)}">${ucEsc(sj)}</button>`).join("")}</div>`).join(""));
+    return h;
+  }
+  function ucSheetMoshiHtml() {
+    const s = ucSheet;
+    const months = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+    let h = ucStep(1, "いつの模試？", "", `<div class="uv-chips">${months.map((m) => `<button type="button" class="${String(m) === s.month ? "on" : ""}" data-sv="mMonth" data-v="${m}">${m}月</button>`).join("")}</div>`);
+    h += ucStep(2, "どの模試？", "", `<div class="uv-chips">${UC_MOSHI_KINDS.map((k) => `<button type="button" class="${k === s.kind ? "on" : ""}" data-sv="mKind" data-v="${ucEsc(k)}">${ucEsc(k)}</button>`).join("")}</div><p class="uc-sub" style="margin:8px 0 0;">志望校の「合格目安」は全統模試の偏差値です。全統模試を選んだときだけ、目安とくらべて表示します。</p>`);
+    h += ucStep(3, "総合偏差値", "", `<input class="uv-num" id="uv-dev" type="text" inputmode="decimal" placeholder="例：53.5" value="${ucEsc(s.dev)}" maxlength="5"><p class="uc-sub" style="margin:6px 0 0;">成績表の「総合」の偏差値を入れてください。空にすると消せます。</p>`);
+    return h;
+  }
+  function ucOnSheetInput(e) {
+    const t = e.target, s = ucSheet; if (!s) return;
+    if (t.id === "uv-q") {
+      s.q = t.value;
+      document.getElementById("uv-sugg").innerHTML = ucSuggHtml(s.q);
+      const g = document.getElementById("uv-groups"); if (g) g.style.display = s.q ? "none" : "";
+      return;
+    }
+    if (t.id === "uv-dev") { s.dev = t.value; return; }
+    const map = { "uv-fn": "name", "uv-ff": "fac", "uv-fd": "dept", "uv-fm": "method", "uv-fx": "date", "uv-fr": "res" };
+    if (map[t.id]) { s.card.free[map[t.id]] = t.value; return; }
+    if (t.id === "uv-ff2") s.card.facFree = t.value;
+    if (t.id === "uv-df2" || t.id === "uv-df") s.card.deptFree = t.value;
+  }
+  function ucOnSheetClick(e) {
+    const s = ucSheet; if (!s) return;
+    if (e.target.id === "uv-sheet") { ucSheetCancel(); return; } // 外側（暗いところ）をタップ
+    const b = e.target.closest("[data-sv]"); if (!b) return;
+    const a = b.dataset.sv, c = s.card;
+    if (a === "close") { ucSheetCancel(); return; }
+    if (a === "ok") { ucSheetOk(); return; }
+    if (a === "pickU") { s.pickU = true; s.q = ""; }
+    else if (a === "setU") { const keepSubj = c.subj; s.card = Object.assign(ucNewCard(), { u: b.dataset.k, subj: keepSubj }); s.pickU = false; s.pickF = false; s.showCt = false; }
+    else if (a === "other") { const keepSubj = c.subj; s.card = Object.assign(ucNewCard(), { u: UC_OTHER, subj: keepSubj, free: { name: s.q || "" } }); s.pickU = false; }
+    else if (a === "pickF") s.pickF = true;
+    else if (a === "setF") { if (c.fac !== b.dataset.f) { c.fac = b.dataset.f; c.dept = ""; c.deptFree = ""; c.facFree = ""; c.meths = []; } s.pickF = false; }
+    else if (a === "setD") c.dept = b.dataset.d;
+    else if (a === "pick") {
+      const m = b.dataset.m, d = b.dataset.d;
+      const k = c.meths.findIndex((p) => p.m === m && (p.date || "") === d);
+      if (k >= 0) c.meths.splice(k, 1); else c.meths.push({ m, date: d });
+    }
+    else if (a === "showCt") s.showCt = true;
+    else if (a === "subj") { const x = b.dataset.s; c.subj = c.subj.includes(x) ? c.subj.filter((y) => y !== x) : [...c.subj, x]; }
+    else if (a === "copySubj") { const o = ucForm.cards.find((oc, j) => j !== s.idx && (oc.subj || []).length); if (o) c.subj = [...o.subj]; }
+    else if (a === "del") {
+      ucDialog("この志望校を削除しますか？", "入力ミスのときだけ使ってください。受けなくなったときは「受けない」にすると記録が残ります。", [
+        { label: "削除する", cls: "d", fn: () => { ucForm.cards.splice(s.idx, 1); ucCloseSheet(); ucMarkDirty("削除しました。最後に「保存する」を押してね"); } },
+        { label: "やめる", fn: () => {} },
+      ]);
+      return;
+    }
+    else if (a === "ctTake") s.ct.take = b.dataset.v;
+    else if (a === "ctSubj") { const x = b.dataset.s; s.ct.subj = (s.ct.subj || []).includes(x) ? s.ct.subj.filter((y) => y !== x) : [...(s.ct.subj || []), x]; }
+    else if (a === "mMonth") s.month = b.dataset.v;
+    else if (a === "mKind") s.kind = b.dataset.v;
+    else return;
+    ucRenderSheet(false);
+  }
+  function ucSheetChanged() {
+    const s = ucSheet; if (!s) return false;
+    if (s.mode === "card") return s.isNew ? !!s.card.u : JSON.stringify(ucNormCard(ucForm.cards[s.idx])) !== JSON.stringify(s.card);
+    if (s.mode === "ct") return JSON.stringify(s.ct) !== JSON.stringify(ucForm.ct);
+    return true;
+  }
+  function ucSheetCancel() {
+    if (ucSheet && ucSheet.mode === "card" && ucSheetChanged()) {
+      ucDialog("この画面で選んだ内容を捨てますか？", "「この内容にする」を押さずに閉じると、この画面での変更は反映されません。", [
+        { label: "捨てて閉じる", cls: "d", fn: ucCloseSheet },
+        { label: "編集を続ける", fn: () => {} },
+      ]);
+      return;
+    }
+    ucCloseSheet();
+  }
+  function ucSheetOk() {
+    const s = ucSheet;
+    if (s.mode === "card") {
+      const c = s.card;
+      if (!c.u) { showToast("大学を選んでください", "error"); return; }
+      if (c.u === UC_OTHER && !String((c.free || {}).name || "").trim()) { showToast("大学名を書いてください", "error"); return; }
+      if (c.u !== UC_OTHER && !c.fac) { showToast("学部を選んでください", "error"); return; }
+      // 受験日の順に並べておく
+      c.meths.sort((x, y) => (x.date ? ucNum(x.date) : 9999) - (y.date ? ucNum(y.date) : 9999));
+      if (s.isNew) ucForm.cards.push(c); else ucForm.cards[s.idx] = c;
+      ucCloseSheet(); ucMarkDirty("変更しました。最後に「保存する」を押してね");
+      return;
+    }
+    if (s.mode === "ct") { ucForm.ct = { take: s.ct.take || "", subj: s.ct.take === "yes" ? (s.ct.subj || []) : [] }; ucCloseSheet(); ucMarkDirty(); return; }
+    if (s.mode === "moshi") {
+      const raw = String(s.dev || "").replace(/[０-９．]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).trim();
+      if (raw === "") { ucForm.moshi = { name: "", dev: "" }; ucCloseSheet(); ucMarkDirty(); return; }
+      const v = Number(raw);
+      if (!isFinite(v) || v < 20 || v > 90) { showToast("偏差値は20〜90の数字で入れてください", "error"); return; }
+      ucForm.moshi = { name: `${s.month}月 ${s.kind}`, dev: Math.round(v * 10) / 10 };
+      ucCloseSheet(); ucMarkDirty();
+    }
+  }
   function ucCleanCards(cards) {
     return cards.filter((c) => c.u && (c.u !== UC_OTHER || (c.free && c.free.name))).map((c) => {
-      const out = { u: c.u, subj: (c.subj || []).slice(0, 20) };
+      const out = { u: c.u, subj: (c.subj || []).slice(0, 20), st: c.st || "", stAt: c.st ? (c.stAt || "") : "" };
       if (c.u === UC_OTHER) { const f = c.free || {}; out.free = { name: f.name || "", fac: f.fac || "", dept: f.dept || "", method: f.method || "", date: f.date || "", res: f.res || "" }; }
-      else { out.fac = c.fac || ""; out.facFree = c.fac === UC_OTHER ? (c.facFree || "") : ""; out.dept = c.dept || ""; out.deptFree = (c.fac === UC_OTHER || c.dept === UC_OTHER) ? (c.deptFree || "") : ""; out.meths = (c.meths || []).filter((m) => m.m).map((m) => ({ m: m.m, date: m.date || "" })); }
+      else { out.fac = c.fac || ""; out.facFree = c.fac === UC_OTHER ? (c.facFree || "") : ""; out.dept = c.dept || ""; out.deptFree = (c.fac === UC_OTHER || c.dept === UC_OTHER) ? (c.deptFree || "") : ""; out.meths = (c.meths || []).filter((m) => m.m).map((m) => ({ m: m.m, date: m.date || "" })).slice(0, 20); }
       return out;
     });
   }
-  async function ucSaveShibo() {
-    const btns = document.querySelectorAll("[data-ucsave]");
+  async function ucSaveShibo(thenLeave) {
+    const btn = document.getElementById("uv-save");
     const cards = ucCleanCards(ucForm.cards);
-    const missingDate = cards.some((c) => (c.meths || []).some((m) => { const r = ucFindMethod(c.u, m.m, c.fac); return r && r.ex.length > 1 && !m.date; }));
-    if (missingDate) { showToast("受験日を選んでいない方式があります", "error"); return; }
-    btns.forEach((b) => { b.disabled = true; b.textContent = "保存中..."; });
+    if (btn) { btn.disabled = true; btn.textContent = "保存中..."; }
     try {
       const ct = { take: ucForm.ct.take || "", subj: ucForm.ct.take === "yes" ? (ucForm.ct.subj || []).slice(0, 20) : [] };
-      const data = await ucPost({ action: "saveShibo", studentId, data: { ct, cards } });
+      const moshi = ucHasDev(ucForm.moshi) ? { name: ucForm.moshi.name || "", dev: Number(ucForm.moshi.dev) } : { name: "", dev: "" };
+      const payload = { action: "saveShibo", studentId, data: { ct, moshi, cards } };
+      if (UC_PROXY) payload.teacherId = UC_PROXY;
+      const data = await ucPost(payload);
       if (!data.ok) throw new Error(data.error);
       ucSaveCount++;
       ucShibo = data; ucShiboFresh = true; ucWriteCache(data);
-      ucForm = { ct: JSON.parse(JSON.stringify(ct)), cards: cards.length ? JSON.parse(JSON.stringify(cards)) : [ucNewCard()] };
+      ucForm = ucFormFromShibo(data);
+      ucDirty = false;
+      if (thenLeave) { showToast("志望校を保存しました"); ucLeave(); return; }
       ucRenderForm();
       showToast("志望校を保存しました");
     } catch (err) {
-      btns.forEach((b) => { b.disabled = false; b.textContent = "保存する"; });
+      ucRenderSaveBar();
       showToast("保存に失敗しました。もう一度お試しください", "error");
     }
   }
