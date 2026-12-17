@@ -328,6 +328,67 @@
   .uc-st-name { font-weight: 700; }
   .uc-st ul { margin: 2px 0 0; padding-left: 1.1em; }
   .uc-st li { font-size: 12.5px; line-height: 1.55; }
+  /* v45 志望校カード（3アプリ共通） */
+  .uv-tag { display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 2px 7px; vertical-align: 1px; line-height: 1.4; }
+  .uv-tag.new { background: #C0392B; color: #fff; }
+  .uv-tag.plan { background: #E4ECF8; color: #2A5FB4; }
+  .uv-tag.off, .uv-tag.ng { background: #ECE8E3; color: #777; }
+  .uv-tag.pass { background: #FDE9EF; color: #C2185B; }
+  .uv-sc { position: relative; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 12px; padding: 11px 12px 10px; margin-bottom: 10px; }
+  .uv-sc.compact { padding: 8px 10px; margin-bottom: 7px; }
+  .uv-sc.off { border-left-color: #bbb; background: #F6F3EF; }
+  .uv-sc.off .uv-sc-name, .uv-sc.off .uv-sc-fac, .uv-sc.off .uv-sc-meth { color: #999; text-decoration: line-through; }
+  .uv-sc-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; flex-wrap: wrap; }
+  .uv-sc-rank { font-size: 12px; font-weight: 800; color: var(--brand); }
+  .uv-sc.off .uv-sc-rank { color: #999; }
+  .uv-sc-name { font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .uv-sc.compact .uv-sc-name { font-size: 14.5px; }
+  .uv-sc-fac { font-size: 12.5px; color: var(--muted); margin-bottom: 5px; }
+  .uv-sc-meth { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; font-size: 12.5px; padding: 5px 0; border-top: 1px dashed var(--line); }
+  .uv-sc-meth .d { font-weight: 800; white-space: nowrap; text-align: right; }
+  .uv-sc-meth .rs { grid-column: 1 / 3; font-size: 11.5px; color: #C0392B; }
+  .uv-sc-subj { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .uv-my { margin-top: 8px; background: #F4F7FC; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; line-height: 1.55; }
+  .uv-my b.gap { color: #C0392B; }
+  .uv-my b.over { color: var(--growth, #3E7C59); }
+  .uv-my-src { display: block; color: var(--muted); font-size: 10.5px; }
+  .uv-bar { position: relative; height: 8px; border-radius: 999px; background: #DDE5F2; margin: 5px 0 3px; }
+  .uv-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #2A5FB4; }
+  .uv-bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #C0392B; }
+  .uv-ct { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+  .uv-diff { display: block; font-size: 12px; line-height: 1.6; }
+  .uv-diff.add::before { content: "＋ "; color: #3E7C59; font-weight: 800; }
+  .uv-diff.del::before { content: "－ "; color: #C0392B; font-weight: 800; }
+  .uv-diff.chg::before { content: "↻ "; color: #2A5FB4; font-weight: 800; }
+  .uv-diff.res::before { content: "✓ "; color: #C2185B; font-weight: 800; }
+  .uv-chgbox { background: #FDECEA; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+  .uv-chgbox b { font-size: 12px; }
+  /* v46 模試の成績（数値） */
+  .mv-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .mv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 14px; }
+  .mv-head span { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .mv-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .mv-tbl th { font-size: 11px; color: var(--muted); font-weight: 700; text-align: center; padding: 4px 3px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .mv-tbl td { text-align: center; padding: 6px 3px; border-bottom: 1px solid #F1E8DC; vertical-align: middle; }
+  .mv-tbl td:first-child, .mv-tbl th:first-child { text-align: left; }
+  .mv-tbl td small { color: var(--muted); font-size: 10.5px; }
+  .mv-tbl tr.tot td { font-weight: 800; background: #FFF8EE; }
+  .mv-avg { font-size: 10.5px; color: var(--muted); }
+  .mv-tbl .up { color: #2A5FB4; font-weight: 800; } .mv-tbl .down { color: #C0392B; font-weight: 800; }
+  .mv-dist, .mv-trend { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .mv-dist-h { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .mv-dist-h span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .mv-drow { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 4.2em; gap: 8px; align-items: center; font-size: 13px; margin: 5px 0; }
+  .mv-drow.tot { font-weight: 800; }
+  .mv-drow .bar { position: relative; height: 10px; background: #F1E8DC; border-radius: 6px; }
+  .mv-drow .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #2A5FB4; border-radius: 6px; }
+  .mv-drow .bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #C0392B; }
+  .mv-drow .g { font-size: 12px; font-weight: 800; text-align: right; }
+  .mv-drow .g.gap { color: #C0392B; } .mv-drow .g.ok { color: var(--growth, #3E7C59); }
+  .mv-note { font-size: 11px; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+  .mv-more { margin-top: 8px; font-size: 12.5px; } .mv-more summary { cursor: pointer; color: var(--brand); font-weight: 700; padding: 4px 0; }
+  .mv-old { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid #F1E8DC; font-size: 12.5px; }
+  .scroll-x { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -1294,6 +1355,130 @@
     return ucMethodsFor(k, fac).find((r) => r.method === name) || UC_R.find((r) => r.k === k && r.method === name) || null;
   }
 
+  // ===== v45 志望校：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
+  // 模試の合格目安：河合塾 全統模試のボーダー偏差値（2027年度入試予想・合格可能性50%、学部の代表値。学科・方式で±2.5違うことあり）。年度ごとに作り直す
+  const UC_MEYASU = {"kwansei":{"文学部":55,"教育学部":52.5,"神学部":52.5,"社会学部":52.5,"人間福祉学部":52.5,"国際学部":60,"法学部":55,"総合政策学部":52.5,"経済学部":55,"商学部":55,"理学部":52.5,"工学部":52.5,"生命環境学部":52.5,"建築学部":52.5},"kansai":{"文学部":55,"外国語学部":55,"法学部":55,"政策創造学部":55,"経済学部":57.5,"商学部":55,"社会学部":55,"総合情報学部":50,"社会安全学部":52.5,"ビジネスデータサイエンス学部":52.5,"人間健康学部":52.5,"システム理工学部":52.5,"環境都市工学部":52.5,"化学生命工学部":52.5},"doshisha":{"文学部":60,"神学部":55,"文化情報学部":57.5,"心理学部":60,"グローバル地域文化学部":60,"法学部":60,"政策学部":60,"経済学部":60,"商学部":62.5,"社会学部":57.5,"グローバル・コミュニケーション学部":57.5,"スポーツ健康科学部":55,"理工学部":60,"生命医科学部":60},"ritsumei":{"文学部":55,"総合心理学部":57.5,"産業社会学部":55,"国際関係学部":57.5,"法学部":55,"政策科学部":55,"経済学部":57.5,"経営学部":57.5,"食マネジメント学部":55,"映像学部":52.5,"デザイン・アート学部":55,"スポーツ健康科学部":52.5,"情報理工学部":57.5,"理工学部":52.5,"生命科学部":52.5,"薬学部":55}};
+  const UC_MEYASU_SRC = "河合塾 全統模試 2027年度入試 ボーダー偏差値（学部の代表値）";
+  const UC_ST = { off: "受けない", pass: "合格", fail: "不合格", absent: "欠席" };
+  function ucHasDev(m) { return !!(m && m.dev !== "" && m.dev != null && isFinite(Number(m.dev))); }
+  function ucCardUniv(c) { return c.u === UC_OTHER ? ((c.free || {}).name || "") : ((UC_UM[c.u] || {}).name || ""); }
+  function ucCardFac(c) { return c.u === UC_OTHER ? ((c.free || {}).fac || "") : (c.fac === UC_OTHER ? (c.facFree || "") : (c.fac || "")); }
+  function ucCardDept(c) { return c.u === UC_OTHER ? ((c.free || {}).dept || "") : (c.dept === UC_OTHER ? (c.deptFree || "") : (c.dept || "")); }
+  function ucCardKey(c) { return c.u === UC_OTHER ? "o:" + ((c.free || {}).name || "") : c.u + "|" + ucCardFac(c); }
+  function ucCardLabel(c) { return [ucCardUniv(c), ucCardFac(c)].filter(Boolean).join(" "); }
+  // 志望順位（「受けない」は数えない）
+  function ucRanks(cards) { let r = 0; return (cards || []).map((c) => (c.st === "off" ? 0 : ++r)); }
+  // 試験日の一覧（その志望校）
+  function ucCardExamDates(c) {
+    if (c.u === UC_OTHER) { const d = ucYmdToMd((c.free || {}).date); return d ? [d] : []; }
+    return (c.meths || []).map((mm) => { const r = ucFindMethod(c.u, mm.m, c.fac); return mm.date || (r && r.ex.length === 1 ? r.ex[0] : ""); }).filter(Boolean);
+  }
+  function ucIsPast(md) { const [m, d] = String(md).split("/").map(Number); if (!m) return false; const t = new Date(UC_YEAR, m - 1, d); const now = new Date(); now.setHours(0, 0, 0, 0); return t <= now; }
+  function ucNowMd() { const n = new Date(); return (n.getMonth() + 1) + "/" + n.getDate(); }
+  function ucMeyasuFor(c) { if (!c || c.u === UC_OTHER) return null; const v = (UC_MEYASU[c.u] || {})[c.fac]; return typeof v === "number" ? v : null; }
+  // 模試の合格目安（全統模試の偏差値が入っているときだけ、本人とくらべる）
+  function ucMeyasuHtml(c, moshi, compact) {
+    const mv = ucMeyasuFor(c); if (mv == null || c.st === "off") return "";
+    const dev = ucHasDev(moshi) ? Number(moshi.dev) : null;
+    const zentou = dev != null && mvIsZentou((moshi && moshi.name) || "");
+    if (compact) return `<div class="uv-my">合格目安 <b>${mv.toFixed(1)}</b>${zentou ? `／本人 <b>${dev.toFixed(1)}</b>　${mv - dev > 0 ? `<b class="gap">あと ${(mv - dev).toFixed(1)}</b>` : `<b class="over">目安クリア</b>`}` : ""}<span class="uv-my-src">（全統模試の偏差値）</span></div>`;
+    if (!zentou) return `<div class="uv-my">模試の合格目安（全統模試の偏差値） <b>${mv.toFixed(1)}</b><span class="uv-my-src">${dev != null ? "入っている模試が全統模試ではないので、くらべていません（模試によって偏差値の物差しが違います）。" : "上の「最新の模試」に全統模試の偏差値を入れると、目安とくらべられます。"}</span></div>`;
+    const pct = (v) => Math.max(0, Math.min(100, (v - 40) / 30 * 100));
+    return `<div class="uv-my">模試の合格目安 <b>偏差値 ${mv.toFixed(1)}</b>　あなた <b>${dev.toFixed(1)}</b>　${mv - dev > 0 ? `<b class="gap">あと ${(mv - dev).toFixed(1)}</b>` : `<b class="over">目安クリア</b>`}<div class="uv-bar"><i style="width:${pct(dev)}%"></i><s style="left:${pct(mv)}%"></s></div><span class="uv-my-src">青＝あなた　赤い線＝合格目安（${ucEsc(UC_MEYASU_SRC)}）</span></div>`;
+  }
+  function ucStTagHtml(c) {
+    if (c.st === "off") return `<span class="uv-tag off">受けない</span>`;
+    if (c.st === "pass") return `<span class="uv-tag pass">合格🌸</span>`;
+    if (c.st === "fail" || c.st === "absent") return `<span class="uv-tag ng">${UC_ST[c.st]}</span>`;
+    return `<span class="uv-tag plan">受験予定</span>`;
+  }
+  // 志望校1校分のたたんだカード（extra＝カードの下に足すボタンなど）
+  function ucCardHtml(c, rank, moshi, extra, compact) {
+    const off = c.st === "off";
+    let h = `<div class="uv-sc${off ? " off" : ""}${compact ? " compact" : ""}"><div class="uv-sc-top"><span class="uv-sc-rank">${off ? "―" : "第" + rank + "志望"}</span>${ucStTagHtml(c)}${c._changed ? `<span class="uv-tag new">変更</span>` : ""}</div>`;
+    h += `<div class="uv-sc-name">${ucEsc(ucCardUniv(c) || "（大学名なし）")}</div>`;
+    const sub = [ucCardFac(c), ucCardDept(c)].filter(Boolean).join("　");
+    if (sub) h += `<div class="uv-sc-fac">${ucEsc(sub)}</div>`;
+    if (c.u === UC_OTHER) {
+      const f = c.free || {}; const d1 = ucYmdToMd(f.date), d2 = ucYmdToMd(f.res);
+      if (f.method || d1) h += `<div class="uv-sc-meth"><span>${ucEsc(f.method || "試験")}</span><span class="d">${d1 ? `${d1}（${ucWd(d1)}）` : "日付未定"}</span>${d2 ? `<span class="rs">合格発表 ${d2}（${ucWd(d2)}）</span>` : ""}</div>`;
+    } else {
+      (c.meths || []).forEach((mm) => {
+        const r = ucFindMethod(c.u, mm.m, c.fac);
+        const date = mm.date || (r && r.ex.length === 1 ? r.ex[0] : "");
+        h += `<div class="uv-sc-meth"><span>${ucEsc(mm.m)}</span><span class="d">${date ? `${date}（${ucWd(date)}）` : (r && !r.ex.length ? "共テのみ" : "日程未選択")}</span>${r && r.res ? `<span class="rs">合格発表 ${r.res}（${ucWd(r.res)}）${r.chk ? " ※要項で確認" : ""}</span>` : ""}</div>`;
+      });
+      if (!(c.meths || []).length) h += `<div class="uv-sc-meth"><span style="color:var(--muted)">方式・日程はまだ選んでいません</span><span></span></div>`;
+    }
+    if (!compact && (c.subj || []).length) h += `<div class="uv-sc-subj">受験科目：${ucEsc(c.subj.join("・"))}</div>`;
+    h += ucMeyasuHtml(c, moshi, compact);
+    if (off && c.stAt) h += `<div class="uv-sc-subj">${ucEsc(c.stAt)}に「受けない」に変更</div>`;
+    return h + (extra || "") + `</div>`;
+  }
+  // 志望校の一覧（保護者・講師用。見るだけ）
+  function ucCardsViewHtml(data, opts) {
+    opts = opts || {};
+    const cards = (data && data.cards) || [];
+    const ct = data && data.ct;
+    const ranks = ucRanks(cards);
+    const changedKeys = opts.changedKeys || {};
+    let h = "";
+    if (ct && ct.take) {
+      const lbl = (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", ""])[1];
+      h += `<div class="uv-ct"><b>共通テスト</b> <span class="uv-tag ${ct.take === "yes" ? "plan" : "off"}">${ucEsc(lbl)}</span>${ct.take === "yes" && (ct.subj || []).length ? `<div class="uv-sc-subj">${ucEsc(ct.subj.join("・"))}</div>` : ""}</div>`;
+    }
+    if (opts.moshiList && opts.moshiList.length) h += mvSummaryHtml(opts.moshiList, cards);
+    else if (opts.showMoshi && data && ucHasDev(data.moshi)) h += `<div class="uv-ct"><b>最新の模試</b> ${ucEsc(data.moshi.name || "")}　総合偏差値 <b>${Number(data.moshi.dev).toFixed(1)}</b></div>`;
+    if (!cards.length) return h || `<p class="uc-sub">まだ登録されていません。</p>`;
+    return h + cards.map((c, i) => ucCardHtml(Object.assign({}, c, { _changed: !!changedKeys[ucCardKey(c)] }), ranks[i], data.moshi, "", opts.compact)).join("");
+  }
+  // 前回の保存から何が変わったか → [[種類, 文]]（種類：add 追加 / del 削除・やめる / chg 変更 / res 結果）
+  function ucShiboDiff(prev, cur) {
+    const out = [];
+    const cc = (cur && cur.cards) || [];
+    if (!prev) { out.push(["add", `はじめて登録（${cc.length}校）`]); return out; }
+    const pc = prev.cards || [];
+    const pr = {}, cr = {}, pm = {}, cm = {};
+    ucRanks(pc).forEach((r, i) => { pr[ucCardKey(pc[i])] = r; pm[ucCardKey(pc[i])] = pc[i]; });
+    ucRanks(cc).forEach((r, i) => { cr[ucCardKey(cc[i])] = r; cm[ucCardKey(cc[i])] = cc[i]; });
+    const ms = (c) => c.u === UC_OTHER ? [[(c.free || {}).method || "", ucYmdToMd((c.free || {}).date)].filter(Boolean).join(" ")].filter(Boolean) : (c.meths || []).map((m) => `${m.m} ${m.date || ""}`.trim());
+    cc.forEach((c) => {
+      const k = ucCardKey(c), nm = ucCardLabel(c), p = pm[k];
+      if (!p) { out.push(["add", c.st === "off" ? `${nm} を追加（受けない）` : `${nm} を第${cr[k]}志望に追加`]); return; }
+      const ps = p.st || "", cs = c.st || "";
+      if (ps !== cs) {
+        if (cs === "off") out.push(["del", `${nm} を「受けない」に`]);
+        else if (ps === "off") out.push(["add", `${nm} を受けるに戻す`]);
+        else if (cs) out.push(["res", `${nm}：${UC_ST[cs]}`]);
+        else out.push(["chg", `${nm}：結果を取り消し`]);
+      }
+      if (cs !== "off" && ps !== "off" && pr[k] !== cr[k]) out.push(["chg", `${nm}：第${pr[k]}志望 → 第${cr[k]}志望`]);
+      const a = ms(p), b = ms(c);
+      const ad = b.filter((x) => !a.includes(x)), rm = a.filter((x) => !b.includes(x));
+      if (ad.length) out.push(["add", `${nm}：${ad.join("、")} を追加`]);
+      if (rm.length) out.push(["del", `${nm}：${rm.join("、")} をやめる`]);
+      if (ucCardDept(p) !== ucCardDept(c)) out.push(["chg", `${nm}：学科を「${ucCardDept(c) || "未選択"}」に`]);
+      if ((p.subj || []).join() !== (c.subj || []).join()) out.push(["chg", `${nm}：受験科目を変更`]);
+    });
+    pc.forEach((p) => { if (!cm[ucCardKey(p)]) out.push(["del", `${ucCardLabel(p)} を削除`]); });
+    const pct = prev.ct || {}, cct = (cur && cur.ct) || {};
+    if ((pct.take || "") !== (cct.take || "")) out.push(["chg", `共通テスト：${(UC_CT_TAKE.find((x) => x[0] === cct.take) || ["", "未選択"])[1]}`]);
+    else if ((pct.subj || []).join() !== (cct.subj || []).join()) out.push(["chg", "共通テストの科目を変更"]);
+    const pmo = prev.moshi || {}, cmo = (cur && cur.moshi) || {};
+    if (String(pmo.dev == null ? "" : pmo.dev) !== String(cmo.dev == null ? "" : cmo.dev) || (pmo.name || "") !== (cmo.name || "")) { if (ucHasDev(cmo)) out.push(["chg", `模試：${cmo.name || ""} 偏差値 ${Number(cmo.dev).toFixed(1)}`]); }
+    return out;
+  }
+  // 変わった志望校のキー（カードに「変更」印を付ける）
+  function ucChangedKeys(prev, cur) {
+    const out = {}; if (!prev) return out;
+    const pm = {}; (prev.cards || []).forEach((c) => { pm[ucCardKey(c)] = c; });
+    const pr = {}; ucRanks(prev.cards || []).forEach((r, i) => { pr[ucCardKey(prev.cards[i])] = r; });
+    const cards = (cur && cur.cards) || []; const cr = ucRanks(cards);
+    cards.forEach((c, i) => { const k = ucCardKey(c), p = pm[k]; if (!p || ucCardSig(p) !== ucCardSig(c) || pr[k] !== cr[i]) out[k] = true; });
+    return out;
+  }
+  function ucCardSig(c) { const f = c.free || {}; return JSON.stringify([c.u, ucCardFac(c), ucCardDept(c), (c.meths || []).map((m) => m.m + "@" + (m.date || "")), (c.subj || []).join(), c.st || "", c.u === UC_OTHER ? [f.method || "", f.date || "", f.res || ""] : ""]); }
+  function ucDiffHtml(diff) { return diff.map(([k, t]) => `<span class="uv-diff ${k}">${ucEsc(t)}</span>`).join(""); }
   // 保存された志望校データ → カレンダー用の予定 [{d, t:"ex"|"rs", txt, who}]
   function ucEventsFromShibo(data, who) {
     const ev = [];
@@ -1307,8 +1492,10 @@
       if (d1 || !subj.length) ev.push({ d: "1/16", t: "ex", who, univ: "共テ", txt: `共通テスト 1日目${d1 ? `（${pick(UC_CT_DAY1)}）` : "（科目未選択）"}`, rank: "" });
       if (d2 || !subj.length) ev.push({ d: "1/17", t: "ex", who, univ: "共テ", txt: `共通テスト 2日目${d2 ? `（${pick(UC_CT_DAY2)}）` : "（科目未選択）"}`, rank: "" });
     }
+    const ranks = ucRanks(cards);
     cards.forEach((c, ci) => {
-      const rank = `第${ci + 1}`;
+      if (c.st === "off") return; // v45: 受けないことにした志望校は予定に出さない
+      const rank = `第${ranks[ci]}`;
       if (c.u === UC_OTHER) {
         const f = c.free || {};
         const name = f.name || "自由入力の大学";
@@ -1330,20 +1517,69 @@
     return ev.filter((e) => { const key = `${e.d}|${e.t}|${e.who || ""}|${e.txt}`; if (seen.has(key)) return false; seen.add(key); return true; })
       .sort((a, b) => ucNum(a.d) - ucNum(b.d) || (a.t === "ex" ? -1 : 1));
   }
-  function ucShiboSummaryHtml(data) {
-    const cards = (data && data.cards) || [];
-    const ct = data && data.ct;
-    if (!cards.length && !(ct && ct.take)) return `<p class="uc-sub">まだ登録されていません。</p>`;
-    const ctLabel = ct && ct.take ? (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", ""])[1] : "";
-    const ctHtml = ctLabel ? `<li><b>共通テスト</b> ${ucEsc(ctLabel)}${ct.take === "yes" && (ct.subj || []).length ? `<span style="display:block;color:var(--muted);font-size:11.5px;">科目：${ucEsc(ct.subj.join("・"))}</span>` : ""}</li>` : "";
-    return `<ul style="margin:2px 0 0;padding-left:1.1em;">${ctHtml}${cards.map((c, ci) => {
-      let head;
-      if (c.u === UC_OTHER) { const f = c.free || {}; head = [f.name, f.fac, f.dept].filter(Boolean).join(" "); }
-      else { const u = UC_UM[c.u]; head = [u ? u.name : "", c.fac === UC_OTHER ? c.facFree : c.fac, c.dept === UC_OTHER ? c.deptFree : c.dept].filter(Boolean).join(" "); }
-      const meths = (c.meths || []).map((mm) => { const r = ucFindMethod(c.u, mm.m, c.fac); if (!r) return ""; const date = mm.date || (r.ex.length === 1 ? r.ex[0] : (r.ex.length ? "日程未選択" : "共テのみ")); return `${mm.m}（${date}${r.res ? `／発表 ${r.res}` : ""}）`; }).filter(Boolean);
-      if (c.u === UC_OTHER) { const f = c.free || {}; if (f.date || f.res) meths.push(`試験 ${ucYmdToMd(f.date) || "未定"}／発表 ${ucYmdToMd(f.res) || "未定"}`); }
-      return `<li><b>第${ci + 1}志望</b> ${ucEsc(head)}${meths.length ? `<span class="uc-fac" style="display:block;color:var(--muted);font-size:11.5px;">${ucEsc(meths.join("、"))}</span>` : ""}${(c.subj || []).length ? `<span style="display:block;color:var(--muted);font-size:11.5px;">科目：${ucEsc(c.subj.join("・"))}</span>` : ""}</li>`;
-    }).join("")}</ul>`;
+  // v45: 志望校の中身はカードで表示（保護者・講師）
+  function ucShiboSummaryHtml(data, opts) { return ucCardsViewHtml(data, Object.assign({ compact: true, showMoshi: true }, opts || {})); }
+
+  // ===== v46 模試の成績（数値）：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
+  const MV_KINDS = ["全統記述模試（河合塾）", "全統共通テスト模試（河合塾）", "全統高2模試（河合塾）", "進研模試（ベネッセ）", "駿台全国模試（駿台）", "駿台・ベネッセ 共通テスト模試", "共通テスト本番レベル模試（東進）"];
+  const MV_SUBJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  function mvN(v) { return v === "" || v == null || !isFinite(Number(v)) ? null : Number(v); }
+  function mvF(v) { const n = mvN(v); return n == null ? "" : (Math.round(n * 10) / 10).toString(); }
+  function mvD(v) { const n = mvN(v); return n == null ? "" : n.toFixed(1); } // 偏差値は小数1けたで
+  function mvYm(ym) { const m = /^(\d{4})-(\d{2})$/.exec(ym || ""); return m ? `${m[1]}年${Number(m[2])}月` : ""; }
+  function mvTitle(r) { return `${mvYm(r.ym)} ${r.kind || ""}`; }
+  // 志望校の目安（全統記述模試の偏差値）とくらべてよい模試か
+  function mvIsZentou(kind) { return /全統(記述|高2)?模試/.test(kind || ""); }
+  function mvFirstCard(cards) { return (cards || []).find((c) => c.st !== "off" && c.u) || null; }
+  function mvSubjName(k, o) { const base = (MV_SUBJ.find((x) => x[0] === k) || ["", k])[1]; return o && o.name ? `${base}<small>（${ucEsc(o.name)}）</small>` : base; }
+  // 1回分の表：科目 / 得点 / 平均点との差 / 偏差値
+  function mvRecTableHtml(r) {
+    const rows = MV_SUBJ.filter(([k]) => r.subj && r.subj[k]).map(([k]) => [k, r.subj[k]]);
+    if (r.total && (mvN(r.total.sc) != null || mvN(r.total.dev) != null)) rows.push(["t", r.total]);
+    if (!rows.length) return "";
+    return `<table class="mv-tbl"><thead><tr><th>科目</th><th>得点</th><th>平均との差</th><th>偏差値</th></tr></thead><tbody>${rows.map(([k, o]) => {
+      const sc = mvN(o.sc), full = mvN(o.full), avg = mvN(o.avg), dev = mvN(o.dev);
+      const diff = sc != null && avg != null ? Math.round((sc - avg) * 10) / 10 : null;
+      return `<tr class="${k === "t" ? "tot" : ""}"><td>${k === "t" ? "総合" : mvSubjName(k, o)}</td><td>${sc != null ? `<b>${mvF(sc)}</b>${full != null ? `<small>/${mvF(full)}</small>` : ""}` : "－"}${avg != null ? `<div class="mv-avg">平均 ${mvF(avg)}</div>` : ""}</td><td>${diff == null ? "－" : `<span class="${diff >= 0 ? "up" : "down"}">${diff >= 0 ? "+" : ""}${diff}</span>`}</td><td>${dev != null ? `<b>${mvD(dev)}</b>` : "－"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+  }
+  // 志望校までの距離：第1志望の合格目安（全統模試の偏差値）と、科目ごとの偏差値をくらべる
+  function mvDistHtml(r, cards) {
+    const c = mvFirstCard(cards);
+    const mv = c ? ucMeyasuFor(c) : null;
+    if (!c || mv == null) return "";
+    const label = ucCardLabel(c);
+    if (!mvIsZentou(r.kind)) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">この模試は偏差値の物差しが違うため、志望校の目安とはくらべていません。全統記述模試・全統高2模試（河合塾）を入れると、科目ごとの距離が出ます。</p></div>`;
+    const items = MV_SUBJ.filter(([k]) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null).map(([k, name]) => [name, mvN(r.subj[k].dev)]);
+    if (r.total && mvN(r.total.dev) != null) items.push(["総合", mvN(r.total.dev)]);
+    if (!items.length) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">偏差値を入れると、目安までの距離が出ます。</p></div>`;
+    const pct = (v) => Math.max(0, Math.min(100, (v - 35) / 40 * 100));
+    return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div>${items.map(([name, d]) => {
+      const gap = Math.round((mv - d) * 10) / 10;
+      return `<div class="mv-drow${name === "総合" ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><i style="width:${pct(d)}%"></i><s style="left:${pct(mv)}%"></s></span><span class="g ${gap > 0 ? "gap" : "ok"}">${gap > 0 ? `あと${gap}` : "クリア"}</span></div>`;
+    }).join("")}<p class="mv-note">青＝あなたの偏差値、赤い線＝合格目安（学部の総合の目安を、科目ごとにもあてはめています）。</p></div>`;
+  }
+  // 同じ種類の模試の偏差値の推移（古い→新しい、最大4回）
+  function mvTrendHtml(list) {
+    if (!list || !list.length) return "";
+    const kind = list[0].kind;
+    const same = list.filter((r) => r.kind === kind).slice(0, 4).reverse();
+    if (same.length < 2) return "";
+    const keys = MV_SUBJ.filter(([k]) => same.some((r) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null));
+    const rows = keys.map(([k, name]) => [name, same.map((r) => mvN(((r.subj || {})[k] || {}).dev))]);
+    if (same.some((r) => r.total && mvN(r.total.dev) != null)) rows.push(["総合", same.map((r) => mvN((r.total || {}).dev))]);
+    if (!rows.length) return "";
+    return `<div class="mv-trend"><div class="mv-dist-h">${ucEsc(kind)}の偏差値の推移</div><div class="scroll-x"><table class="mv-tbl"><thead><tr><th>科目</th>${same.map((r) => { const m = /-(\d{2})$/.exec(r.ym || ""); return `<th>${m ? Number(m[1]) + "月" : ""}</th>`; }).join("")}</tr></thead><tbody>${rows.map(([name, vs]) => {
+      return `<tr class="${name === "総合" ? "tot" : ""}"><td>${name}</td>${vs.map((v, i) => { const p = i ? vs[i - 1] : null; const cls = v != null && p != null ? (v > p ? "up" : v < p ? "down" : "") : ""; return `<td>${v == null ? "－" : `<span class="${cls}">${mvD(v)}${cls === "up" ? "↑" : cls === "down" ? "↓" : ""}</span>`}</td>`; }).join("")}</tr>`;
+    }).join("")}</tbody></table></div></div>`;
+  }
+  // 保護者・講師アプリ用：最新の模試＋距離＋推移＋これまでの模試
+  function mvSummaryHtml(list, cards) {
+    if (!list || !list.length) return "";
+    const r = list[0];
+    let h = `<div class="mv-box"><div class="mv-head"><b>模試の成績</b><span>${ucEsc(mvTitle(r))}</span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvTrendHtml(list)}`;
+    if (list.length > 1) h += `<details class="mv-more"><summary>これまでの模試（${list.length}回）</summary>${list.map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}</span><b>${x.total && mvN(x.total.dev) != null ? "総合 " + mvD(x.total.dev) : ""}</b></div>`).join("")}</details>`;
+    return h + `</div>`;
   }
 
   // ---------- カレンダー表示（生徒・保護者・講師で共通） ----------
@@ -1457,10 +1693,26 @@
     const data = shibo && shibo.latest ? shibo.latest.data : null;
     const name = currentData.studentName;
     const personal = ucEventsFromShibo(data, name);
+    // v45: 前回の保存から何が変わったか（この端末で見たら「変更あり」は消える。30日より前の変更には付けない）
+    const hist = (shibo && shibo.history) || [];
+    let chgHtml = "", isNew = false, changedKeys = {};
+    if (shibo && shibo.latest && hist[0] && hist[0].data) {
+      const prev = hist[1] ? (hist[1].data || { cards: [] }) : null;
+      const seenKey = `uc_shibo_seen_p1_${parentId}_${currentSid}`;
+      let seen = ""; try { seen = localStorage.getItem(seenKey) || ""; } catch (err) {}
+      const recent = Date.now() - new Date(shibo.latest.savedAt).getTime() <= 30 * 86400000;
+      isNew = recent && seen !== shibo.latest.savedAt;
+      if (isNew || recent) {
+        const diff = ucShiboDiff(prev, hist[0].data);
+        changedKeys = ucChangedKeys(prev, hist[0].data);
+        chgHtml = `<div class="uv-chgbox"><b>${ucEsc(hist[0].savedAtLabel || "")} の${prev ? "変更" : "登録"}${hist[0].editor ? `（${ucEsc(hist[0].editor)}先生が面談で編集）` : ""}</b>${ucDiffHtml(diff.length ? diff : [["chg", "変更なしで保存"]])}</div>`;
+      }
+      try { localStorage.setItem(seenKey, shibo.latest.savedAt); } catch (err) {}
+    }
     ucCal.day = null; ucCal.view = null; ucCal.month = null;
     ucRenderCalendar(el, {
       personal, personalTab: `${name}さんの受験予定`,
-      headHtml: `<div class="card"><p class="section-title" style="margin-top:0;">${ucEsc(name)}さんの志望校</p>${ucShiboSummaryHtml(data)}${shibo && shibo.latest && shibo.latest.savedAtLabel ? `<p class="uc-sub" style="margin:8px 0 0;">最終更新：${ucEsc(shibo.latest.savedAtLabel)}（お子様が生徒用アプリで登録しています）</p>` : `<p class="uc-sub" style="margin:8px 0 0;">お子様が生徒用アプリの「志望校入力」で登録すると、ここに表示されます。</p>`}</div>`,
+      headHtml: `<div class="card"><p class="section-title" style="margin-top:0;">${ucEsc(name)}さんの志望校${isNew ? ` <span class="uv-tag new">変更あり</span>` : ""}</p>${chgHtml}${ucShiboSummaryHtml(data, { changedKeys, moshiList: shibo && shibo.moshiList })}${shibo && shibo.latest && shibo.latest.savedAtLabel ? `<p class="uc-sub" style="margin:8px 0 0;">最終更新：${ucEsc(shibo.latest.savedAtLabel)}（お子様が生徒用アプリで登録しています）</p>` : `<p class="uc-sub" style="margin:8px 0 0;">お子様が生徒用アプリの「志望校入力」で登録すると、ここに表示されます。</p>`}</div>`,
     });
   }
 </script>
