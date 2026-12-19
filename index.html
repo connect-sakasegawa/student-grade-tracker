@@ -3939,7 +3939,12 @@
 
   // ===== v46 模試の成績（数値）：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
   const MV_KINDS = ["全統記述模試（河合塾）", "全統共通テスト模試（河合塾）", "全統高2模試（河合塾）", "進研模試（ベネッセ）", "駿台全国模試（駿台）", "駿台・ベネッセ 共通テスト模試", "共通テスト本番レベル模試（東進）"];
-  const MV_SUBJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  // v47: 模試の型で科目と満点を変える（記述型＝英国数200・地歴理科100／共通テスト型＝実際の共テと同じ配点）
+  const MV_SUBJ_KJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  const MV_SUBJ_CT = [["er", "英語リーディング", 100], ["el", "英語リスニング", 100], ["k", "国語", 200], ["m1", "数学Ⅰ・A", 100], ["m2", "数学Ⅱ・B・C", 100], ["s", "地歴・公民", 100], ["r", "理科", 100], ["j", "情報", 100]];
+  const MV_SUBJ = [["e", "英語"], ["er", "英語R"], ["el", "英語L"], ["k", "国語"], ["m", "数学"], ["m1", "数学ⅠA"], ["m2", "数学ⅡBC"], ["s", "選択科目"], ["r", "理科"], ["j", "情報"]]; // 表示の順番
+  function mvTypeOf(kind, type) { if (MV_KINDS.indexOf(kind) === -1 && (type === "ct" || type === "kj")) return type; return /共通テスト/.test(kind || "") ? "ct" : "kj"; }
+  function mvSubjFor(type) { return type === "ct" ? MV_SUBJ_CT : MV_SUBJ_KJ; }
   function mvN(v) { return v === "" || v == null || !isFinite(Number(v)) ? null : Number(v); }
   function mvF(v) { const n = mvN(v); return n == null ? "" : (Math.round(n * 10) / 10).toString(); }
   function mvD(v) { const n = mvN(v); return n == null ? "" : n.toFixed(1); } // 偏差値は小数1けたで
@@ -4018,6 +4023,20 @@
     if (list.length > 1) h += `<p class="mv-dist-h" style="margin:12px 0 4px;">これまでの模試</p>${list.slice(1).map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}${x.total && mvN(x.total.dev) != null ? `<small style="display:block;color:var(--muted);">総合偏差値 ${mvD(x.total.dev)}</small>` : ""}</span><button type="button" class="uv-mini" data-mved="${ucEsc(x.id)}">見る・直す</button></div>`).join("")}`;
     return h;
   }
+  // v47: 志望校入力の「最新の模試」も、ここで入れた模試（総合偏差値がある一番新しいもの）にそろえる
+  function mvLatestMoshi() { return mvLatestMoshiFrom(ucShibo); }
+  function mvLatestMoshiFrom(sh) {
+    const rec = ((sh && sh.moshiList) || []).find((r) => r.total && mvN(r.total.dev) != null);
+    if (!rec) return null;
+    const m = /-(\d{2})$/.exec(rec.ym || "");
+    return { name: (m ? Number(m[1]) + "月 " : "") + rec.kind, dev: mvN(rec.total.dev) };
+  }
+  function mvSyncShiboForm() {
+    if (!ucForm || !document.getElementById("uc-overlay")) return;
+    const lm = mvLatestMoshi();
+    ucForm.moshi = lm || { name: "", dev: "" };
+    ucRenderForm();
+  }
   function mvRefresh() { const el = document.getElementById("mv-student"); if (!el) return; el.innerHTML = mvStudentInnerHtml(); mvBindStudent(); }
   function mvBindStudent() {
     const box = document.getElementById("mv-student"); if (!box) return;
@@ -4041,9 +4060,9 @@
       if (MV_KINDS.indexOf(r.kind) !== -1) kind = r.kind; else { kind = "その他"; other = r.kind || ""; }
     }
     const subj = {};
-    MV_SUBJ.forEach(([k, , full]) => { const o = (r && r.subj && r.subj[k]) || {}; subj[k] = { name: o.name || "", sc: mvF(o.sc), full: o.full != null && o.full !== "" ? mvF(o.full) : String(full), avg: mvF(o.avg), dev: mvF(o.dev) }; });
+    MV_SUBJ_KJ.concat(MV_SUBJ_CT).forEach(([k, , full]) => { const o = (r && r.subj && r.subj[k]) || {}; subj[k] = { name: o.name || "", sc: mvF(o.sc), full: o.full != null && o.full !== "" ? mvF(o.full) : String(full), avg: mvF(o.avg), dev: mvF(o.dev) }; });
     const t = (r && r.total) || {};
-    mvSheet = { id: r ? r.id : "", month, fy, kind, other, subj, total: { sc: mvF(t.sc), full: mvF(t.full), avg: mvF(t.avg), dev: mvF(t.dev) } };
+    mvSheet = { id: r ? r.id : "", month, fy, kind, other, otype: r && kind === "その他" && r.type === "ct" ? "ct" : "kj", subj, total: { sc: mvF(t.sc), full: mvF(t.full), avg: mvF(t.avg), dev: mvF(t.dev) } };
     let el = document.getElementById("mv-sheet");
     if (!el) {
       el = document.createElement("div"); el.id = "mv-sheet"; el.className = "uv-sheet-bg"; document.body.appendChild(el);
@@ -4062,13 +4081,15 @@
     const s = mvSheet, sy = mvSchoolYear();
     const old = el.querySelector(".uv-sheet"); const st = old && !toTop ? old.scrollTop : 0;
     const months = [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3];
+    const type = mvSheetType();
     let inner = ucStep(1, "いつの模試？", "", `<div class="uv-chips" style="margin-bottom:8px;">${[sy, sy - 1].map((y) => `<button type="button" class="${s.fy === y ? "on" : ""}" data-mv="fy" data-v="${y}">${y === sy ? "今年度" : "去年度"}（${y}年度）</button>`).join("")}</div><div class="uv-chips">${months.map((m) => `<button type="button" class="${String(m) === s.month ? "on" : ""}" data-mv="month" data-v="${m}">${m}月</button>`).join("")}</div>`);
-    inner += ucStep(2, "どの模試？", "", `<div class="uv-chips">${MV_KINDS.concat(["その他"]).map((k) => `<button type="button" class="${k === s.kind ? "on" : ""}" data-mv="kind" data-v="${ucEsc(k)}">${ucEsc(k)}</button>`).join("")}</div>${s.kind === "その他" ? `<input class="uv-search" style="margin-top:8px;" type="text" maxlength="40" data-mvf="other" value="${ucEsc(s.other)}" placeholder="予備校名と模試名（例：代ゼミ 共通テスト入試プレ）">` : ""}`);
-    inner += ucStep(3, "科目ごとの成績", "", `<p class="mv-note" style="margin:0 0 8px;">受けた科目だけ入れてください。成績表に書いてある数字をそのまま写します（偏差値がわからないときは空のままでOK）。</p>${MV_SUBJ.map(([k, name]) => `<div class="mv-in"><div class="mv-in-h">${name}</div>${mvInGrid(k, s.subj[k], k === "s" || k === "r")}</div>`).join("")}`);
+    inner += ucStep(2, "どの模試？", "", `<div class="uv-chips">${MV_KINDS.concat(["その他"]).map((k) => `<button type="button" class="${k === s.kind ? "on" : ""}" data-mv="kind" data-v="${ucEsc(k)}">${ucEsc(k)}</button>`).join("")}</div>${s.kind === "その他" ? `<input class="uv-search" style="margin-top:8px;" type="text" maxlength="40" data-mvf="other" value="${ucEsc(s.other)}" placeholder="予備校名と模試名（例：代ゼミ 共通テスト入試プレ）"><div class="uv-chips" style="margin-top:8px;">${[["kj", "記述式の模試"], ["ct", "共通テスト型の模試"]].map(([v, t]) => `<button type="button" class="${s.otype === v ? "on" : ""}" data-mv="otype" data-v="${v}">${t}</button>`).join("")}</div>` : ""}<p class="mv-note" style="margin-top:8px;">${type === "ct" ? "共通テスト型：英語はリーディングとリスニング、数学はⅠ・AとⅡ・B・Cに分けて入れます（各100点）。" : "記述式：英語・国語・数学は200点、地歴・理科は100点が基本です（成績表とちがうときは満点を直してください）。"}</p>`);
+    inner += ucStep(3, "科目ごとの成績", "", `<p class="mv-note" style="margin:0 0 8px;">受けた科目だけ入れてください。成績表に書いてある数字をそのまま写します（偏差値がわからないときは空のままでOK）。</p>${mvSubjFor(type).map(([k, name]) => `<div class="mv-in"><div class="mv-in-h">${name}</div>${mvInGrid(k, s.subj[k], k === "s" || k === "r")}</div>`).join("")}`);
     inner += ucStep(4, "総合（成績表の「総合」の欄）", "", `<div class="mv-in" style="border:none;padding:0;margin:0;">${mvInGrid("t", s.total, false)}</div><p class="mv-note">志望校の「合格目安」とくらべるのは、総合の偏差値です。</p>`);
     el.innerHTML = `<div class="uv-sheet" role="dialog" aria-modal="true" aria-label="模試の結果"><div class="uv-sheet-head"><span class="grab"></span><h3>${s.id ? "模試の結果を直す" : "模試の結果を入れる"}</h3><button type="button" class="uv-mini" data-mv="close">閉じる</button></div>${inner}${s.id ? `<button type="button" class="mv-del" data-mv="del">この模試の記録を消す</button>` : ""}<div style="height:90px"></div></div><div class="uv-sheet-foot"><button type="button" class="cancel" data-mv="close">やめる</button><button type="button" class="ok" data-mv="save">保存する</button></div>`;
     const sh = el.querySelector(".uv-sheet"); if (sh) sh.scrollTop = st;
   }
+  function mvSheetType() { const s = mvSheet; return s.kind === "その他" ? mvTypeOf(s.other || "（その他）", s.otype) : mvTypeOf(s.kind); }
   function mvOnSheetInput(e) {
     const t = e.target, s = mvSheet; if (!s || !t.dataset) return;
     if (t.dataset.mvf === "other") { s.other = t.value; return; }
@@ -4084,6 +4105,7 @@
     if (a === "fy") { s.fy = Number(b.dataset.v); mvRenderSheet(); return; }
     if (a === "month") { s.month = b.dataset.v; mvRenderSheet(); return; }
     if (a === "kind") { s.kind = b.dataset.v; mvRenderSheet(); return; }
+    if (a === "otype") { s.otype = b.dataset.v; mvRenderSheet(); return; }
     if (a === "del") {
       if (!window.confirm("この模試の記録を消しますか？")) return;
       b.disabled = true;
@@ -4091,7 +4113,7 @@
         const payload = { action: "deleteMoshi", studentId, id: s.id }; if (UC_PROXY) payload.teacherId = UC_PROXY;
         const data = await ucPost(payload); if (!data.ok) throw new Error(data.error);
         ucSaveCount++; ucShibo = data; ucShiboFresh = true; ucWriteCache(data);
-        mvCloseSheet(); mvRefresh(); showToast("模試の記録を消しました");
+        mvCloseSheet(); mvRefresh(); mvSyncShiboForm(); showToast("模試の記録を消しました");
       } catch (err) { b.disabled = false; showToast("消せませんでした。もう一度お試しください", "error"); }
       return;
     }
@@ -4109,18 +4131,18 @@
     };
     const subj = {}; let total;
     try {
-      MV_SUBJ.forEach(([k, name]) => { const o = conv(s.subj[k], name); if (o.sc !== "" || o.avg !== "" || o.dev !== "") subj[k] = o; });
+      mvSubjFor(mvSheetType()).forEach(([k, name]) => { const o = conv(s.subj[k], name); if (o.sc !== "" || o.avg !== "" || o.dev !== "") subj[k] = o; });
       total = conv(s.total, "総合");
     } catch (err) { showToast(err.message, "error"); return; }
     if (!Object.keys(subj).length && total.dev === "" && total.sc === "") { showToast("点数か偏差値を1つ以上入れてください", "error"); return; }
     const m = Number(s.month), y = m >= 4 ? s.fy : s.fy + 1;
-    const rec = { id: s.id, ym: `${y}-${String(m).padStart(2, "0")}`, kind, subj, total: (total.sc !== "" || total.avg !== "" || total.dev !== "") ? total : null };
+    const rec = { id: s.id, ym: `${y}-${String(m).padStart(2, "0")}`, kind, type: mvSheetType(), subj, total: (total.sc !== "" || total.avg !== "" || total.dev !== "") ? total : null };
     b.disabled = true; b.textContent = "保存中...";
     try {
       const payload = { action: "saveMoshi", studentId, rec }; if (UC_PROXY) payload.teacherId = UC_PROXY;
       const data = await ucPost(payload); if (!data.ok) throw new Error(data.error);
       ucSaveCount++; ucShibo = data; ucShiboFresh = true; ucWriteCache(data);
-      mvCloseSheet(); mvRefresh(); showToast("模試の結果を保存しました");
+      mvCloseSheet(); mvRefresh(); mvSyncShiboForm(); showToast("模試の結果を保存しました");
     } catch (err) { b.disabled = false; b.textContent = "保存する"; showToast(err.message && err.message.length < 40 ? err.message : "保存できませんでした。もう一度お試しください", "error"); }
   }
 
@@ -4317,7 +4339,8 @@
     const saved = sh && sh.latest && sh.latest.data;
     return {
       ct: saved && saved.ct ? JSON.parse(JSON.stringify(saved.ct)) : { take: "", subj: [] },
-      moshi: saved && saved.moshi ? Object.assign({ name: "", dev: "" }, saved.moshi) : { name: "", dev: "" },
+      // v47: 志望校をまだ保存していなくても、「私の成績表」で入れた模試があればそれを出す
+      moshi: saved && saved.moshi && ucHasDev(saved.moshi) ? Object.assign({ name: "", dev: "" }, saved.moshi) : (mvLatestMoshiFrom(sh) || { name: "", dev: "" }),
       cards: saved && saved.cards ? saved.cards.map(ucNormCard) : [],
     };
   }
@@ -4383,7 +4406,7 @@
     let html = "";
     if (UC_PROXY) html += `<div class="uv-proxy">✏️ 講師が代わりに編集しています${ucShibo && ucShibo.studentName ? `：<b>${ucEsc(ucShibo.studentName)}</b>さん` : ""}<span>保存すると、変更履歴に先生の名前が残ります。</span></div>`;
     html += `<p class="uc-sub" style="margin:0 2px 10px;">志望校は「編集」で直せます。最後に画面下の「保存する」を押すと、先生と保護者の方のアプリにも表示されます。</p>`;
-    html += `<div class="uv-moshi"><div><div class="l">最新の模試${ms.name ? `（${ucEsc(ms.name)}）` : ""}</div><div class="v">${ucHasDev(ms) ? `総合偏差値 <big>${Number(ms.dev).toFixed(1)}</big>` : `<span class="none">まだ入っていません</span>`}</div></div><button type="button" class="uv-mini" data-uv="moshi">${ucHasDev(ms) ? "直す" : "入れる"}</button></div>`;
+    html += `<div class="uv-moshi"><div><div class="l">最新の模試${ms.name ? `（${ucEsc(ms.name)}）` : ""}</div><div class="v">${ucHasDev(ms) ? `総合偏差値 <big>${Number(ms.dev).toFixed(1)}</big>` : `<span class="none">まだ入っていません</span>`}</div></div><button type="button" class="uv-mini" data-uv="moshi">＋ 入れる</button></div><p class="uc-sub" style="margin:-4px 0 10px;">「私の成績表」の「模試の成績」と同じものです。科目ごとの点数と総合偏差値を入れると、ここに一番新しい模試の総合偏差値が出ます。</p>`;
     const ctLabel = (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", "未選択"])[1];
     html += `<div class="card uv-ctcard"><div><div class="uv-sec" style="margin:0 0 2px;">共通テスト <span class="uv-tag ${ct.take === "yes" ? "plan" : "off"}">${ucEsc(ctLabel)}</span></div><div class="uv-ctsum">${ct.take === "yes" ? ((ct.subj || []).length ? ucEsc(ct.subj.join("・")) : "科目がまだ選ばれていません") : (ct.take ? "" : "受けるかどうかを選んでください")}<span>1/16（土）・1/17（日）</span></div></div><button type="button" class="uv-mini brand" data-uv="ct">編集</button></div>`;
     html += `<div class="uv-sec" style="margin:4px 2px 8px;">志望校 ${cards.length > 1 ? `<span class="uv-hint">▲▼で順番を入れかえ</span>` : ""}</div>`;
@@ -4432,7 +4455,7 @@
     if (a === "edit") ucOpenSheet({ mode: "card", idx: i });
     else if (a === "add") ucOpenSheet({ mode: "card", idx: -1 });
     else if (a === "ct") ucOpenSheet({ mode: "ct" });
-    else if (a === "moshi") ucOpenSheet({ mode: "moshi" });
+    else if (a === "moshi") mvOpenSheet(null); // v47: 成績タブと同じ入力画面（点数・偏差値）
     else if (a === "up" && i > 0) { [cards[i - 1], cards[i]] = [cards[i], cards[i - 1]]; ucMarkDirty(); }
     else if (a === "down" && i < cards.length - 1) { [cards[i + 1], cards[i]] = [cards[i], cards[i + 1]]; ucMarkDirty(); }
     else if (a === "off") { cards[i].st = "off"; cards[i].stAt = ucNowMd(); ucMarkDirty("「受けない」にしました。記録は残ります"); }
