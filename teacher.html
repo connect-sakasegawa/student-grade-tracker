@@ -1807,7 +1807,12 @@
 
   // ===== v46 模試の成績（数値）：3つのアプリ（生徒・保護者・講師）で共通の部品 =====
   const MV_KINDS = ["全統記述模試（河合塾）", "全統共通テスト模試（河合塾）", "全統高2模試（河合塾）", "進研模試（ベネッセ）", "駿台全国模試（駿台）", "駿台・ベネッセ 共通テスト模試", "共通テスト本番レベル模試（東進）"];
-  const MV_SUBJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  // v47: 模試の型で科目と満点を変える（記述型＝英国数200・地歴理科100／共通テスト型＝実際の共テと同じ配点）
+  const MV_SUBJ_KJ = [["e", "英語", 200], ["k", "国語", 200], ["m", "数学", 200], ["s", "選択科目", 100], ["r", "理科", 100]];
+  const MV_SUBJ_CT = [["er", "英語リーディング", 100], ["el", "英語リスニング", 100], ["k", "国語", 200], ["m1", "数学Ⅰ・A", 100], ["m2", "数学Ⅱ・B・C", 100], ["s", "地歴・公民", 100], ["r", "理科", 100], ["j", "情報", 100]];
+  const MV_SUBJ = [["e", "英語"], ["er", "英語R"], ["el", "英語L"], ["k", "国語"], ["m", "数学"], ["m1", "数学ⅠA"], ["m2", "数学ⅡBC"], ["s", "選択科目"], ["r", "理科"], ["j", "情報"]]; // 表示の順番
+  function mvTypeOf(kind, type) { if (MV_KINDS.indexOf(kind) === -1 && (type === "ct" || type === "kj")) return type; return /共通テスト/.test(kind || "") ? "ct" : "kj"; }
+  function mvSubjFor(type) { return type === "ct" ? MV_SUBJ_CT : MV_SUBJ_KJ; }
   function mvN(v) { return v === "" || v == null || !isFinite(Number(v)) ? null : Number(v); }
   function mvF(v) { const n = mvN(v); return n == null ? "" : (Math.round(n * 10) / 10).toString(); }
   function mvD(v) { const n = mvN(v); return n == null ? "" : n.toFixed(1); } // 偏差値は小数1けたで
