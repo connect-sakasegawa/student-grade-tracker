@@ -292,6 +292,7 @@
   .tab-btn { position: relative; flex: 1; background: none; border: none; padding: 10px 2px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-family: inherit; }
   .tab-unread-dot { position: absolute; top: 2px; left: 50%; margin-left: 7px; width: 10px; height: 10px; border-radius: 50%; background: #E63946; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #E63946; }
   .tab-btn .tab-icon { font-size: 19px; line-height: 1; }
+  .tabbar.six .tab-btn { font-size: 9.5px; letter-spacing: -0.02em; padding-left: 0; padding-right: 0; } /* 高校生は6つ並ぶ */
   .tab-btn.active { color: var(--brand); font-weight: 700; }
   /* コネーシャのイラストは他の絵文字より少し大きく表示する(はみ出した分だけ余白を詰めて、バーの高さは変えない) */
   .tab-btn .tab-icon.konesha-icon { height: 19px; display: flex; align-items: center; justify-content: center; }
@@ -878,6 +879,13 @@
   .mv-drow .g { font-size: 12px; font-weight: 800; text-align: right; }
   .mv-drow .g.gap { color: #C0392B; } .mv-drow .g.ok { color: var(--growth, #3E7C59); }
   .mv-note { font-size: 11px; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+  .mv-drow .bar b { position: absolute; top: -2px; bottom: -2px; background: rgba(192,57,43,.22); border-left: 2px solid #C0392B; border-radius: 2px; }
+  .mv-drow .g.mid { color: #B7791F; }
+  .mv-rate { font-size: 12px; color: var(--muted); margin: -2px 0 6px 4.9em; } .mv-rate b { color: var(--ink); }
+  .mv-adv { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .mv-adv-i { background: #FFF8EE; border-radius: 10px; padding: 8px 10px; margin: 6px 0; }
+  .mv-adv-t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; } .mv-adv-t span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .mv-adv-i p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.6; }
   .mv-more { margin-top: 8px; font-size: 12.5px; } .mv-more summary { cursor: pointer; color: var(--brand); font-weight: 700; padding: 4px 0; }
   .mv-old { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid #F1E8DC; font-size: 12.5px; }
   .scroll-x { overflow-x: auto; }
@@ -1339,12 +1347,12 @@
     const rank = data.rank;
     // 階級は「畑」タブの下に移動した。コネーシャは小学生には表示しない
     if (currentTab === "ranks") currentTab = "garden";
+    if (currentTab === "shibo" && !(data.isHighSchool && !data.isElementary)) currentTab = "grades"; // 志望校タブは高校生だけ
     if (currentTab === "konesha" && data.isElementary) currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
     appEl.innerHTML = `
       <p class="eyebrow">個別指導塾コネクト</p>
       <h1>CONNEC＋</h1>
       <p class="student-name">${data.studentName} さん${rank ? `<span class="header-rank-badge">${medalIcon(rank.className, 18)}${escapeHtml(rank.rankName)}</span>` : ""}</p>
-      ${currentTab === "grades" ? ucEntryButtonsHtml("grades") : ""}
       ${currentTab === "grades" ? `
       <div class="card grades-guide-card">
         <p class="grades-guide-title">成績表の入力のしかた</p>
@@ -1352,11 +1360,12 @@
         <p class="grades-guide-item"><strong>得点</strong>テストが返却されたら、なるべく早く入力しましょう。</p>
         <p class="grades-guide-item"><strong>平均点</strong>学校から成績表が返却されたら入力しましょう。小数点以下は切り捨てて入力してください。</p>
         <p class="grades-guide-item"><strong>成績表</strong>下にある「テストごとの記録」から、成績表の写真をアップロードしましょう。</p>
-        ${data.isHighSchool ? `<p class="grades-guide-item"><strong>模試の成績</strong>下の「模試の成績」に、科目ごとの得点・平均点・偏差値を入れてください。成績表の写真も、確認用にアップロードしてください。</p>` : ""}
+        ${data.isHighSchool ? `<p class="grades-guide-item"><strong>模試・志望校</strong>模試の成績と志望校入力は、下のメニューの「志望校」に移りました。</p>` : ""}
       </div>` : ""}
       <div id="tab-content"></div>
-      <nav class="tabbar">
+      <nav class="tabbar${data.isHighSchool && !data.isElementary ? " six" : ""}">
         ${data.isElementary ? "" : `<button class="tab-btn ${currentTab === "grades" ? "active" : ""}" data-tab="grades"><span class="tab-icon">📊</span>私の成績表</button>`}
+        ${data.isHighSchool && !data.isElementary ? `<button class="tab-btn ${currentTab === "shibo" ? "active" : ""}" data-tab="shibo"><span class="tab-icon">🎓</span>志望校</button>` : ""}
         <button class="tab-btn ${currentTab === "notebook" ? "active" : ""}" data-tab="notebook"><span class="tab-icon">📔</span>学習手帳</button>
         <button class="tab-btn ${currentTab === "garden" ? "active" : ""}" data-tab="garden"><span class="tab-icon">🌾</span>畑</button>
         ${data.isElementary ? "" : `<button class="tab-btn ${currentTab === "konesha" ? "active" : ""}" data-tab="konesha"><span class="tab-icon konesha-icon">${koneshaIconHtml()}</span>コネーシャ</button>`}
@@ -1366,6 +1375,7 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     const contentEl = document.getElementById("tab-content");
     if (currentTab === "grades") renderGrades(contentEl);
+    else if (currentTab === "shibo") renderShiboTab(contentEl);
     else if (currentTab === "notebook") renderNotebook(contentEl);
     else if (currentTab === "garden") renderGarden(contentEl);
     else if (currentTab === "konesha") renderKonesha(contentEl);
@@ -2542,7 +2552,6 @@
       ${(!isRealHS && !isES) ? '<div id="naishin-section"></div>' : ""}
       <p class="section-title">テストごとの記録</p>
       <div id="tests-list">${tests.length === 0 ? '<div class="card"><p class="empty">まだ記録がありません</p></div>' : ""}</div>
-      ${isRealHS ? mvStudentSectionHtml() + renderMockExamSection() : ""}
     `;
     const testsListEl = document.getElementById("tests-list");
     tests.forEach((t) => {
@@ -2602,7 +2611,6 @@
     drawNaishin();
     const mockUploadInput = document.getElementById("mock-exam-photo-input");
     if (mockUploadInput) mockUploadInput.addEventListener("change", handleMockExamPhotosSelected);
-    if (isRealHS) mvStartStudent();
   }
 
   function naishinFmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
@@ -2986,7 +2994,7 @@
       const idx = currentData.mockExams.findIndex((m) => m.slotKey === result.slotKey);
       const entry = { slotKey: result.slotKey, filled: true, submittedAt: result.submittedAt, photos: result.photos };
       if (idx === -1) currentData.mockExams.push(entry); else currentData.mockExams[idx] = entry;
-      renderGrades(document.getElementById("tab-content"));
+      if (currentTab === "shibo") renderShiboTab(document.getElementById("tab-content")); else renderGrades(document.getElementById("tab-content"));
       showToast(`${result.slotKey}にアップロードしました`);
     } catch (err) {
       showToast("アップロードに失敗しました。もう一度お試しください。");
@@ -3970,21 +3978,106 @@
       return `<tr class="${k === "t" ? "tot" : ""}"><td>${k === "t" ? "総合" : mvSubjName(k, o)}</td><td>${sc != null ? `<b>${mvF(sc)}</b>${full != null ? `<small>/${mvF(full)}</small>` : ""}` : "－"}${avg != null ? `<div class="mv-avg">平均 ${mvF(avg)}</div>` : ""}</td><td>${diff == null ? "－" : `<span class="${diff >= 0 ? "up" : "down"}">${diff >= 0 ? "+" : ""}${diff}</span>`}</td><td>${dev != null ? `<b>${mvD(dev)}</b>` : "－"}</td></tr>`;
     }).join("")}</tbody></table>`;
   }
-  // 志望校までの距離：第1志望の合格目安（全統模試の偏差値）と、科目ごとの偏差値をくらべる
+  // ===== v48 志望校までの距離：模試ごとに、その模試の物差しでくらべる =====
+  // 全統記述・全統高2 → 河合のボーダー偏差値／共通テスト型 → 河合の共テ利用ボーダー得点率（参考）／進研 → ベネッセの判定ライン／駿台など → くらべない
+  const MV_CTLINE = {"kwansei":{"文学部":[72,87],"教育学部":[70,79],"神学部":[76,81],"社会学部":[73,82],"人間福祉学部":[71,79],"国際学部":[77,92],"法学部":[71,83],"総合政策学部":[71,77],"経済学部":[76,82],"商学部":[73,80],"理学部":[71,82],"工学部":[69,86],"生命環境学部":[69,81],"建築学部":[71,82]},"kansai":{"文学部":[77,85],"外国語学部":[77,84],"法学部":[70,75],"政策創造学部":[75,83],"経済学部":[73,84],"商学部":[72,86],"社会学部":[70,86],"総合情報学部":[72,81],"社会安全学部":[62,69],"ビジネスデータサイエンス学部":[69,79],"人間健康学部":[70,81],"システム理工学部":[67,77],"環境都市工学部":[68,78],"化学生命工学部":[69,78]},"doshisha":{"文学部":[84,86],"神学部":[81,81],"文化情報学部":[77,80],"心理学部":[85,85],"グローバル地域文化学部":[86,90],"法学部":[80,80],"政策学部":[84,85],"経済学部":[84,84],"商学部":[82,82],"社会学部":[79,86],"グローバル・コミュニケーション学部":[87,88],"スポーツ健康科学部":[76,83],"理工学部":[88,88],"生命医科学部":[83,87]},"ritsumei":{"文学部":[78,88],"総合心理学部":[82,87],"産業社会学部":[74,87],"国際関係学部":[84,90],"法学部":[76,84],"政策科学部":[81,87],"経済学部":[73,83],"経営学部":[78,90],"食マネジメント学部":[74,86],"映像学部":[80,85],"デザイン・アート学部":[82,82],"スポーツ健康科学部":[77,81],"情報理工学部":[78,86],"理工学部":[68,82],"生命科学部":[76,84],"薬学部":[75,78]}}; // 河合塾 2027年度 共通テスト利用のボーダー得点率（学部内の方式の下限〜上限）
+  const MV_SKLINE = {"kwansei":{},"kansai":{"文学部":{"4":[70,67,60,55],"7":[71,66,60,55]},"外国語学部":{"4":[75,71,68,61],"7":[76,70,66,60]},"法学部":{"4":[71,68,62,55],"7":[72,67,62,55]},"政策創造学部":{"4":[69,64,57,52],"7":[69,64,58,52]},"経済学部":{"4":[70,66,58,53],"7":[71,65,59,53]},"商学部":{"4":[69,64,56,52],"7":[70,64,58,51]},"社会学部":{"4":[69,64,57,52],"7":[69,63,58,52]},"総合情報学部":{"4":[64,57,53,48],"7":[69,62,58,53]},"社会安全学部":{"4":[66,61,56,52],"7":[65,61,56,52]},"ビジネスデータサイエンス学部":{"4":[69,64,57,53],"7":[69,63,57,53]},"人間健康学部":{"4":[69,62,56,52],"7":[68,62,57,51]},"システム理工学部":{"4":[62,55,49,44],"7":[67,61,56,52]},"環境都市工学部":{"4":[62,56,49,44],"7":[67,62,57,52]},"化学生命工学部":{"4":[62,55,48,44],"7":[68,62,57,53]}},"doshisha":{"文学部":{"4":[73,70,65,57],"7":[75,70,64,59]},"神学部":{"4":[67,63,55,52],"7":[66,62,57,53]},"文化情報学部":{"4":[69,65,57,51],"7":[71,66,61,55]},"心理学部":{"4":[75,71,67,63],"7":[76,72,68,64]},"グローバル地域文化学部":{"4":[73,70,67,60],"7":[76,71,65,61]},"法学部":{"4":[73,70,66,60],"7":[74,70,65,60]},"政策学部":{"4":[72,69,64,57],"7":[72,69,64,58]},"経済学部":{"4":[75,71,67,58],"7":[77,71,65,60]},"商学部":{"4":[76,71,68,62],"7":[78,72,67,62]},"社会学部":{"4":[73,70,67,60],"7":[74,70,66,60]},"グローバル・コミュニケーション学部":{"4":[76,71,67,61],"7":[78,72,66,60]},"スポーツ健康科学部":{"4":[68,61,56,50],"7":[70,63,59,54]},"理工学部":{"4":[71,64,58,53],"7":[75,70,64,60]},"生命医科学部":{"4":[67,61,55,49],"7":[72,66,61,56]}},"ritsumei":{"文学部":{"4":[70,66,60,53],"7":[71,65,60,53]},"総合心理学部":{"4":[71,67,60,53],"7":[72,66,61,56]},"産業社会学部":{"4":[68,63,55,51],"7":[66,62,56,51]},"国際関係学部":{"4":[77,72,66,58],"7":[79,74,66,59]},"法学部":{"4":[71,67,60,54],"7":[72,65,60,54]},"政策科学部":{"7":[70,64,56,50]},"経済学部":{"4":[69,64,57,51],"7":[69,64,58,50]},"経営学部":{"4":[71,69,63,55],"7":[72,68,63,56]},"食マネジメント学部":{"4":[68,61,54,49],"7":[69,63,56,51]},"映像学部":{"4":[67,60,54,49],"7":[69,62,57,52]},"デザイン・アート学部":{"4":[68,64,57,52],"7":[70,66,60,55]},"スポーツ健康科学部":{"4":[68,62,55,51],"7":[69,63,58,52]},"情報理工学部":{"4":[65,61,55,51],"7":[70,66,60,57]},"理工学部":{"4":[61,55,49,45],"7":[67,61,57,53]},"生命科学部":{"4":[64,57,51,45],"7":[69,63,58,53]},"薬学部":{"4":[64,57,51,45],"7":[69,63,58,53]}}}; // ベネッセ 進研模試 高3 4月・7月の判定ライン（偏差値 A,B,C,D）。関学は未取得
+  function mvIsShinken(kind) { return /進研/.test(kind || ""); }
+  // 志望校の受験科目（志望校入力で選んだ科目）に入っている模試の科目か
+  const MV_SUBJ_RE = { e: /英語/, er: /英語/, el: /英語/, k: /現代文|古文|漢文|国語/, m: /数学/, m1: /数学/, m2: /数学/, s: /史|地理|政治|倫理|公共|地歴/, r: /物理|化学|生物|地学|理科/, j: /情報/ };
+  function mvUseKeys(r, c) {
+    const keys = MV_SUBJ.map(([k]) => k).filter((k) => r.subj && r.subj[k] && mvN(r.subj[k].sc) != null && mvN(r.subj[k].full));
+    const cs = (c && c.subj) || [];
+    if (!cs.length) return { keys, filtered: false };
+    const f = keys.filter((k) => MV_SUBJ_RE[k] && cs.some((x) => MV_SUBJ_RE[k].test(x)));
+    return f.length ? { keys: f, filtered: f.length < keys.length } : { keys, filtered: false };
+  }
+  function mvShortName(k, o) { return o && o.name && (k === "s" || k === "r") ? o.name : (MV_SUBJ.find((x) => x[0] === k) || ["", k])[1]; }
+  function mvDistHead(label, sub) { return `<div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>${sub}</span></div>`; }
   function mvDistHtml(r, cards) {
     const c = mvFirstCard(cards);
-    const mv = c ? ucMeyasuFor(c) : null;
-    if (!c || mv == null) return "";
+    if (!c || c.u === UC_OTHER) return "";
     const label = ucCardLabel(c);
-    if (!mvIsZentou(r.kind)) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">この模試は偏差値の物差しが違うため、志望校の目安とはくらべていません。全統記述模試・全統高2模試（河合塾）を入れると、科目ごとの距離が出ます。</p></div>`;
-    const items = MV_SUBJ.filter(([k]) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null).map(([k, name]) => [name, mvN(r.subj[k].dev)]);
-    if (r.total && mvN(r.total.dev) != null) items.push(["総合", mvN(r.total.dev)]);
-    if (!items.length) return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div><p class="mv-note">偏差値を入れると、目安までの距離が出ます。</p></div>`;
-    const pct = (v) => Math.max(0, Math.min(100, (v - 35) / 40 * 100));
-    return `<div class="mv-dist"><div class="mv-dist-h">第1志望 ${ucEsc(label)}<span>合格目安 偏差値 ${mv.toFixed(1)}（全統模試）</span></div>${items.map(([name, d]) => {
-      const gap = Math.round((mv - d) * 10) / 10;
-      return `<div class="mv-drow${name === "総合" ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><i style="width:${pct(d)}%"></i><s style="left:${pct(mv)}%"></s></span><span class="g ${gap > 0 ? "gap" : "ok"}">${gap > 0 ? `あと${gap}` : "クリア"}</span></div>`;
-    }).join("")}<p class="mv-note">青＝あなたの偏差値、赤い線＝合格目安（学部の総合の目安を、科目ごとにもあてはめています）。</p></div>`;
+    const type = mvTypeOf(r.kind, r.type);
+    // ① 全統記述・全統高2：河合のボーダー偏差値
+    if (mvIsZentou(r.kind) && type !== "ct") {
+      const mv = ucMeyasuFor(c);
+      if (mv == null) return "";
+      const head = mvDistHead(label, `合格目安 偏差値 ${mv.toFixed(1)}（河合塾 全統模試のボーダー）`);
+      const items = MV_SUBJ.filter(([k]) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null).map(([k]) => [ucEsc(mvShortName(k, r.subj[k])), mvN(r.subj[k].dev)]);
+      if (r.total && mvN(r.total.dev) != null) items.push(["総合", mvN(r.total.dev)]);
+      if (!items.length) return `<div class="mv-dist">${head}<p class="mv-note">偏差値を入れると、目安までの距離が出ます。</p></div>`;
+      const pct = (v) => Math.max(0, Math.min(100, (v - 35) / 40 * 100));
+      return `<div class="mv-dist">${head}${items.map(([name, d]) => {
+        const gap = Math.round((mv - d) * 10) / 10;
+        return `<div class="mv-drow${name === "総合" ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><i style="width:${pct(d)}%"></i><s style="left:${pct(mv)}%"></s></span><span class="g ${gap > 0 ? "gap" : "ok"}">${gap > 0 ? `あと${gap}` : "クリア"}</span></div>`;
+      }).join("")}<p class="mv-note">青＝あなたの偏差値、赤い線＝合格目安（学部の総合の目安を、科目ごとにもあてはめています）。</p></div>`;
+    }
+    // ② 共通テスト型：得点率を共テ利用のボーダー得点率とくらべる（参考）
+    if (type === "ct") {
+      const line = (MV_CTLINE[c.u] || {})[c.fac];
+      if (!line) return `<div class="mv-dist">${mvDistHead(label, "共通テスト利用のボーダー得点率")}<p class="mv-note">この学部の共テ利用ボーダーのデータがないので、くらべていません。</p></div>`;
+      const [lo, hi] = line;
+      const band = lo === hi ? `${lo}%` : `${lo}〜${hi}%`;
+      const head = mvDistHead(label, `共テ利用のボーダー得点率 ${band}（河合塾・方式によって差があります）`);
+      const use = mvUseKeys(r, c);
+      if (!use.keys.length) return `<div class="mv-dist">${head}<p class="mv-note">得点と満点を入れると、得点率でくらべられます。</p></div>`;
+      const pct = (v) => Math.max(0, Math.min(100, (v - 30) / 70 * 100));
+      const row = (name, rate, tot, gapPt) => {
+        const st = rate >= hi ? ["ok", "クリア"] : rate >= lo ? ["mid", "圏内"] : ["gap", `あと${Math.ceil(lo - rate)}%`];
+        return `<div class="mv-drow${tot ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><b style="left:${pct(lo)}%;width:${Math.max(pct(hi) - pct(lo), 1.5)}%"></b><i style="width:${pct(rate)}%"></i></span><span class="g ${st[0]}">${st[1]}</span></div>${tot ? `<div class="mv-rate">得点率 <b>${rate.toFixed(1)}%</b>${gapPt > 0 ? `　ボーダーの下限まで あと約<b>${gapPt}点</b>` : ""}</div>` : ""}`;
+      };
+      let sc = 0, full = 0;
+      const rows = use.keys.map((k) => { const o = r.subj[k]; sc += mvN(o.sc); full += mvN(o.full); return row(mvShortName(k, o), mvN(o.sc) / mvN(o.full) * 100, false); });
+      const rate = sc / full * 100;
+      const gapPt = rate < lo ? Math.ceil(full * lo / 100 - sc) : 0;
+      return `<div class="mv-dist">${head}${row("合計", rate, true, gapPt)}${rows.join("")}<p class="mv-note">青＝あなたの得点率、うすい赤の帯＝共テ利用のボーダー（${band}）。${ucEsc(use.keys.map((k) => mvShortName(k, r.subj[k])).join("・"))}で計算${use.filtered ? "（志望校の受験科目にしぼっています）" : ""}。一般入試の合格ラインではなく、「共テ利用で受けるなら」の参考です。</p></div>`;
+    }
+    // ③ 進研模試：ベネッセの判定ライン
+    if (mvIsShinken(r.kind)) {
+      const sk = (MV_SKLINE[c.u] || {})[c.fac];
+      if (!sk) return `<div class="mv-dist">${mvDistHead(label, "進研模試の判定ライン")}<p class="mv-note">この学部の進研模試の判定ラインはデータがないので、くらべていません。</p></div>`;
+      const mo = Number((/-(\d{2})$/.exec(r.ym || "") || [])[1] || 0);
+      const which = mo >= 4 && mo <= 6 && sk[4] ? 4 : (sk[7] ? 7 : 4);
+      const L = sk[which];
+      const head = mvDistHead(label, `B判定ライン 偏差値 ${L[1]}（ベネッセ 高3 ${which}月の判定ライン）`);
+      const items = MV_SUBJ.filter(([k]) => r.subj && r.subj[k] && mvN(r.subj[k].dev) != null).map(([k]) => [ucEsc(mvShortName(k, r.subj[k])), mvN(r.subj[k].dev)]);
+      if (r.total && mvN(r.total.dev) != null) items.push(["総合", mvN(r.total.dev)]);
+      if (!items.length) return `<div class="mv-dist">${head}<p class="mv-note">偏差値を入れると、判定ラインまでの距離が出ます。</p></div>`;
+      const pct = (v) => Math.max(0, Math.min(100, (v - 35) / 45 * 100));
+      const judge = (d) => d >= L[0] ? "A" : d >= L[1] ? "B" : d >= L[2] ? "C" : d >= L[3] ? "D" : "E";
+      return `<div class="mv-dist">${head}${items.map(([name, d]) => {
+        const j = judge(d), gap = Math.round((L[1] - d) * 10) / 10;
+        return `<div class="mv-drow${name === "総合" ? " tot" : ""}"><span class="n">${name}</span><span class="bar"><i style="width:${pct(d)}%"></i><s style="left:${pct(L[1])}%"></s></span><span class="g ${gap > 0 ? "gap" : "ok"}">${gap > 0 ? `あと${gap}` : `${j}ライン`}</span></div>`;
+      }).join("")}<p class="mv-note">青＝あなたの偏差値、赤い線＝B判定ライン。判定ライン（偏差値）A ${L[0]}／B ${L[1]}／C ${L[2]}／D ${L[3]}。学部の総合のラインを科目にもあてはめた目安です。${which === 7 && mo && (mo < 7 || mo > 8) ? "7月のラインで代わりにくらべています。" : ""}</p></div>`;
+    }
+    // ④ 駿台など：目安のデータがない
+    return `<div class="mv-dist">${mvDistHead(label, "")}<p class="mv-note">この模試は志望校の目安データがないので、くらべていません（得点と推移の記録になります）。志望校との距離は、全統記述模試・共通テスト模試・進研模試で出ます。</p></div>`;
+  }
+  // ===== v48 自主学習のおすすめ：得点率が低い科目から2つ（志望校の受験科目にしぼる）=====
+  const MV_ADVICE = {
+    e: ["英単語帳1冊を毎日決まった範囲ずつ回し、文法の問題集を1周しよう。長文はまず短めのものを1日1題。", "単語・熟語の仕上げと並行して、長文を毎日1題。解いたあとに音読を3回して、読むスピードを上げよう。", "志望校の過去問で、長文・文法・会話文の時間配分を決めよう。まちがえた問題は、本文のどこが根拠かを線で示せるように。"],
+    el: ["毎日10分、共テ形式の音声をスクリプトを見ながら聞き、次に見ないで聞こう。", "シャドーイング（音声のすぐあとをまねして言う）で、音のつながりに慣れよう。1回しか読まれない問題を集中的に。", "本番形式を週1回。問題文を先に読む手順を決めて、毎回同じやり方で解こう。"],
+    k: ["古文単語と古典文法（特に助動詞）を最優先で覚えよう。現代文は評論によく出るキーワードの意味を確認。", "現代文は答えの根拠に線を引いて、選択肢を消す練習。古文は毎日1題読み、漢文は句形を覚えよう。", "過去問で大問ごとの時間配分を決めよう。古文・漢文で点を取りきり、現代文の失点を減らす。"],
+    m: ["教科書の例題レベルを、解き方を見ずに再現できるまでくり返そう。公式は「なぜそうなるか」も確認。", "典型問題の問題集を1冊。まちがえた問題に印をつけて、3回解き直そう。", "過去問や本番形式で時間を計って解こう。計算ミスはノートに記録して、同じミスを減らす。"],
+    s: ["教科書（または講義形式の参考書）で、範囲を最後まで1周しよう。一問一答で用語を固める。", "時代・分野ごとに問題集を解いて、流れと年代の並べかえに強くなろう。", "過去問で正誤問題の出かたに慣れよう。資料・史料の問題を落とさないように。"],
+    r: ["教科書の基本事項と公式を、例題で使えるようにしよう。", "標準レベルの問題集を1冊。まちがえた問題は必ず解き直そう。", "過去問で時間配分を決め、計算問題のミスを減らそう。"],
+    j: ["教科書の用語と、プログラミングの基本（変数・条件分岐・くり返し）を確認しよう。", "共テ形式の問題集で、プログラムとデータ分析の問題に慣れよう。", "本番形式で時間を計って解こう。"]
+  };
+  const MV_ADV_KEY = { e: "e", er: "e", el: "el", k: "k", m: "m", m1: "m", m2: "m", s: "s", r: "r", j: "j" };
+  function mvAdviceHtml(r, cards) {
+    const c = mvFirstCard(cards);
+    const use = mvUseKeys(r, c);
+    if (!use.keys.length) return "";
+    let items = use.keys.map((k) => { const o = r.subj[k]; const rate = mvN(o.sc) / mvN(o.full); const avg = mvN(o.avg); return { k, rate, dev: mvN(o.dev), diff: avg != null ? (mvN(o.sc) - avg) / mvN(o.full) : 0 }; });
+    const byDev = items.every((x) => x.dev != null); // 偏差値がそろっていれば偏差値の低い順、なければ得点率の低い順
+    items = items.sort((a, b) => byDev ? a.dev - b.dev : (a.rate - b.rate || a.diff - b.diff)).slice(0, 2);
+    const lv = (x) => x < 0.5 ? 0 : x < 0.7 ? 1 : 2;
+    const LV = ["基礎を固める", "得点を伸ばす", "仕上げ"];
+    return `<div class="mv-adv"><div class="mv-dist-h">自主学習のおすすめ<span>${byDev ? "偏差値" : "得点率"}が低い科目から${use.filtered || (c && (c.subj || []).length) ? "（志望校の受験科目の中で）" : ""}</span></div>${items.map((it) => {
+      const l = lv(it.rate);
+      return `<div class="mv-adv-i"><div class="mv-adv-t"><b>${ucEsc(mvShortName(it.k, r.subj[it.k]))}</b><span>得点率 ${Math.round(it.rate * 100)}%・${LV[l]}</span></div><p>${(MV_ADVICE[MV_ADV_KEY[it.k]] || [])[l] || ""}</p></div>`;
+    }).join("")}</div>`;
   }
   // 同じ種類の模試の偏差値の推移（古い→新しい、最大4回）
   function mvTrendHtml(list) {
@@ -4004,7 +4097,7 @@
   function mvSummaryHtml(list, cards) {
     if (!list || !list.length) return "";
     const r = list[0];
-    let h = `<div class="mv-box"><div class="mv-head"><b>模試の成績</b><span>${ucEsc(mvTitle(r))}</span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvTrendHtml(list)}`;
+    let h = `<div class="mv-box"><div class="mv-head"><b>模試の成績</b><span>${ucEsc(mvTitle(r))}</span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvAdviceHtml(r, cards)}${mvTrendHtml(list)}`;
     if (list.length > 1) h += `<details class="mv-more"><summary>これまでの模試（${list.length}回）</summary>${list.map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}</span><b>${x.total && mvN(x.total.dev) != null ? "総合 " + mvD(x.total.dev) : ""}</b></div>`).join("")}</details>`;
     return h + `</div>`;
   }
@@ -4021,10 +4114,10 @@
     if (!ucShibo) return `<p class="empty">読み込み中...</p>`;
     const list = mvList();
     const cards = (ucShibo.latest && ucShibo.latest.data && ucShibo.latest.data.cards) || [];
-    let h = `<p class="mv-note" style="margin:0 0 8px;font-size:12.5px;">模試の成績表を見ながら、科目ごとの<b>得点・平均点・偏差値</b>を入れよう。志望校までの距離と、偏差値の推移がわかります。</p><button type="button" class="uv-add" id="mv-add">＋ 模試の結果を入れる</button>`;
+    let h = `<p class="mv-note" style="margin:0 0 8px;font-size:12.5px;">模試の成績表を見ながら、科目ごとの<b>得点・平均点・偏差値</b>を入れよう。志望校までの距離・偏差値の推移・おすすめの自主学習がわかります。</p><button type="button" class="uv-add" id="mv-add">＋ 模試の結果を入れる</button>`;
     if (!list.length) return h + `<p class="empty" style="margin:0;">まだ入っていません</p>`;
     const r = list[0];
-    h += `<div class="mv-box"><div class="mv-head"><b>${ucEsc(mvTitle(r))}</b><span><button type="button" class="uv-mini" data-mved="${ucEsc(r.id)}">直す</button></span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvTrendHtml(list)}${r.editor ? `<p class="mv-note">${ucEsc(r.editor)}先生が入力</p>` : ""}</div>`;
+    h += `<div class="mv-box"><div class="mv-head"><b>${ucEsc(mvTitle(r))}</b><span><button type="button" class="uv-mini" data-mved="${ucEsc(r.id)}">直す</button></span></div>${mvRecTableHtml(r)}${mvDistHtml(r, cards)}${mvAdviceHtml(r, cards)}${mvTrendHtml(list)}${r.editor ? `<p class="mv-note">${ucEsc(r.editor)}先生が入力</p>` : ""}</div>`;
     if (list.length > 1) h += `<p class="mv-dist-h" style="margin:12px 0 4px;">これまでの模試</p>${list.slice(1).map((x) => `<div class="mv-old"><span>${ucEsc(mvTitle(x))}${x.total && mvN(x.total.dev) != null ? `<small style="display:block;color:var(--muted);">総合偏差値 ${mvD(x.total.dev)}</small>` : ""}</span><button type="button" class="uv-mini" data-mved="${ucEsc(x.id)}">見る・直す</button></div>`).join("")}`;
     return h;
   }
@@ -4042,7 +4135,7 @@
     ucForm.moshi = lm || { name: "", dev: "" };
     ucRenderForm();
   }
-  function mvRefresh() { const el = document.getElementById("mv-student"); if (!el) return; el.innerHTML = mvStudentInnerHtml(); mvBindStudent(); }
+  function mvRefresh() { ucTabShiboRefresh(); const el = document.getElementById("mv-student"); if (!el) return; el.innerHTML = mvStudentInnerHtml(); mvBindStudent(); }
   function mvBindStudent() {
     const box = document.getElementById("mv-student"); if (!box) return;
     const add = document.getElementById("mv-add"); if (add) add.addEventListener("click", () => mvOpenSheet(null));
@@ -4312,8 +4405,49 @@
     if (a) a.addEventListener("click", ucOpenShiboForm);
   }
 
-  // 志望校入力の画面から開く（戻るときは入力途中の内容のまま志望校入力に戻る）
-  async function ucOpenCalendarStudent() {
+  // ===== v48 下部メニュー「志望校」タブ（高校生だけ）：志望校・大学入試カレンダー・模試の成績・模試の写真 =====
+  function renderShiboTab(el) {
+    if (!ucShibo) { const c = ucReadCache(); if (c) ucShibo = c; }
+    el.innerHTML = `
+      <div class="card grades-guide-card">
+        <p class="grades-guide-title">志望校のページ</p>
+        <p class="grades-guide-item"><strong>志望校</strong>大学・学部・学科と、受ける方式・科目を登録しよう。変わったら、いつでも直せます。</p>
+        <p class="grades-guide-item"><strong>模試の成績</strong>模試が返ってきたら、科目ごとの得点・平均点・偏差値を入れよう。志望校までの距離と、おすすめの自主学習が出ます。</p>
+      </div>
+      <p class="section-title">志望校</p>
+      <div class="card" id="uc-tab-shibo">${ucTabShiboInnerHtml()}</div>
+      <div class="uc-calcard">
+        <p class="uc-calcard-title">大学入試カレンダー</p>
+        <p class="uc-calcard-text">あなたの<b>受験日</b>と<b>合格発表日</b>、ほかの大学の日程も見られます。</p>
+        <button type="button" class="uc-calcard-btn" id="uc-tab-cal"><span>大学入試カレンダーを見る<small>2027年1〜3月の入試日（黒）と合格発表日（赤）</small></span><span class="uc-arrow">›</span></button>
+      </div>
+      ${mvStudentSectionHtml()}${renderMockExamSection()}`;
+    const cal = document.getElementById("uc-tab-cal"); if (cal) cal.addEventListener("click", () => ucOpenCalendarStudent(true));
+    const mockUploadInput = document.getElementById("mock-exam-photo-input");
+    if (mockUploadInput) mockUploadInput.addEventListener("change", handleMockExamPhotosSelected);
+    ucTabShiboBind();
+    mvStartStudent();
+  }
+  function ucTabShiboInnerHtml() {
+    if (!ucShibo) return `<p class="empty">読み込み中...</p>`;
+    const lt = ucShibo.latest, data = lt && lt.data;
+    const has = !!(data && ((data.cards || []).length || (data.ct && data.ct.take)));
+    if (!has) return `<p class="uc-sub" style="margin:0 0 10px;">まだ登録されていません。第1志望から順番に入れよう。</p><button type="button" class="uv-add" id="uc-tab-edit" style="margin:0;">＋ 志望校を登録する</button>`;
+    return `${ucCardsViewHtml(data, { compact: true })}${lt.savedAtLabel ? `<p class="uc-sub" style="margin:6px 0 0;">最後に保存：${ucEsc(lt.savedAtLabel)}${lt.editor ? `（${ucEsc(lt.editor)}先生）` : ""}</p>` : ""}<button type="button" class="uc-entry-btn" id="uc-tab-edit" style="margin:10px 0 0;"><span>志望校を入力・修正する<small>大学・学部・学科と受験する方式・科目、合否の記録</small></span><span class="uc-arrow">›</span></button>`;
+  }
+  function ucTabShiboBind() { const b = document.getElementById("uc-tab-edit"); if (b) b.addEventListener("click", ucOpenShiboForm); }
+  function ucTabShiboRefresh() { const el = document.getElementById("uc-tab-shibo"); if (!el) return; el.innerHTML = ucTabShiboInnerHtml(); ucTabShiboBind(); }
+
+  // 志望校入力の画面から開く（戻るときは入力途中の内容のまま志望校入力に戻る）。fromTab=志望校タブから開いたとき
+  async function ucOpenCalendarStudent(fromTab) {
+    fromTab = fromTab === true;
+    if (fromTab) {
+      const body = ucOpenOverlay("大学入試カレンダー", "志望校に戻る", ucCloseOverlay);
+      ucCal.day = null; ucCal.view = null; ucCal.month = null;
+      const d = ucShibo && ucShibo.latest && ucShibo.latest.data;
+      ucRenderCalendar(body, { personal: d ? ucEventsFromShibo({ cards: ucCleanCards((d.cards || []).map(ucNormCard)), ct: d.ct }, "") : [], personalTab: "自分の受験予定", headHtml: `<p class="uc-sub">近畿圏25大学の一般選抜の日程です。★は「志望校入力」で選んだあなたの受験予定です。</p>` });
+      return;
+    }
     const body = ucOpenOverlay("大学入試カレンダー", "志望校入力に戻る", () => { ucOpenFormOverlay(); ucRenderForm(); });
     ucCal.day = null; ucCal.view = null; ucCal.month = null;
     const personal = ucForm ? ucEventsFromShibo({ cards: ucCleanCards(ucForm.cards), ct: ucForm.ct }, "") : [];
@@ -4350,7 +4484,7 @@
     };
   }
   function ucOpenFormOverlay() {
-    const body = ucOpenOverlay("志望校入力", UC_PROXY ? "講師アプリに戻る" : "私の成績表に戻る", ucTryLeave);
+    const body = ucOpenOverlay("志望校入力", UC_PROXY ? "講師アプリに戻る" : "志望校に戻る", ucTryLeave);
     const ov = document.getElementById("uc-overlay");
     if (ov && !document.getElementById("uv-savebar")) ov.insertAdjacentHTML("beforeend", `<div class="uv-savebar" id="uv-savebar"></div>`);
     return body;
@@ -4379,6 +4513,7 @@
     ucDirty = false; ucCloseSheet();
     if (UC_PROXY) { location.href = `teacher.html?teacherId=${encodeURIComponent(UC_PROXY)}`; return; }
     ucCloseOverlay();
+    ucTabShiboRefresh(); mvRefresh(); // v48: 志望校タブの表示を新しい内容に
   }
   function ucTryLeave() {
     if (!ucDirty) { ucLeave(); return; }
@@ -4411,7 +4546,7 @@
     let html = "";
     if (UC_PROXY) html += `<div class="uv-proxy">✏️ 講師が代わりに編集しています${ucShibo && ucShibo.studentName ? `：<b>${ucEsc(ucShibo.studentName)}</b>さん` : ""}<span>保存すると、変更履歴に先生の名前が残ります。</span></div>`;
     html += `<p class="uc-sub" style="margin:0 2px 10px;">志望校は「編集」で直せます。最後に画面下の「保存する」を押すと、先生と保護者の方のアプリにも表示されます。</p>`;
-    html += `<div class="uv-moshi"><div><div class="l">最新の模試${ms.name ? `（${ucEsc(ms.name)}）` : ""}</div><div class="v">${ucHasDev(ms) ? `総合偏差値 <big>${Number(ms.dev).toFixed(1)}</big>` : `<span class="none">まだ入っていません</span>`}</div></div><button type="button" class="uv-mini" data-uv="moshi">＋ 入れる</button></div><p class="uc-sub" style="margin:-4px 0 10px;">「私の成績表」の「模試の成績」と同じものです。科目ごとの点数と総合偏差値を入れると、ここに一番新しい模試の総合偏差値が出ます。</p>`;
+    html += `<div class="uv-moshi"><div><div class="l">最新の模試${ms.name ? `（${ucEsc(ms.name)}）` : ""}</div><div class="v">${ucHasDev(ms) ? `総合偏差値 <big>${Number(ms.dev).toFixed(1)}</big>` : `<span class="none">まだ入っていません</span>`}</div></div><button type="button" class="uv-mini" data-uv="moshi">＋ 入れる</button></div><p class="uc-sub" style="margin:-4px 0 10px;">「志望校」ページの「模試の成績」と同じものです。科目ごとの点数と総合偏差値を入れると、ここに一番新しい模試の総合偏差値が出ます。</p>`;
     const ctLabel = (UC_CT_TAKE.find((x) => x[0] === ct.take) || ["", "未選択"])[1];
     html += `<div class="card uv-ctcard"><div><div class="uv-sec" style="margin:0 0 2px;">共通テスト <span class="uv-tag ${ct.take === "yes" ? "plan" : "off"}">${ucEsc(ctLabel)}</span></div><div class="uv-ctsum">${ct.take === "yes" ? ((ct.subj || []).length ? ucEsc(ct.subj.join("・")) : "科目がまだ選ばれていません") : (ct.take ? "" : "受けるかどうかを選んでください")}<span>1/16（土）・1/17（日）</span></div></div><button type="button" class="uv-mini brand" data-uv="ct">編集</button></div>`;
     html += `<div class="uv-sec" style="margin:4px 2px 8px;">志望校 ${cards.length > 1 ? `<span class="uv-hint">▲▼で順番を入れかえ</span>` : ""}</div>`;
@@ -4445,7 +4580,7 @@
     ucRenderSaveBar();
     body.onclick = ucOnListClick;
     const calBtn = document.getElementById("uc-open-cal");
-    if (calBtn) calBtn.addEventListener("click", ucOpenCalendarStudent);
+    if (calBtn) calBtn.addEventListener("click", () => ucOpenCalendarStudent(false));
   }
   function ucRenderSaveBar() {
     const bar = document.getElementById("uv-savebar"); if (!bar) return;
