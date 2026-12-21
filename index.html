@@ -911,6 +911,13 @@
   const GAS_URL = "https://script.google.com/macros/s/AKfycbzLZBA7mn6gGj0VrTIF6ztWv50v0W3syRwdl5nyg5Xq0c94iAef8gpLGZiJpZr2B4rggQ/exec";
   // 学習手帳の公開スイッチ。false のあいだは「現在準備中」と表示する。公開するときは true に書き換える
   const NOTEBOOK_ENABLED = false;
+  // 見本アカウントだけ先に学習手帳を使えるようにする（名前の空白は無視）
+  const NOTEBOOK_TEST_STUDENTS = ["見本中学生", "見本高校生"];
+  function notebookEnabled() {
+    if (NOTEBOOK_ENABLED) return true;
+    const name = String((currentData && currentData.studentName) || "").replace(/\s/g, "");
+    return NOTEBOOK_TEST_STUDENTS.includes(name);
+  }
   const LOADING_TEXT = `<p class="loading-title">CONNEC＋</p><p class="loading-sub">『自分ひとりで勉強できる力と姿勢を育む』</p>`;
 
   // コネーシャの画像。オリジナルのイラスト(PNGなど)を使うときは、GitHubの icons フォルダに画像をアップロードして、
@@ -1276,7 +1283,7 @@
       const cached = appCacheGet(APP_CACHE_KEY);
       if (cached && cached.ok) {
         currentData = cached;
-        if (cached.isElementary && currentTab === "grades") currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
+        if (cached.isElementary && currentTab === "grades") currentTab = notebookEnabled() ? "notebook" : "schedule";
         try { renderShell(); fromCache = true; } catch (err) { currentData = null; }
         if (fromCache) showSyncBadge(true);
       }
@@ -1298,7 +1305,7 @@
     currentData = data;
     if (fromCache) { selectedWeekStart = null; invalidateWeekCache(); }
     if (!selectedWeekStart) selectedWeekStart = data.weekStart;
-    if (data.isElementary && currentTab === "grades") currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
+    if (data.isElementary && currentTab === "grades") currentTab = notebookEnabled() ? "notebook" : "schedule";
     renderShell();
     ucPrefetchShibo();
   }
@@ -1348,7 +1355,7 @@
     // 階級は「畑」タブの下に移動した。コネーシャは小学生には表示しない
     if (currentTab === "ranks") currentTab = "garden";
     if (currentTab === "shibo" && !(data.isHighSchool && !data.isElementary)) currentTab = "grades"; // 志望校タブは高校生だけ
-    if (currentTab === "konesha" && data.isElementary) currentTab = NOTEBOOK_ENABLED ? "notebook" : "schedule";
+    if (currentTab === "konesha" && data.isElementary) currentTab = notebookEnabled() ? "notebook" : "schedule";
     appEl.innerHTML = `
       <p class="eyebrow">個別指導塾コネクト</p>
       <h1>CONNEC＋</h1>
@@ -3004,7 +3011,7 @@
 
   // ---------- 学習手帳タブ ----------
   function renderNotebook(el) {
-    if (!NOTEBOOK_ENABLED) {
+    if (!notebookEnabled()) {
       el.innerHTML = `
         ${odEntryHtml()}
         <div class="card coming-soon-card">
@@ -3418,7 +3425,7 @@
   function renderGardenStage() {
     const garden = currentData.garden || { nutrientCount: 0, readyCount: 0, missionsPerStage: 3 };
     const n = garden.nutrientCount;
-    let iconSvg = "", statusText = NOTEBOOK_ENABLED ? "まだ何も植えていません。学習手帳でミッションを完了すると育ち始めます" : "まだ何も植えていません。学習手帳が始まったら、ミッションを完了すると育ち始めます";
+    let iconSvg = "", statusText = notebookEnabled() ? "まだ何も植えていません。学習手帳でミッションを完了すると育ち始めます" : "まだ何も植えていません。学習手帳が始まったら、ミッションを完了すると育ち始めます";
     if (n === 1) { iconSvg = SPROUT_ICON; statusText = "芽が出た!"; }
     else if (n === 2) { iconSvg = BUD_ICON; statusText = "つぼみがふくらんできた"; }
     else if (garden.readyCount > 0 && n === 0) { statusText = "次の株を育て始めています"; }
